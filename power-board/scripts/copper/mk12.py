@@ -36,38 +36,58 @@ R=[
 ('SQW-103-01-L-D-VS','6 pin socket, 2 mm (supply connector)','SQW-103-01-L-D-VS','','No listing found',None,'https://www.samtec.com/products/sqw-103-01-l-d-vs',None,'Order from Samtec, list price $2.08 on 2 Oct 2026. Samtec says it is for existing customers only, so ask them first.'),
 ]
 assert {r[0] for r in R}==set(B),(set(B)^{r[0] for r in R})
+
 D='/mnt/project-files/Shrimp-12FET-R12/Parts list/'
-wb=Workbook();w=wb.active;w.title='Parts list'
-hf=PatternFill('solid',fgColor='1F3A5F');W=Font(name='Arial',size=10,bold=True,color='FFFFFF');N=Font(name='Arial',size=10);Lk=Font(name='Arial',size=10,color='0563C1',underline='single');wr=Alignment(wrap_text=True,vertical='top')
+RD={r[0]:r for r in R}
+MS='https://www.mouser.com/en/c/passive-components/resistors/film-resistors/?case+code+-+in=0805&resistance=66.5+kOhms'
+# schematic part -> supplier, order part, supplier no, stock, price, url, order multiple, alternate, alternate url, notes
+N={
+'IPTC020N13NM6':('Newark','IPTC020N13NM6ATMA1','08AM2270','335',7.31,'https://www.newark.com/infineon/iptc020n13nm6atma1/mosfet-n-channel-135v-297a-hdsop/dp/08AM2270',5,'IPTC017N12NM6ATMA1 (120 V), same package. DigiKey 448-IPTC017N12NM6ATMA1CT-ND, $5.86 at 10. Fallback only, thin voltage margin.','https://www.digikey.com/en/products/detail/infineon-technologies/IPTC017N12NM6ATMA1/17840351','Sold in fives, so 15 gives 3 spares. $7.31 each is the price at 15. Stock is thin elsewhere: buy these first. LCSC C52742238 is a VBsemi copy, do not use it.'),
+'EKYC101ELL331MK25S':('DigiKey','100ZLJ220M12.5X25','1189-1040-ND','80,449',2.01,'https://www.digikey.com/en/products/detail/rubycon/100ZLJ220M12-5X25/1189-1040-ND/3133967',1,'Chemi-Con EKYC101ELL331MK25S, 330 uF: preferred if it comes back in stock (22 week lead time). Do not mix the two.','https://www.trustedparts.com/en/part/chemi-con/EKYC101ELL331MK25S','Rubycon 220 uF 100 V, 12.5 x 25 mm, 5 mm lead spacing. Replaces the Chemi-Con in the schematic. Runs hotter on long climbs: ripple rating about 13.3 A for six, against 16.9 A. Bend both leads 4 to 5 mm toward the outer edge. Check first that 25 mm capacitors fit the motor recess.'),
+'UCC27211DRMR':('LCSC','UCC27211ADRMR','C1848363','8,131 (14 Dec 2026)',1.0058,'https://www.lcsc.com/product-detail/gate-drivers_texas-instruments-ucc27211adrmr_C1848363.html',1,'Same part at DigiKey: 296-UCC27211ADRMRCT-ND, 835 in stock, $2.59','https://www.digikey.com/en/products/detail/texas-instruments/ucc27211adrmr/6572575','LCSC price is its lowest and may need volume. A version of the schematic part, same pin order.'),
+'TNPW080566K5BEEA':('Mouser','TNPW080566K5BEEA','71-TNPW080566K5BEEA','4,035',0.50,MS,1,'Susumu RG2012P-6652-B-T5, Mouser 754-RG2012P-6652-BT5, 5,892 in stock, $0.12. Series is listed at 150 V, but only 0.125 W.',MS,'Same part as the schematic, no need to wait for January. Kept over the cheaper Susumu: at 84 V this resistor can reach 0.1 W, which is close to the Susumu limit on a hot board. This one is rated 0.26 W.'),
+'TNPW040210K0BEED':('LCSC','0402WGF1002TCE','C25744','12,498,900 (22 Nov 2026)',0.01,'https://www.lcsc.com/product-detail/Chip-Resistor-Surface-Mount_Uniroyal-Elec-0402WGF1002TCE_C25744.html',100,'Vishay TNPW040210K0BEED, 0.1%, DigiKey TNP10.0KDACT-ND, $0.22','https://www.digikey.com/en/products/detail/vishay-dale/TNPW040210K0BEED/1606424','Ordinary 1% part is fine here: these only hold gates and inputs off. $0.01 is a safe guess, the page says from $0.0006. Order of 100 assumed as the minimum.'),
+}
+rows=[]
+for r in R:
+    q=sorted(B[r[0]],key=nk)
+    if r[0] in N:x=N[r[0]]
+    else:
+        sup='Samtec' if r[0].startswith('SQW') else 'DigiKey';l=r[7]
+        x=(sup,r[2],r[3],r[4],r[5],r[6],1,(f'LCSC {l[1]}, {l[0]}: {l[5]}. {l[2] if "stock" in l[2].lower() or "Not" in l[2] else l[2]+" in stock"}.' if l else ''),(l[4] if l else ''),r[8])
+        if r[0]=='12101C475K4T2A' :x=x[:7]+('','')+('Cheaper Holy Stone and Samsung parts exist but were left out: their capacitance at 84 V is not checked.',)
+        if r[0]=='CSS2725FTL250':x=x[:7]+('','')+('Only 57 at DigiKey, 27 week factory lead time. The RALEC part at LCSC was left out until its pad drawing is compared.',)
+        if r[0]=='TNPW04022K00BEED':x=x[:9]+('Keep 0.1%: these set the phase voltage readings.',)
+    rows.append((r[0],r[1],q,x))
+rows=[(a,('Bulk capacitor, 220 uF 100 V, 12.5 x 25 mm' if a.startswith('EKYC') else 'Resistor, 10 kOhm 1%, 0402' if a=='TNPW040210K0BEED' else b),q,x) for a,b,q,x in rows]
+wb=Workbook();w=wb.active;w.title='Parts list';A=lambda **k:Font(name='Arial',size=10,**k)
+hf=PatternFill('solid',fgColor='1F3A5F');wr=Alignment(wrap_text=True,vertical='top');sub=PatternFill('solid',fgColor='FCE4D6')
 w['A1']='BBSHD power board R12, parts list';w['A1'].font=Font(name='Arial',size=14,bold=True)
-w['A2']='Boards to build';w['C2']=1;w['A2'].font=Font(name='Arial',size=10,bold=True);w['C2'].font=Font(name='Arial',size=10,bold=True,color='0000FF');w['C2'].fill=PatternFill('solid',fgColor='FFF2CC')
-w['D2']='Change the yellow cell. Prices are USD per piece, read 28 and 29 Dec 2026 unless a date is shown, at the price break for one board (LCSC: lowest listed price, may need volume).'
-w['D2'].font=N
-H=['#','Per board','Needed','Part','Reference','Schematic part number','DigiKey: part to order','DigiKey number','DigiKey stock','DigiKey price','DigiKey cost','LCSC: part','LCSC number','LCSC stock','LCSC price from','LCSC note','Notes']
-for i,h in enumerate(H,1):
-    c=w.cell(4,i,h);c.font=W;c.fill=hf;c.alignment=Alignment(wrap_text=True,vertical='center')
-sub=PatternFill('solid',fgColor='FCE4D6')
-for k,r in enumerate(R):
-    n=5+k;q=sorted(B[r[0]],key=nk);l=r[7] or ('','','No suitable part found',None,None,'')
-    v=[k+1,len(q),f'=B{n}*$C$2',r[1],', '.join(q),r[0],r[2],r[3],r[4],r[5],f'=IF(J{n}="","",C{n}*J{n})',l[0],l[1],l[2],l[3],l[5],r[8]]
-    for i,x in enumerate(v,1):c=w.cell(n,i,x if x!='' else None);c.font=N;c.alignment=wr
-    for i,u in((7,r[6]),(13,l[4])):
-        if u and w.cell(n,i).value:w.cell(n,i).hyperlink=u;w.cell(n,i).font=Lk
-    if r[2]!=r[0]:w.cell(n,7).fill=sub
-    if l[0] and l[0]!=r[0]:w.cell(n,12).fill=sub
-    w.cell(n,10).number_format=w.cell(n,11).number_format='$0.00';w.cell(n,15).number_format='$0.0000'
-e=5+len(R);w.cell(e,4,'Total, priced DigiKey lines only').font=Font(name='Arial',size=10,bold=True);c=w.cell(e,11,f'=SUM(K5:K{e-1})');c.font=Font(name='Arial',size=10,bold=True);c.number_format='$0.00'
-w.cell(e,2,f'=SUM(B5:B{e-1})').font=N
-w.cell(e+1,4,'Orange = a substitute for the schematic part. Wires, M2 screws and the bare board are not included.').font=N
-for i,x in enumerate([4,8,8,34,34,25,25,29,18,10,10,24,12,20,10,28,60],1):w.column_dimensions[L(i)].width=x
-w.freeze_panes='E5';w.page_setup.orientation='landscape';w.page_setup.fitToWidth=1;w.page_setup.fitToHeight=0;w.sheet_properties.pageSetUpPr.fitToPage=True
+w['A2']='Boards to build';w['A2'].font=A(bold=True);w['C2']=1;w['C2'].font=A(bold=True,color='0000FF');w['C2'].fill=PatternFill('solid',fgColor='FFF2CC')
+w['D2']='Change the yellow cell. Updated 29 Dec 2026 with the direct swaps. Prices are USD, read 28 and 29 Dec 2026 unless a date is shown. Shipping is not included.';w['D2'].font=A()
+H=['#','Per board','Needed','Order quantity','Part','Reference','Schematic part number','Buy from','Part to order','Supplier number','Stock','Unit price','Cost','Alternate','Notes']
+for i,h in enumerate(H,1):c=w.cell(4,i,h);c.font=A(bold=True,color='FFFFFF');c.fill=hf;c.alignment=Alignment(wrap_text=True,vertical='center')
+for k,(sc,what,q,x) in enumerate(rows):
+    n=5+k;m=x[6]
+    v=[k+1,len(q),f'=B{n}*$C$2',f'=CEILING(C{n},{m})' if m>1 else f'=C{n}',what,', '.join(q),sc,x[0],x[1],x[2],x[3],x[4],f'=IF(L{n}="","",D{n}*L{n})',x[7],x[9]]
+    for i,z in enumerate(v,1):c=w.cell(n,i,z if z!='' else None);c.font=A();c.alignment=wr
+    for i,u in((9,x[5]),(14,x[8])):
+        if u and w.cell(n,i).value:w.cell(n,i).hyperlink=u;w.cell(n,i).font=A(color='0563C1',underline='single')
+    if x[1]!=sc:w.cell(n,9).fill=sub
+    w.cell(n,12).number_format=w.cell(n,13).number_format='$0.00'
+e=5+len(rows)
+for i,sp in enumerate(('Newark','DigiKey','LCSC','Mouser')):
+    w.cell(e+i,5,sp+', priced lines').font=A();c=w.cell(e+i,13,f'=SUMIF(H5:H{e-1},"{sp}",M5:M{e-1})');c.number_format='$0.00';c.font=A()
+w.cell(e+4,5,'Total of priced lines').font=A(bold=True);c=w.cell(e+4,13,f'=SUM(M{e}:M{e+3})');c.number_format='$0.00';c.font=A(bold=True);w.cell(e+4,2,f'=SUM(B5:B{e-1})').font=A()
+w.cell(e+5,5,'Orange = differs from the schematic part number. No price: surge diode and both Samtec sockets. Wires, M2 screws and the bare board are not included.').font=A()
+for i,z in enumerate([4,8,8,9,32,32,24,10,24,26,18,9,10,44,60],1):w.column_dimensions[L(i)].width=z
+w.freeze_panes='F5';w.page_setup.orientation='landscape';w.page_setup.fitToWidth=1;w.page_setup.fitToHeight=0;w.sheet_properties.pageSetUpPr.fitToPage=True
 wb.save(D+'BBSHD-Power-R12 parts list.xlsx')
-with open(D+'DigiKey upload, one board.csv','w',newline='') as f:
-    c=csv.writer(f);c.writerow(['Quantity','DigiKey Part Number','Manufacturer Part Number','Customer Reference'])
-    for r in R:
-        if r[3] or r[0].startswith('EKYC'):q=sorted(B[r[0]],key=nk);c.writerow([len(q),r[3],r[2],' '.join(q)])
-with open(D+'LCSC upload, one board.csv','w',newline='') as f:
-    c=csv.writer(f);c.writerow(['Quantity','LCSC Part Number','Manufacturer Part Number','Customer Reference','Check'])
-    for r in R:
-        if r[7]:q=sorted(B[r[0]],key=nk);c.writerow([len(q),r[7][1],r[7][0],' '.join(q),r[7][2]])
-print(len(R),sum(len(v) for v in B.values()),round(sum(len(B[r[0]])*r[5] for r in R if r[5]),2),'no price',[r[0] for r in R if not r[5]])
+import math
+seen=[]
+for sp in('DigiKey','LCSC','Mouser','Newark'):
+    with open(D+sp+' upload, one board.csv','w',newline='') as f:
+        c=csv.writer(f);c.writerow(['Quantity',sp+' Part Number','Manufacturer Part Number','Customer Reference'])
+        for sc,what,q,x in rows:
+            if x[0]==sp:assert x[2],sc;c.writerow([math.ceil(len(q)/x[6])*x[6],x[2],x[1],' '.join(q)]);seen+=q
+print(sorted(set(sum(B.values(),[]))-set(seen)),len(seen))

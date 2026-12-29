@@ -37,6 +37,8 @@ These are goals, not measured ratings.
 
 The R12 MOSFET footprint matches the pin list in Infineon's datasheet and three published footprints for the same package. Infineon's own package drawing has not been viewed.
 
+Buy R12's parts from `power-board/parts-list/`. The schematic still shows the part numbers from before some swaps.
+
 ## Folders
 
 - `power-board/` and `logic-board/`: KiCad projects, parts lists, pictures and the scripts used to make them

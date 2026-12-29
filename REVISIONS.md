@@ -1,13 +1,13 @@
 # BBSHD VESC controller: revision log
 
-Last updated 29 December 2026, 15:50 UTC.
+Last updated 29 December 2026, 17:32 UTC.
 
 ## Use these
 
 | Board | Revision | Folder | State |
 |---|---|---|---|
 | Power board | **R12** | power-board/ | **Not cleared to order.** Order files made, in "power-board/order-files (NOT CLEARED TO ORDER)". MOSFET footprint checked. Before paying, confirm the insulation thickness between layers with the board maker and check the capacitor fit. |
-| Logic board | **V9** | logic-board/ | **Not cleared to order.** KEY circuit passed a second, separate simulation. Needs the owner's review, firmware for this board and a bench test. No order files made yet. |
+| Logic board | **V9** | logic-board/ | **Not cleared to order.** Its KEY circuit passed in simulation. It still needs the owner's review, a firmware setup for this board and a bench test. No order files made yet. |
 
 R12 and V9 go together. **Neither board has been built or tested.** Results so far come from KiCad checks and simulation.
 
@@ -18,7 +18,7 @@ Do not order anything from "older-revisions/".
 | Power board | Logic board | Notes |
 |---|---|---|
 | R12 | V9 | Current pair |
-| R12 | V8 | Same connectors, but **do not build V8**: it may not switch off, and a wrong KEY jumper could damage the processor |
+| R12 | V8 | **Do not build V8.** Same shape and connectors as V9, but its KEY circuit has faults |
 | R12 | V7 | Also fits, but V7's phase wire slots are too shallow for 8 AWG |
 | R11 | V7 | Replaced pair. Same connectors and screws as R12, with 100 V MOSFETs |
 | R10 | V4 to V7 | Same connectors and screws as R11, but no spike-damping parts |
@@ -45,7 +45,7 @@ Times are UTC.
 
 | Rev | Date | What changed | Why | State |
 |---|---|---|---|---|
-| **R12** | 29 Dec 05:32, order notes 14:34 | 12 Infineon IPTC020N13NM6 MOSFETs (135 V) instead of 18 IRF7769L1 (100 V). Gate resistors now 33 ohm on and 10 ohm off. Large capacitors stay in place with leads bent 4 to 5 mm outward. Phase pads 3.8 mm further out. Compared with R11-TOLT, only the MOSFET silkscreen moved. Later the gate corner and pads were checked against Infineon's pin table and three published footprints, with no board change. The outer pad ends are 0.87 mm shorter than Infineon's on purpose, because of the board edge. | More voltage margin (simulated spikes of 101 to 108 V on 135 V parts) and less MOSFET heat (about 134 W against 163 W at 150 A). Battery copper loses about 2 W more than R11 at 100 A. MOSFET leads sit 1.3 mm from the board edge; the owner agreed to ease the 2 mm rule for this layout. | **Current** |
+| **R12** | 29 Dec 05:32, order notes 14:34, parts list 17:30 | 12 Infineon IPTC020N13NM6 MOSFETs (135 V) instead of 18 IRF7769L1 (100 V). Gate resistors now 33 ohm on and 10 ohm off. Large capacitors stay in place with leads bent 4 to 5 mm outward. Phase pads 3.8 mm further out. Compared with R11-TOLT, only the MOSFET silkscreen moved. Later the gate corner and pads were checked against Infineon's pin table and three published footprints, with no board change. The outer pad ends are 0.87 mm shorter than Infineon's on purpose, because of the board edge. Parts list updated 29 Dec 17:30 with direct swaps the owner approved, with no board or order file change: Rubycon 100ZLJ220M12.5X25 is now the main large capacitor and Chemi-Con the alternate. There is one upload file per supplier. | More voltage margin (simulated spikes of 101 to 108 V on 135 V parts) and less MOSFET heat (about 134 W against 163 W at 150 A). Battery copper loses about 2 W more than R11 at 100 A. MOSFET leads sit 1.3 mm from the board edge; the owner agreed to ease the 2 mm rule for this layout. | **Current** |
 | R11 | 29 Dec 03:50, capacitor change 04:46 | Added a 1.5 ohm resistor and 4.7 nF capacitor per phase (R201 to R203, C211 to C213). Nothing else moved. Then the six large capacitors changed from Rubycon 220 uF to Chemi-Con EKYC101ELL331MK25S (330 uF, 100 V), same holes, with the Rubycon kept as the alternate. The fab zip did not change. | The simulated bench test showed spikes of about 98 to 108 V on 100 V MOSFETs. These parts help the lower MOSFETs only. The owner approved the capacitor change. | Replaced by R12 |
 | R10 | 29 Dec 02:43, value fix 03:26 | Rebuilt to Luna's placement. Gate drivers moved onto this board, grouped by the signal connector. One 20-pin and one 6-pin connector. Battery input moved to Luna's end. R180, R181 and R182 later corrected from 10k to 2k. Order files turned 61 degrees to fit 99.2 x 99.2 mm. | The owner: copy Luna's placement, use the Shrimp's circuit, keep it easy to manufacture. The wrong resistors could have damaged the processor. | Replaced by R11 |
 | R10 study | 29 Dec 01:01 | Idea with one gate driver beside each phase. | Dropped: small parts too tightly packed to manufacture easily. | Study only |
@@ -65,8 +65,8 @@ R1 here is the first revision made in this project. It is not the older "BBSHD-R
 
 | Rev | Date (UTC) | What changed | Why | State |
 |---|---|---|---|---|
-| **V9** | 29 Dec 15:43 | KEY circuit fixed. Two more solder jumpers (SJ4, SJ5) set how KEY works, and a clamp keeps the processor's KEY input at 3.3 V. Outline, connectors, screws and wire holes did not move from V8. | In simulation V8 could stay on after being switched off, and a wrong KEY jumper could damage the processor. | **Current**, not cleared to order |
-| V8 | 29 Dec 14:39 | Solder jumpers choose a CAN or UART display and how KEY works (held on by the display, or a button to ground). The KEY button circuit is now fitted, with 200 V diodes. Phase wire slots about 1.6 mm deeper. The 12 V converter shifted to make room. Connectors, screws and wire holes did not move. | Either of the owner's displays works, a Bafang CAN display or the Waveshare 1.75, and 8 AWG phase wires fit. | Replaced by V9. **Do not build.** |
+| **V9** | 29 Dec 15:42 | New KEY jumpers, a clamp diode (D201) on the processor pin, and a different KEY transistor (AO3407A). With KEY on HELD, the calculated draw when off is about 3 uA typical and 15 uA at most. On BTN it is about 200 uA. Both passed the KEY simulation rerun. Shape, connectors, screws and wire holes are the same as V8. | In simulation, V8 could stay on after the display switched it off, and a wrong KEY jumper could damage the processor. | **Current**, not cleared to order |
+| V8 | 29 Dec 14:39 | Solder jumpers choose a CAN or UART display and how KEY works (held on by the display, or a button to ground). The KEY button circuit is now fitted, with 200 V diodes. Phase wire slots about 1.6 mm deeper. The 12 V converter shifted to make room. Connectors, screws and wire holes did not move. | Either of the owner's displays works, a Bafang CAN display or the Waveshare 1.75, and 8 AWG phase wires fit. | **Do not build.** Replaced by V9 because of KEY circuit faults |
 | V7 | 29 Dec 03:14, parts list 03:33 | Display wire carries battery voltage through its own fuse. KEY is a held on/off input at battery voltage. | The owner's decision on how the display switches the controller. | Replaced by V8 |
 | V6 | 29 Dec 02:58 | Wires grouped by cable: main (8), hall, pedal sensor, speed sensor, USB. 6 layers instead of 8. | Cleaner wiring, simpler board. | Replaced |
 | V5 | 29 Dec 02:15, copper fix 02:31 | Straight parallel traces, parts in rows, about 24% less board area, hall pins beside the other wires. Copper cleared under the Bluetooth antenna. | The owner: traces looked jagged and placement looked random. | Replaced |
@@ -77,13 +77,17 @@ R1 here is the first revision made in this project. It is not the older "BBSHD-R
 
 ## Still open
 
-- **Display:** set V9's jumpers for the display used (see "Jumper settings.png"). For a Bafang CAN display, first measure whether KEY gives battery voltage or pulls to ground.
+- **Display:** set V9's jumpers for the display used, from V9's own "Jumper settings.png". V8's settings are different. SJ4 and SJ5 must never be closed together. Don't set DATA to CAN with the Waveshare. For a Bafang CAN display, first measure whether KEY gives battery voltage or pulls to ground.
 - **Phase wires:** 8 AWG chosen. The CAD leaves about 0.4 mm between a 6.5 mm thick wire and the cover wall, so measure the wire's outside diameter.
 - **Capacitors:** measure from a cover screw hole centre to the recess edge. About 5.5 mm means the 25 mm capacitors fit, about 9 mm means they hit.
 - **Cover standoffs:** whether four holes can be tapped in the cover.
 - **Layer spacing:** 2 oz inner copper is thought to be possible. The board maker still has to confirm the insulation thickness between layers on R12. The design assumes 0.1 mm between layers 1-2, 3-4 and 5-6.
 - **Voltage spikes:** simulated only, so check R12 with a scope at slowly rising current.
 - **Firmware:** the supplied Shrimp settings stop at 64 V and need changing for an 84 V pack.
+- **Standby draw:** the display's own draw and the large capacitors' leakage are not in the figures above, so measure them.
+- **Firmware setup:** this board still needs its own VESC firmware target. With KEY on BTN, the board only stays on if the firmware holds it on.
+- **KEY on BTN:** moisture in a connector that leaks KEY to ground could wake the controller. HELD is not affected.
+- **R12 part numbers:** the schematic still shows the part numbers from before the swaps. Buy from the parts list.
 
 ## Adding a revision
 
