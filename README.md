@@ -29,7 +29,7 @@ These are goals, not measured ratings.
 
 ## Open checks
 
-- Have the board maker confirm the layer spacing with 2 oz inner copper.
+- Have the board maker confirm the layer spacing with 2 oz inner copper. `power-board/JLCPCB order files, not cleared/` has a set of files for JLCPCB and the question to send them first.
 - Measure the motor recess to confirm that the large capacitors fit.
 - Measure how a Bafang CAN display drives its KEY wire, then set the V12 jumpers. `logic-board/Jumper settings.png` shows them. Set POWER before connecting a display: BAT puts full battery voltage on its supply wire and destroys a 5 V display.
 - Make firmware for this board. The closest VESC build found, for the Luna BBSHD, does not match all of its pins. The settings supplied with the source design stop at 64 V, below an 84 V battery.

@@ -1,0 +1,35 @@
+BBSHD power board R12 at JLCPCB. NOT CLEARED TO ORDER.
+
+SEND THIS TO JLCPCB SUPPORT FIRST (attach the Gerber zip)
+"I have a 6 layer board, 1.6 mm thick, with 2 oz finished copper on all six layers, for two-sided Standard assembly.
+1. What layer stack would you use? Please list the finished thickness of every copper and insulation layer.
+2. My design needs about 0.10 mm of insulation between L1-L2, L3-L4 and L5-L6, with 0.39 mm cores between L2-L3 and L4-L5. Can you build that with 2 oz copper on both sides of each gap? If not, what is the thinnest you can guarantee, before and after pressing?
+3. Vias are 0.3 mm holes in 0.5 mm pads, many of them inside solder pads. Will all of them be resin filled and copper capped? The narrowest track is 0.17 mm and the smallest gap is about 0.18 mm. Is that accepted at 2 oz on inner and outer layers?
+4. Can this board go through your Standard two-sided assembly with 2 oz inner copper?
+5. The panel is 89.5 x 101.6 mm with 5 mm rails on the two long sides and none on the short sides. Parts are at least 2.58 mm from the short edges. Is that accepted?
+6. Can you supply IPTC020N13NM6ATMA1 (your C9900174069), genuine Infineon, 12 per board, and at what price and lead time?"
+
+ORDER SETTINGS
+Size: 89.5 x 101.6 mm. Panel by customer, one design, one board per panel.
+Layers: 6, in this order: F_Cu, In1_Cu, In2_Cu, In3_Cu, In4_Cu, B_Cu
+Thickness: 1.6 mm. Outer copper 2 oz, inner copper 2 oz. Finish: ENIG.
+Vias: epoxy filled and capped.
+Assembly: Standard, both sides. Edge rails and fiducials: added by customer.
+Mark on board: "specify location" (JLCJLCJLCJLC is on the rail).
+Ask them to confirm production files and parts placement before they build.
+
+CHECK IN THE PLACEMENT PREVIEW
+Compare every red dot in "Check these in the placement preview.png".
+Rotations follow published corrections for the gate drivers and the usual cathode-left rule for the diodes. For the MOSFETs no published rule was found, so they are set like other chips of that shape. If the preview shows them turned, change all twelve by the same amount.
+
+AFTER ASSEMBLY
+Cut the seven tabs with a small saw or side cutters and file them flush. Do not snap the board out: bending can crack the ceramic capacitors.
+By hand: phase and battery wires first, then JM, JP and the six large capacitors.
+
+PUBLISHED ASSEMBLY FEES, USD, per order (read 29 Dec 2026)
+Two-sided setup 51.12, stencils 16.42, fixtures 16.42, loading 18 part types 27.54. About 112 in total.
+Board, parts, shipping, duty and optional X-ray are extra. Sending in our own parts adds at least 10 for handling, plus refundable duty and tax.
+
+STILL OPEN BEFORE ORDERING
+Insulation thickness (above), capacitor fit in the motor recess, no prototype built yet.
+The board itself is unchanged from R12. Only the frame around it is new. KiCad check: 0 unconnected; the only errors are the closely spaced break-off holes, which are meant to be that close.
