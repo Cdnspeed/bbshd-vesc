@@ -11,5 +11,6 @@
 	(lib (name "PCB Symbol") (type "KiCad") (uri "${KIPRJMOD}/Idividual Parts Footprints, Symbols, 3D CAD/PCB Symbol.kicad_sym") (options "") (descr ""))
   (lib (name "SCT2330TVBR") (type "KiCad") (uri "${KIPRJMOD}/Idividual Parts Footprints, Symbols, 3D CAD/SCT2330TVBR.kicad_sym") (options "") (descr ""))
   (lib (name "AP2553W6") (type "KiCad") (uri "${KIPRJMOD}/Idividual Parts Footprints, Symbols, 3D CAD/AP2553W6.kicad_sym") (options "") (descr ""))
+  (lib (name "EJ2832AA2") (type "KiCad") (uri "${KIPRJMOD}/Idividual Parts Footprints, Symbols, 3D CAD/EJ2832AA2.kicad_sym") (options "") (descr ""))
   (lib (name "BBSHD")(type "KiCad")(uri "${KIPRJMOD}/BBSHD.kicad_sym")(options "")(descr ""))
 )

@@ -1,6 +1,6 @@
 import pcbnew,json,sys
-b=pcbnew.LoadBoard(sys.argv[1]);T=1e6;F='/w/pk12/BBSHD Logic V11.kicad_pcb'
-ID=json.load(open('/w/ids12.json'));RN={'JM':'JM1','JP':'JP1'}
+b=pcbnew.LoadBoard(sys.argv[1]);T=1e6;F='/w/pk13/BBSHD Logic V12.kicad_pcb'
+ID=json.load(open('/w/ids13.json'));RN={'JM':'JM1','JP':'JP1'}
 for f in b.Footprints():
     r=f.GetReference()
     if r in ID:f.SetPath(pcbnew.KIID_PATH('/'+ID[r]));f.SetSheetname('/')
@@ -22,6 +22,9 @@ for r in('D104','D105'):
 for r in('SJ1','SJ2','SJ3','SJ4','SJ5','SJ6','SJ7'):
     for q in b.FindFootprintByReference(r).GetFields():
         if q.GetName()=='Description':q.SetText('Solder jumper, %d pads, shipped open: no part to buy'%(2 if r in('SJ4','SJ5','SJ6') else 3));q.SetVisible(False)
+for q in b.FindFootprintByReference('U2').GetFields():
+    v={'Link':'https://www.digikey.com/en/products/detail/ramxeed/EJ2832AA2/21676145','Description':'Bluetooth low energy module, nRF52832, 28 pads','Datasheet':'https://www.kagafei.com/jp/products/wireless-modules/bluetooth/File/__icsFiles/afieldfile/2025/12/09/EJ2832AA1_AA2_DataSheet_V1_1_20240326E.pdf','Manufacturer_Part_Number':''}.get(q.GetName())
+    if v is not None:q.SetText(v)
 f=b.FindFootprintByReference('D202');have={q.GetName() for q in f.GetFields()}
 for k,v in {'*Package/Footprint': 'DO-221AC', 'Manufacturer': 'Vishay', 'Mfg Part #': 'VSSAF510-M3/H', 'Type': 'SMD', 'Your Instructions / Notes': '', 'Ordered': '', 'Link': '', 'Height': '', 'Manufacturer_Name': '', 'Manufacturer_Part_Number': '', 'Mouser Part Number': '', 'Mouser Price/Stock': '', 'Sim.Device': '', 'Sim.Pins': ''}.items():
     if k not in have:q=pcbnew.PCB_FIELD(f,pcbnew.FIELD_T_USER,k);q.SetText(v);q.SetVisible(False);q.SetLayer(pcbnew.F_Fab);f.Add(q)
@@ -33,7 +36,7 @@ def txt(t,x,y,a,s,h=.8,w=.15):
     v=(-a-19.5)%180          # angle in the squared-up view
     if v>90:v-=180
     q.SetTextAngleDegrees((v+19.5)%360);b.Add(q)
-LB=json.load(open('/w/lab12.json'))
+LB=json.load(open('/w/lab13.json'))
 for t,x,y,a,s,h in LB['t']:txt(t,x,y,a,s,h)
 for P in LB['l']:
     for p,q in zip(P,P[1:]+P[:1]):

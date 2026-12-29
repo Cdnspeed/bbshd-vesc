@@ -1,9 +1,9 @@
 import json,re,csv,collections
 from openpyxl import Workbook
 from openpyxl.styles import Font,PatternFill,Alignment,Border,Side
-OUT='/mnt/project-files/BBSHD-Logic-V11/Parts list/'
+OUT='/mnt/project-files/BBSHD-Logic-V12/Parts list/'
 FX=0.72
-o=json.load(open('/root/w/bomx12.json'))
+o=json.load(open('/root/w/bomx13.json'))
 fit=collections.defaultdict(list)
 for x in o:
     if x['dnp'] or not x.get('f_Mfg Part #'): continue
@@ -22,7 +22,7 @@ D={
 'RT8259GJ6':('5 V converter, 24 V 1.2 A, TSOT-23-6',None,'Richtek',None,'Obsolete',None,'BUY FROM LCSC: C425775, 15,005 in stock, from $0.13. Discontinued at DigiKey, so buy spares; a future revision should move to a current part.'),
 'AZ1117CH-3.3TRG1':('3.3 V regulator, 1 A, SOT-223',None,'Diodes Incorporated','AZ1117CH-3.3TRG1DICT-ND','235,717',round(.32*FX,2),''),
 'SN65HVD1050AQDRQ1':('CAN transceiver, SOIC-8',None,'Texas Instruments','296-23669-1-ND','2,839',3.63,''),
-'EYSGJNZWY':('Bluetooth module, nRF51822',None,'Taiyo Yuden / Kaga FEI',None,'Obsolete',None,'NOT IN THE CARTS. Discontinued. Only brokers list it (Dasenic claims 5,994 at $7.25; not verified). It is only for the phone app; leave it off unless you want that.'),
+'EJ2832AA2':('Bluetooth module, nRF52832, 5.1 x 11.3 mm',None,'KAGA FEI','865-EJ2832AA2CT-ND','265',15.21,'New in V12, replaces the discontinued EYSGJNZWY. Do not fit an EYSGJNZWY on V12, or this part on V11 or older: one pad needs a different voltage. Arrow and Verical listed 748 at about $13.09. Needs its own firmware loaded once.'),
 'C3E-8.000-12-1020-R':('Crystal, 8 MHz',None,'Aker','3997-C3E-8.000-12-1020-RCT-ND','431',.61,''),
 'B3U-1000PM':('Boot button','B3U-1000P','Omron','SW1020CT-ND','114,636 ('+O+')',1.17,'Same switch. The PM version is only sold as a 1,000 piece reel.'),
 '636101111001':('Antenna socket, U.FL type',None,'Wurth Elektronik','732-636101111001CT-ND','21,846 ('+O+')',.59,'Only needed with the Bluetooth module.'),
@@ -104,7 +104,7 @@ assert set(D)==set(fit),(set(fit)-set(D),set(D)-set(fit))
 wb=Workbook();ws=wb.active;ws.title='Parts list'
 F=lambda **k:Font(name='Arial',size=k.pop('size',10),**k)
 W=Alignment(wrap_text=True,vertical='top')
-ws['A1']='BBSHD logic board V11, parts list';ws['A1'].font=F(size=14,bold=True)
+ws['A1']='BBSHD logic board V12, parts list';ws['A1'].font=F(size=14,bold=True)
 ws['A2']='Boards';ws['C2']=1;ws['A2'].font=F();ws['C2'].font=F(bold=True,color='0000FF');ws['C2'].fill=PatternFill('solid',fgColor='FFF2CC')
 ws['D2']=f'Change the yellow cell. Prices are USD per piece, read 28 or 29 Dec 2026 unless a date is shown. Prices read in Canadian dollars were converted at {FX}.';ws['D2'].font=F()
 H=['#','Per board','Needed','Part','Reference','Schematic part number','Part to order','Buy from','Order number','Stock','Price','Cost','Notes']
@@ -117,7 +117,6 @@ for n,(m,d) in enumerate(D.items(),1):
     src='DigiKey'
     if m in LCSC:src='LCSC';num,st,pr=LCSC[m]
     if m in MOU:src='Mouser'
-    if m=='EYSGJNZWY': src='Leave off'
     row=[n,len(refs),f'=B{r}*$C$2',desc,', '.join(refs),m0,part,src,num,st,pr,f'=IF(K{r}="","",C{r}*K{r})',note]
     for i,v in enumerate(row,1):
         c=ws.cell(r,i,v);c.font=F();c.alignment=W
@@ -149,13 +148,13 @@ for t in ('Solder jumpers SJ1 to SJ7 are part of the board: nothing to buy.',
     ws.cell(r,1,t).font=F();r+=1
 for c,w in zip('ABCDEFGHIJKLM',(4,8,8,34,34,25,24,14,30,20,9,9,64)): ws.column_dimensions[c].width=w
 ws.freeze_panes='E5';ws.page_setup.orientation='landscape';ws.page_setup.fitToWidth=1;ws.page_setup.fitToHeight=0;ws.sheet_properties.pageSetUpPr.fitToPage=True
-wb.save(OUT+'BBSHD-Logic-V11 parts list.xlsx')
+wb.save(OUT+'BBSHD-Logic-V12 parts list.xlsx')
 for f,h,rows in(('DigiKey upload, one board.csv','DigiKey Part Number',dk),('LCSC upload, one board.csv','LCSC Part Number',lc),('Mouser upload, one board.csv','Mouser Part Number',mo)):
     with open(OUT+f,'w',newline='') as fh:
         w=csv.writer(fh);w.writerow(['Quantity',h,'Manufacturer Part Number','Customer Reference']);w.writerows(rows+([[2,'C25744','0402WGF1002TCE','Spare for R156 R158']] if f.startswith('LCSC') else []))
 # check
 allr=[x['ref'] for x in o if not x['dnp'] and x.get('f_Mfg Part #')]
-got=[a for q in dk+lc+mo for a in q[3].split()]+fit['EYSGJNZWY']
+got=[a for q in dk+lc+mo for a in q[3].split()]
 assert sorted(got)==sorted(allr) and len(set(got))==len(got)
 assert all(q[0]==len(q[3].split()) and q[1] for q in dk+lc+mo)
 dn=[x['ref'] for x in o if x['dnp']];assert not set(dn)&set(got)
