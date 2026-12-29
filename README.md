@@ -14,7 +14,7 @@ A VESC-based motor controller meant to fit in the stock controller's space on a 
 | Board | Revision | Folder | State |
 |---|---|---|---|
 | Power board | R12, 6 layers, 2 oz copper | [power-board](power-board) | Routed. Order files exist but are not cleared for ordering. |
-| Logic board | V12, 6 layers | [logic-board](logic-board) | Routed. Needs a review, firmware for this board and a bench test. No order files yet. |
+| Logic board | V12, 6 layers | [logic-board](logic-board) | Routed. Needs a review, firmware for this board and a bench test. JLCPCB order files exist but are not cleared for ordering. |
 
 R12 and V12 go together. [REVISIONS.md](REVISIONS.md) records every revision, what changed and why.
 

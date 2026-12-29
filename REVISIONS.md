@@ -7,7 +7,7 @@ Last updated 29 December 2026, 21:17 UTC.
 | Board | Revision | Folder | State |
 |---|---|---|---|
 | Power board | **R12** | power-board/ | **Not cleared to order.** Order files made, in "power-board/order-files (NOT CLEARED TO ORDER)". MOSFET footprint checked. Before paying, confirm the insulation thickness between layers with the board maker and check the capacitor fit. A separate set for JLCPCB is in its "JLCPCB order files, not cleared" subfolder. |
-| Logic board | **V12** | logic-board/ | **Not cleared to order.** Its supplies, sensor inputs and KEY circuit passed in simulation. It still needs the owner's review, a firmware setup for this board and a bench test. The parts list and supplier upload files are made, but no board fabrication files yet. |
+| Logic board | **V12** | logic-board/ | **Not cleared to order.** Its supplies, sensor inputs and KEY circuit passed in simulation. It still needs the owner's review, a firmware setup for this board and a bench test. JLCPCB order files are in "logic-board/JLCPCB order files, not cleared". |
 
 R12 and V12 go together. **Neither board has been built or tested.** Results so far come from KiCad checks and simulation.
 
