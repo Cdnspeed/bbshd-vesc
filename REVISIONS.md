@@ -1,15 +1,15 @@
 # BBSHD VESC controller: revision log
 
-Last updated 29 December 2026, 17:59 UTC.
+Last updated 29 December 2026, 19:50 UTC.
 
 ## Use these
 
 | Board | Revision | Folder | State |
 |---|---|---|---|
 | Power board | **R12** | power-board/ | **Not cleared to order.** Order files made, in "power-board/order-files (NOT CLEARED TO ORDER)". MOSFET footprint checked. Before paying, confirm the insulation thickness between layers with the board maker and check the capacitor fit. |
-| Logic board | **V10** | logic-board/ | **Not cleared to order.** Its supplies and sensor inputs passed in simulation. It still needs the owner's review, a firmware setup for this board and a bench test. The parts list and supplier upload files are made, but no board fabrication files yet. |
+| Logic board | **V11** | logic-board/ | **Not cleared to order.** Its supplies, sensor inputs and KEY circuit passed in simulation. It still needs the owner's review, a firmware setup for this board and a bench test. The parts list and supplier upload files are made, but no board fabrication files yet. |
 
-R12 and V10 go together. **Neither board has been built or tested.** Results so far come from KiCad checks and simulation.
+R12 and V11 go together. **Neither board has been built or tested.** Results so far come from KiCad checks and simulation.
 
 Do not order anything from "older-revisions/".
 
@@ -17,9 +17,10 @@ Do not order anything from "older-revisions/".
 
 | Power board | Logic board | Notes |
 |---|---|---|
-| R12 | V10 | Current pair |
-| R12 | V9 | Also fits. No known fault that makes it unsafe, but V10 replaces it |
-| R12 | V8 | **Do not build V8.** Same shape and connectors as V9 and V10, but its KEY circuit has faults |
+| R12 | V11 | Current pair |
+| R12 | V10 | Also fits. No known fault that makes it unsafe, but V11 replaces it |
+| R12 | V9 | Also fits. No known fault that makes it unsafe, but later revisions replace it |
+| R12 | V8 | **Do not build V8.** Same shape and connectors as the later ones, but its KEY circuit has faults |
 | R12 | V7 | Also fits, but V7's phase wire slots are too shallow for 8 AWG |
 | R11 | V7 | Replaced pair. Same connectors and screws as R12, with 100 V MOSFETs |
 | R10 | V4 to V7 | Same connectors and screws as R11, but no spike-damping parts |
@@ -66,7 +67,8 @@ R1 here is the first revision made in this project. It is not the older "BBSHD-R
 
 | Rev | Date (UTC) | What changed | Why | State |
 |---|---|---|---|---|
-| **V10** | 29 Dec 17:52 | 10 ohm resistors on the six current sensing inputs (R205 to R210), 1 nF on each hall signal (C202 to C204), and speed sensor resistor R167 from 2k to 3.6k. New 5 V converter (U103, SCT2330TVBR) with a new coil (L102). D101 and D102 removed. The 12 V converter chip is now bought as LM5163DDAR and its coil L101 as Bourns SRR1050A-680Y, on the same pads. Parts list uses the direct swaps, with a Mouser file for R125. The KEY circuit and jumpers are the same as V9. Shape, connectors, screws and wire holes did not move. Notes added to the schematic at 17:57, with no board change. | Cleaner current, hall and speed sensor signals. The old 5 V converter (RT8259) is discontinued. Cheaper, easier parts. The $0.10 coil first suggested for L101 is only rated for 30 V and would see over 70 V, so don't use it. | **Current**, not cleared to order |
+| **V11** | 29 Dec 19:45 | A jumper (SJ7) puts battery voltage or 5 V on the display wire. A second jumper (SJ6) bypasses KEY, so the controller is always on. The 12 V converter is LM5164DDAR again (1 A), and U104 limits the display's 5 V to about 1.2 to 1.3 A. D202, D203, C206, C207, R212 and R213 support and protect that limiter. Shape, connectors, screws and wire holes did not move. | The owner wants the choice of battery voltage or 5 V, a way to bypass KEY, and enough supply for a 1 A display. | **Current**, not cleared to order |
+| V10 | 29 Dec 17:52 | 10 ohm resistors on the six current sensing inputs (R205 to R210), 1 nF on each hall signal (C202 to C204), and speed sensor resistor R167 from 2k to 3.6k. New 5 V converter (U103, SCT2330TVBR) with a new coil (L102). D101 and D102 removed. The 12 V converter chip is now bought as LM5163DDAR and its coil L101 as Bourns SRR1050A-680Y, on the same pads. Parts list uses the direct swaps, with a Mouser file for R125. The KEY circuit and jumpers are the same as V9. Shape, connectors, screws and wire holes did not move. Notes added to the schematic at 17:57, with no board change. | Cleaner current, hall and speed sensor signals. The old 5 V converter (RT8259) is discontinued. Cheaper, easier parts. The $0.10 coil first suggested for L101 is only rated for 30 V and would see over 70 V, so don't use it. | Replaced by V11 |
 | V9 | 29 Dec 15:42 | New KEY jumpers, a clamp diode (D201) on the processor pin, and a different KEY transistor (AO3407A). With KEY on HELD, the calculated draw when off is about 3 uA typical and 15 uA at most. On BTN it is about 200 uA. Both passed the KEY simulation rerun. Shape, connectors, screws and wire holes are the same as V8. | In simulation, V8 could stay on after the display switched it off, and a wrong KEY jumper could damage the processor. | Replaced by V10 |
 | V8 | 29 Dec 14:39 | Solder jumpers choose a CAN or UART display and how KEY works (held on by the display, or a button to ground). The KEY button circuit is now fitted, with 200 V diodes. Phase wire slots about 1.6 mm deeper. The 12 V converter shifted to make room. Connectors, screws and wire holes did not move. | Either of the owner's displays works, a Bafang CAN display or the Waveshare 1.75, and 8 AWG phase wires fit. | **Do not build.** Replaced by V9 because of KEY circuit faults |
 | V7 | 29 Dec 03:14, parts list 03:33 | Display wire carries battery voltage through its own fuse. KEY is a held on/off input at battery voltage. | The owner's decision on how the display switches the controller. | Replaced by V8 |
@@ -79,7 +81,7 @@ R1 here is the first revision made in this project. It is not the older "BBSHD-R
 
 ## Still open
 
-- **Display:** set V10's jumpers for the display used, from V10's own "Jumper settings.png". V8's settings are different. SJ4 and SJ5 must never be closed together. Don't set DATA to CAN with the Waveshare. For a Bafang CAN display, first measure whether KEY gives battery voltage or pulls to ground.
+- **Display:** set V11's jumpers for the display used, from V11's own "Jumper settings.png". Earlier boards' settings are different. SJ4 and SJ5 must never be closed together. Don't set DATA to CAN with the Waveshare. With SJ7 on 5 V, the display has no power while the controller is off, so close SJ6 or use a switch that puts battery voltage on KEY. Closing SJ6 means the controller draws power all the time. For a Bafang CAN display, first measure whether KEY gives battery voltage or pulls to ground.
 - **Phase wires:** 8 AWG chosen. The CAD leaves about 0.4 mm between a 6.5 mm thick wire and the cover wall, so measure the wire's outside diameter.
 - **Capacitors:** measure from a cover screw hole centre to the recess edge. About 5.5 mm means the 25 mm capacitors fit, about 9 mm means they hit.
 - **Cover standoffs:** whether four holes can be tapped in the cover.
@@ -89,9 +91,9 @@ R1 here is the first revision made in this project. It is not the older "BBSHD-R
 - **Standby draw:** the display's own draw and the large capacitors' leakage are not in the figures above, so measure them.
 - **Firmware setup:** this board still needs its own VESC firmware target. With KEY on BTN, the board only stays on if the firmware holds it on.
 - **KEY on BTN:** moisture in a connector that leaks KEY to ground could wake the controller. HELD is not affected.
-- **Part numbers:** the R12 and V10 schematics still show some part numbers from before the swaps. Buy from the parts lists.
-- **V10 supplies:** they passed in simulation. Keep everything powered from 5 V under about 0.4 A in total (estimated at 0.25 A now), because an overload would also cut power to the MOSFET drivers. Heat and electrical noise need a bench test.
-- **V10 sensors:** firmware should correct current readings that come out 0.8% low, and turn off the processor's own pull-ups on the hall inputs.
+- **Part numbers:** the R12 and V11 schematics still show some part numbers from before the swaps. Buy from the parts lists.
+- **V11 supplies:** they passed in simulation. The 12 V converter must be LM5164DDAR, not the LM5163DDAR used on V10. A 1 A display on 5 V gets about 4.3 to 4.45 V at the board, so keep its cable under 0.25 ohm in total, both wires counted. As a rough estimate, the 12 V converter runs 32 to 68 C above its surroundings at 84 V with that display, so measure it on the bench.
+- **Sensors:** firmware should correct current readings that come out 0.8% low, and turn off the processor's own pull-ups on the hall inputs.
 
 ## Adding a revision
 

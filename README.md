@@ -3,20 +3,20 @@
 A VESC-based motor controller meant to fit in the stock controller's space on a Bafang BBSHD mid-drive. It is two stacked boards: a power board and a logic board.
 
 > **Not ready to build. Do not order either board yet.**
-> Neither board has been built or tested. Two checks are still open for R12: whether the large capacitors fit in the motor recess, and whether the board maker can hold the layer spacing with 2 oz inner copper. V10's supplies and sensor inputs passed in simulation, and so did its KEY circuit, tested as V9. V10 still needs a review, firmware for this board and a bench test. Results so far come from KiCad checks and simulation only.
+> Neither board has been built or tested. Two checks are still open for R12: whether the large capacitors fit in the motor recess, and whether the board maker can hold the layer spacing with 2 oz inner copper. V11 passed its simulations, but still needs a review, firmware for this board and a bench test. Results so far come from KiCad checks and simulation only.
 
 ![Power board R12](<power-board/R12 board, component side.png>)
 
-![Logic board V10](<logic-board/Logic board V10, motor side.png>)
+![Logic board V11](<logic-board/Logic board V11, motor side.png>)
 
 ## Current boards
 
 | Board | Revision | Folder | State |
 |---|---|---|---|
 | Power board | R12, 6 layers, 2 oz copper | [power-board](power-board) | Routed. Order files exist but are not cleared for ordering. |
-| Logic board | V10, 6 layers | [logic-board](logic-board) | Routed. Needs a review, firmware for this board and a bench test. No order files yet. |
+| Logic board | V11, 6 layers | [logic-board](logic-board) | Routed. Needs a review, firmware for this board and a bench test. No order files yet. |
 
-R12 and V10 go together. [REVISIONS.md](REVISIONS.md) records every revision, what changed and why.
+R12 and V11 go together. [REVISIONS.md](REVISIONS.md) records every revision, what changed and why.
 
 ## Design targets
 
@@ -31,7 +31,7 @@ These are goals, not measured ratings.
 
 - Have the board maker confirm the layer spacing with 2 oz inner copper.
 - Measure the motor recess to confirm that the large capacitors fit.
-- Measure how a Bafang CAN display drives its KEY wire, then set the V10 jumpers. `logic-board/Jumper settings.png` shows them.
+- Measure how a Bafang CAN display drives its KEY wire, then set the V11 jumpers. `logic-board/Jumper settings.png` shows them. Set POWER before connecting a display: BAT puts full battery voltage on its supply wire and destroys a 5 V display.
 - Make firmware for this board. The closest VESC build found, for the Luna BBSHD, does not match all of its pins. The settings supplied with the source design stop at 64 V, below an 84 V battery.
 - Check the voltage spikes with a scope, raising the current slowly.
 
