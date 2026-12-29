@@ -9,5 +9,6 @@
 	(lib (name "SN65HVD1050AQDRQ1") (type "KiCad") (uri "${KIPRJMOD}/Idividual Parts Footprints, Symbols, 3D CAD/SN65HVD1050AQDRQ1.kicad_sym") (options "") (descr ""))
 	(lib (name "UCC27211DRMR") (type "KiCad") (uri "${KIPRJMOD}/Idividual Parts Footprints, Symbols, 3D CAD/UCC27211DRMR.kicad_sym") (options "") (descr ""))
 	(lib (name "PCB Symbol") (type "KiCad") (uri "${KIPRJMOD}/Idividual Parts Footprints, Symbols, 3D CAD/PCB Symbol.kicad_sym") (options "") (descr ""))
+  (lib (name "SCT2330TVBR") (type "KiCad") (uri "${KIPRJMOD}/Idividual Parts Footprints, Symbols, 3D CAD/SCT2330TVBR.kicad_sym") (options "") (descr ""))
   (lib (name "BBSHD")(type "KiCad")(uri "${KIPRJMOD}/BBSHD.kicad_sym")(options "")(descr ""))
 )

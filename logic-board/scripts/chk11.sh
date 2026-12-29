@@ -1,0 +1,2 @@
+n=$1; cd /root/w; mkdir -p n$n; cp n1001/p.kicad_pro n$n/; sed "s#/w/new3/#/w/n$n/#;s#/w/geo3.json#/w/g$n.json#" geo3.py > gx$n.py
+./k.sh python3 /w/apply11.py $n 2>&1 | grep -v "^$" | tail -5 && ./k.sh kicad-cli pcb drc --severity-all --format json -o /w/n$n/drc.json /w/n$n/p.kicad_pcb >/dev/null; ./k.sh python3 /w/gx$n.py; (python3 drcs.py n$n/drc.json 30|grep -v co_located.*NPTH;python3 gaps.py g$n.json) > n$n/d.txt

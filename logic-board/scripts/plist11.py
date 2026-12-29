@@ -1,13 +1,17 @@
 import json,re,csv,collections
 from openpyxl import Workbook
 from openpyxl.styles import Font,PatternFill,Alignment,Border,Side
-OUT='/mnt/project-files/BBSHD-Logic-V9/Parts list/'
+OUT='/mnt/project-files/BBSHD-Logic-V10/Parts list/'
 FX=0.72
-o=json.load(open('/root/w/bomx10.json'))
+o=json.load(open('/root/w/bomx11.json'))
 fit=collections.defaultdict(list)
 for x in o:
     if x['dnp'] or not x.get('f_Mfg Part #'): continue
     fit[x['f_Mfg Part #'].strip()].append(x['ref'])
+def split(m,refs):
+    a=[r for r in fit[m] if r in refs];assert len(a)==len(refs),(m,a)
+    fit[m]=[r for r in fit[m] if r not in refs];fit[m+'|b']=a
+split('TNPW04022K00BEED','R149 R151 R153 R164 R168'.split());split('SMF4L5.0A','D111 D112 D113 D114 D116 D117 D118 D126'.split());split('GRT31CC71E226ME13K','C110 C111 C112 C113'.split())
 key=lambda r:(re.match(r'[A-Z]+',r)[0],[int(n) for n in re.findall(r'\d+',r)])
 O='Oct 2026'
 # mpn: (description, order part (None=same), maker, DK number, stock, price USD, note, src)
@@ -68,32 +72,57 @@ D={
 'BZT52C13-TP':('Zener diode, 13 V, SOD-123','MMSZ5243B-TP','Micro Commercial Components','MMSZ5243B-TPMSCT-ND','3,424',.14,'Original is out of stock. Same maker, voltage, power and size.'),
 'AO3407A':('MOSFET, P-channel 30 V, SOT-23, KEY circuit',None,'Alpha & Omega Semiconductor','785-1006-1-ND','382,246',round(.83*FX,2),'Do not swap: chosen because it needs at least 1.4 V to switch on. Marked not for new designs, but well stocked.'),
 }
+CHK='Same maker, 100 V, same pins and enable threshold (1.45 to 1.55 V) as the LM5164, compared in both TI datasheets. 0.5 A instead of 1 A; the load is estimated at 0.2 A. Read 29 Dec 2026.'
+def lc_(m,desc,part,mk,note):D[m]=(desc,part,mk,None,None,None,note)
+lc_('LM5164QDDARQ1','12 V converter, 100 V 0.5 A, SO-8 with pad','LM5163DDAR','Texas Instruments',CHK)
+lc_('STM32F405RGT6','Processor, LQFP-64',None,'STMicroelectronics','Same part as at DigiKey, about $9 cheaper.')
+lc_('SN65HVD1050AQDRQ1','CAN transceiver, SOIC-8','SN65HVD1050DR','Texas Instruments','Same chip without the automotive grade.')
+lc_('SCT2330TVBR','5 V converter, 3 A, TSOT-23-6',None,'Silicon Content Technology','New in V10, replaces the discontinued RT8259. Stock page from 19 Oct 2026; recheck.')
+lc_('SMMS0630-100M','Inductor, 10 uH 5.5 A, 5 V converter',None,'Shun Xiang Nuo','New in V10. Stands the converter\'s 5 A fault limit.')
+lc_('GRT31CC71E226ME13K|b','Capacitor, 22 uF 25 V X5R 1206, 5 V and 3.3 V','GRM31CR61E226KE15L','Murata','Only for these four. C106 to C108 keep the X7S part.')
+lc_('TNPW040210K0BEED','Resistor, 10 kOhm 1%, 0402','0402WGF1002TCE','UNI-ROYAL','Fit all 10 kOhm places. The LCSC file adds two more for R156 and R158.')
+lc_('TNPW04021K00BEED','Resistor, 1 kOhm 1%, 0402','0402WGF1001TCE','UNI-ROYAL','')
+lc_('TNPW0402220RBEED','Resistor, 220 Ohm 1%, 0402','0402WGF2200TCE','UNI-ROYAL','')
+lc_('TNPW04022K00BEED|b','Resistor, 2 kOhm 1%, 0402','0402WGF2001TCE','UNI-ROYAL','Only for these five. R172, R178 and R179 keep the 0.1% part.')
+lc_('CGA2B3X7R1H104K050EE','Capacitor, 0.1 uF 50 V X7R 0402','CL05B104KB54PNC','Samsung','')
+lc_('SMF4L5.0A|b','Surge protection diode, 5 V','SMF5.0A','MDD','Only for these eight. D106 and D107 keep the original.')
+lc_('AO3407A','MOSFET, P-channel 30 V, SOT-23, KEY circuit',None,'Alpha & Omega Semiconductor','Take only the one made by AOS (Alpha & Omega). Copies are sold under this number and their switch-on voltage is unknown.')
+lc_('MLZ1608N3R3LTD25','Ferrite bead, 600 Ohm, 0603','BLM18KG601SN1D','Murata','Replaces the 3.3 uH filter coil, which is nearly out of stock.')
+D['SRR1050A-680Y']=('Inductor, 68 uH 1.65 A ferrite, 12 V converter',None,'Bourns','SRR1050A-680YCT-ND','12,755',round(1.72*FX,2),'Used instead of the SMMS1040-680MT, whose maker limits it to 30 V; this coil sees over 70 V. Fits the same pads.')
+D['RC0402FR-0710RL']=('Resistor, 10 Ohm 1%, 0402, current sensing inputs',None,'YAGEO','311-10.0LRCT-ND','142,765',round(.15*FX,2),'New in V10. Do not fit a higher value.')
+D['RC0402FR-073K6L']=('Resistor, 3.6 kOhm 1%, 0402, speed sensor',None,'YAGEO','311-3.6KLRCT-ND','119',.10,'Was 2 kOhm in V9. Price approximate.')
+D['TNPW080566K5BEEA']=('Resistor, 66.5 kOhm 0.1%, 0805',None,'Vishay','71-TNPW080566K5BEEA','4,035',.50,'BUY FROM MOUSER, together with the three for the power board. Keep this part: it runs at about 0.1 W.')
 D={k:v for k,v in D.items() if k in fit}
-LCSC={'LM5164QDDARQ1':('C477928','LM5164DDAR'),'RT8259GJ6':('C425775','RT8259GJ6')}
+LCSC={'LM5164QDDARQ1':('C2873264','5,738',1.83),'STM32F405RGT6':('C15742','1,687',5.27),'SN65HVD1050AQDRQ1':('C14019','9,769',.40),'SCT2330TVBR':('C509067','3,040',.72),'SMMS0630-100M':('C128692','110,040',.05),
+'GRT31CC71E226ME13K|b':('C77091','41,370',.13),'TNPW040210K0BEED':('C25744','12,498,900',.01),'TNPW04021K00BEED':('C11702','3,469,500',.01),'TNPW0402220RBEED':('C25091','1,266,600',.01),'TNPW04022K00BEED|b':('C4109','5,768,200',.01),
+'CGA2B3X7R1H104K050EE':('C307331','1,493,200',.01),'SMF4L5.0A|b':('C193402','361,000',.02),'AO3407A':('C15155','53,565',.10),'MLZ1608N3R3LTD25':('C85833','1,363,100',.01)}
+MOU={'TNPW080566K5BEEA'}
 assert set(D)==set(fit),(set(fit)-set(D),set(D)-set(fit))
 wb=Workbook();ws=wb.active;ws.title='Parts list'
 F=lambda **k:Font(name='Arial',size=k.pop('size',10),**k)
 W=Alignment(wrap_text=True,vertical='top')
-ws['A1']='BBSHD logic board V9, parts list';ws['A1'].font=F(size=14,bold=True)
+ws['A1']='BBSHD logic board V10, parts list';ws['A1'].font=F(size=14,bold=True)
 ws['A2']='Boards';ws['C2']=1;ws['A2'].font=F();ws['C2'].font=F(bold=True,color='0000FF');ws['C2'].fill=PatternFill('solid',fgColor='FFF2CC')
 ws['D2']=f'Change the yellow cell. Prices are USD per piece, read 28 or 29 Dec 2026 unless a date is shown. Prices read in Canadian dollars were converted at {FX}.';ws['D2'].font=F()
 H=['#','Per board','Needed','Part','Reference','Schematic part number','Part to order','Buy from','Order number','Stock','Price','Cost','Notes']
 def head(r,h=H):
     for i,t in enumerate(h,1):
         c=ws.cell(r,i,t);c.font=F(bold=True,color='FFFFFF');c.fill=PatternFill('solid',fgColor='1F3A5F');c.alignment=W
-head(4);r=5;dk=[];lc=[]
+head(4);r=5;dk=[];lc=[];mo=[]
 for n,(m,d) in enumerate(D.items(),1):
-    desc,sub,mk,num,st,pr,note=d;refs=sorted(fit[m],key=key);part=sub or m
+    desc,sub,mk,num,st,pr,note=d;refs=sorted(fit[m],key=key);m0=m.split('|')[0];part=sub or m0
     src='DigiKey'
-    if m in LCSC: src='LCSC';num=LCSC[m][0];pr={'LM5164QDDARQ1':2.53,'RT8259GJ6':.13}[m];st={'LM5164QDDARQ1':'175','RT8259GJ6':'15,005'}[m]
+    if m in LCSC:src='LCSC';num,st,pr=LCSC[m]
+    if m in MOU:src='Mouser'
     if m=='EYSGJNZWY': src='Leave off'
-    row=[n,len(refs),f'=B{r}*$C$2',desc,', '.join(refs),m,part,src,num,st,pr,f'=IF(K{r}="","",C{r}*K{r})',note]
+    row=[n,len(refs),f'=B{r}*$C$2',desc,', '.join(refs),m0,part,src,num,st,pr,f'=IF(K{r}="","",C{r}*K{r})',note]
     for i,v in enumerate(row,1):
         c=ws.cell(r,i,v);c.font=F();c.alignment=W
-    if part!=m: ws.cell(r,7).fill=PatternFill('solid',fgColor='FCE4D6')
+    if part!=m0: ws.cell(r,7).fill=PatternFill('solid',fgColor='FCE4D6')
     if src!='DigiKey': ws.cell(r,8).fill=PatternFill('solid',fgColor='FFE699')
     ws.cell(r,11).number_format=ws.cell(r,12).number_format='$0.00'
     if src=='DigiKey': dk.append([len(refs),num,part,' '.join(refs)])
+    if src=='Mouser':mo.append([len(refs),num,part,' '.join(refs)])
     if src=='LCSC': lc.append([len(refs),num,part,' '.join(refs)])
     r+=1
 for ref,p,w,pins in(('JM1','MTMM-110-09-L-D-350','signal',20),('JP1','MTMM-103-09-L-D-350','supply',6)):
@@ -106,26 +135,26 @@ last=r-1
 ws.cell(r,2,f'=SUM(B5:B{last})');ws.cell(r,4,'Total, priced lines only');ws.cell(r,12,f'=SUM(L5:L{last})').number_format='$0.00'
 for i in(2,4,12): ws.cell(r,i).font=F(bold=True)
 r+=2
-for t in ('Orange = a substitute for the schematic part; the schematic still has the original. Yellow = not from DigiKey.',
+for t in ('Orange = a substitute for the schematic part; the schematic still has the original. Yellow = not from DigiKey. LCSC prices are the lowest shown and may need volume; small parts have a minimum order, often 100.',
  'Not included: bare board, wires, M2 screws and standoffs, Tag-Connect TC2030 programming cable, and an antenna if you fit the Bluetooth module.',
- 'Quantities are exact, except two extra 10 kOhm resistors in the DigiKey file (see below). For hand assembly, add 5 to 10 spares of each 0402 and 0603 part; they are easy to lose.'):
+ 'Quantities are exact, except two extra 10 kOhm resistors in the LCSC file (see below). For hand assembly, add 5 to 10 spares of each 0402 and 0603 part; they are easy to lose.'):
     ws.cell(r,1,t).font=F();r+=1
 r+=1;ws.cell(r,1,'Left off the board on purpose').font=F(size=12,bold=True);r+=1
 for t in ('Solder jumpers SJ1 to SJ5 are part of the board: nothing to buy.',
- 'Pedal sensor pull-ups R156 and R158 (10 kOhm, TNPW040210K0BEED): unfitted as on the Shrimp, but needed if the BBSHD pedal sensor has open-collector outputs (not confirmed). The DigiKey file has two extra 10 kOhm resistors for them.',
+ 'Pedal sensor pull-ups R156 and R158 (10 kOhm, TNPW040210K0BEED): unfitted as on the Shrimp, but needed if the BBSHD pedal sensor has open-collector outputs (not confirmed). The LCSC file has two extra 10 kOhm resistors for them.',
  'Also unfitted on the original Shrimp: R107, R162.'):
     ws.cell(r,1,t).font=F();r+=1
 for c,w in zip('ABCDEFGHIJKLM',(4,8,8,34,34,25,24,14,30,20,9,9,64)): ws.column_dimensions[c].width=w
 ws.freeze_panes='E5';ws.page_setup.orientation='landscape';ws.page_setup.fitToWidth=1;ws.page_setup.fitToHeight=0;ws.sheet_properties.pageSetUpPr.fitToPage=True
-wb.save(OUT+'BBSHD-Logic-V9 parts list.xlsx')
-for f,h,rows in(('DigiKey upload, one board.csv','DigiKey Part Number',dk),('LCSC upload, one board.csv','LCSC Part Number',lc)):
+wb.save(OUT+'BBSHD-Logic-V10 parts list.xlsx')
+for f,h,rows in(('DigiKey upload, one board.csv','DigiKey Part Number',dk),('LCSC upload, one board.csv','LCSC Part Number',lc),('Mouser upload, one board.csv','Mouser Part Number',mo)):
     with open(OUT+f,'w',newline='') as fh:
-        w=csv.writer(fh);w.writerow(['Quantity',h,'Manufacturer Part Number','Customer Reference']);w.writerows(rows+([[2,'TNP10.0KDACT-ND','TNPW040210K0BEED','Spare for R156 R158']] if f.startswith('DigiKey') else []))
+        w=csv.writer(fh);w.writerow(['Quantity',h,'Manufacturer Part Number','Customer Reference']);w.writerows(rows+([[2,'C25744','0402WGF1002TCE','Spare for R156 R158']] if f.startswith('LCSC') else []))
 # check
 allr=[x['ref'] for x in o if not x['dnp'] and x.get('f_Mfg Part #')]
-got=[a for q in dk+lc for a in q[3].split()]+fit['EYSGJNZWY']
+got=[a for q in dk+lc+mo for a in q[3].split()]+fit['EYSGJNZWY']
 assert sorted(got)==sorted(allr) and len(set(got))==len(got)
-assert all(q[0]==len(q[3].split()) and q[1] for q in dk+lc)
+assert all(q[0]==len(q[3].split()) and q[1] for q in dk+lc+mo)
 dn=[x['ref'] for x in o if x['dnp']];assert not set(dn)&set(got)
 print('fitted',len(allr)+2,'dk',len(dk),sum(q[0] for q in dk),'lcsc',lc,'types',len(D)+2)
 print('nompn fitted',sorted(x['ref'] for x in o if not x['dnp'] and not x.get('f_Mfg Part #')))

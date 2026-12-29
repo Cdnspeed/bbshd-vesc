@@ -1,8 +1,8 @@
 import json,math
 from cfg9 import *;from fit9 import g
 import shapely
-from pl10 import P,g
-d=json.load(open('pl1001.json'));R=json.load(open('g1001.json'))
+from pl11 import P,g
+d=json.load(open('pl1102.json'));R=json.load(open('g1102.json'))
 T=dict(H7='KEY',H25='L/RX',H19='BAT+',H24='H/TX',H28='GND',H20='D-',H21='D+',H29='GND',H4='BRK',H30='GND',H3='THR',H31='5V',H32='5V',H6='SPD',H15='5V',H13='GND',H16='HU',H17='HV',H18='HW',H1='TMP',H26='5V',H27='GND',H22='PA',H23='PB',H2='TQ',H10='MOSI',H12='SCK',H11='MISO',H9='CSN',H14='AUX1',H5='AUX2',H8='3V3')
 C={r:HN[r] for r in T}
 O=shapely.union_all([g(n,*d[n][:3],1) for n in d if d[n][3]==1 and n[0]!='H']+[Polygon([k2f(*q) for q in p['polys']['B.Cu']]).buffer(.15) for p in R['pads'] if 'B.Cu' in p['polys']]+[Point(v).buffer(1.6) for v in ST.values()])
@@ -83,5 +83,5 @@ out+=SJL
 b=seek('HALL',86.6,86,5);print('hall',b and b[:4])
 if b:O=O.union(b[4]);TT.append(('HALL',b[1],b[2],b[3]))
 O=shapely.union_all([g(n,*d[n][:3],0) for n in d if d[n][3]==0 and n[0]!='H']+[Point(v).buffer(1.3) for v in HN.values()]+[Point(v).buffer(2.) for v in ST.values()]+[Polygon([k2f(*q) for q in p['polys']['F.Cu']]).buffer(.15) for p in R['pads'] if 'F.Cu' in p['polys']])
-b=seek('BBSHD LOGIC V9',98,100,30);print('title',b and b[:4]);FT=['BBSHD LOGIC V9',*f2k(b[1],b[2]),b[3]-19.5,0,.8]
-json.dump(dict(f=FT,t=out+[(t,*f2k(x,y),a-19.5,1,.8) for t,x,y,a in TT],l=[[f2k(*p) for p in q.simplify(.01).exterior.coords] for _,q in LN]),open('lab10.json','w'));print(len(out))
+b=seek('BBSHD LOGIC V10',98,100,30);print('title',b and b[:4]);FT=['BBSHD LOGIC V10',*f2k(b[1],b[2]),b[3]-19.5,0,.8]
+json.dump(dict(f=FT,t=out+[(t,*f2k(x,y),a-19.5,1,.8) for t,x,y,a in TT],l=[[f2k(*p) for p in q.simplify(.01).exterior.coords] for _,q in LN]),open('lab11.json','w'));print(len(out))

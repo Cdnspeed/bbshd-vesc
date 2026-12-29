@@ -1,6 +1,6 @@
 import pcbnew,json,sys
-b=pcbnew.LoadBoard(sys.argv[1]);T=1e6;F='/w/pk9/BBSHD Logic V9.kicad_pcb'
-ID=json.load(open('/w/ids10.json'));RN={'JM':'JM1','JP':'JP1'}
+b=pcbnew.LoadBoard(sys.argv[1]);T=1e6;F='/w/pk11/BBSHD Logic V10.kicad_pcb'
+ID=json.load(open('/w/ids11.json'));RN={'JM':'JM1','JP':'JP1'}
 for f in b.Footprints():
     r=f.GetReference()
     if r in ID:f.SetPath(pcbnew.KIID_PATH('/'+ID[r]));f.SetSheetname('/')
@@ -30,7 +30,7 @@ def txt(t,x,y,a,s,h=.8,w=.15):
     v=(-a-19.5)%180          # angle in the squared-up view
     if v>90:v-=180
     q.SetTextAngleDegrees((v+19.5)%360);b.Add(q)
-LB=json.load(open('/w/lab10.json'))
+LB=json.load(open('/w/lab11.json'))
 for t,x,y,a,s,h in LB['t']:txt(t,x,y,a,s,h)
 for P in LB['l']:
     for p,q in zip(P,P[1:]+P[:1]):

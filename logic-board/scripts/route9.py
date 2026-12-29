@@ -18,7 +18,7 @@ nets=sorted({p['net'] for p in R['pads'] if p['net'] and 'unconn' not in p['net'
 # class: (halfwidth, clearance)
 Q=float(os.environ.get('CLR','.2'));CL=[(.075,Q),(.25,Q),(.15,Q),(.25,Q),(.225,Q),(.225,Q)]
 def klass(n):
-    if n in('+12V',) or n.startswith(('GL_','LO_','Net-(D123','Net-(D124','Net-(D125','Net-(D101','Net-(D102-K')):return 1
+    if n in('+12V',) or n.startswith(('GL_','LO_','Net-(D123','Net-(D124','Net-(D125','Net-(U103-SW','Net-(U103-BST')):return 1
     if n.startswith(('SH_','GH_','HO_','Net-(IC103-HB','Net-(IC104-HB','Net-(IC105-HB','Net-(D120','Net-(D121','Net-(D122','Net-(U101-SW')):return 3
     if n.startswith(('Net-(U101-BST','Net-(C104','Net-(Q105-D','Net-(D103','KEY','Net-(D104','Net-(D105')) and n!='KEY SIGNAL':return 2
     if n in('+5V','SUPPLY FUSED','DISPLAY BATTERY','Net-(J101-Pad1)','Net-(U2-OUT_ANT)','Net-(U2-OUT_MOD)'):return 2
@@ -235,14 +235,15 @@ for n,L in FIX.items():
             for k,(h,cc) in enumerate(CL):stamp(own[k,l],w[:4],w[4]<h+cc+.004,n)
         w=ddist(poly,.9)
         for k in(4,5):stamp(vown[k],w[:4],w[4]<.225+CL[k][1]-1e-6,n);stamp(vown[k],w[:4],w[4]<.4,BLK)
+KEEP={}
 def routenet(n,pres,viac):
     global sid
     k=int(KC[n]);vk=int(VK[n]);pins=list(pinsof[n]);nm=nets[n];plane=nm in PL
     bias=bias1
-    if nm.startswith('SHUNT LOW') or nm=='USB_DM SIGNAL':
-        o=NI[nm.replace('LOW','HIGH').replace('DM','DP')]
+    if nm.startswith('SHUNT') or nm=='USB_DM SIGNAL':
+        o=NI[nm.replace('LOW','HIGH').replace('DM','DP') if 'HIGH' not in nm else nm.replace('HIGH','LOW')]
         if o in routes:
-            bias=np.ones(N,np.float32)*1.
+            bias=np.ones(N,np.float32)*float(os.environ.get('PB','1.'))
             for u,t in zip(*routes[o][:2]):
                 if t==0:
                     x=u%NX;y=(u%SZ)//NX;l=u//SZ;a=bias.reshape(NL,NY,NX)[l];a[max(y-4,0):y+5,max(x-4,0):x+5]=.35
@@ -252,10 +253,13 @@ def routenet(n,pres,viac):
             if padinfo[q][4]:continue   # through-hole pads touch the plane directly
             if padinfo[q][1] in('U101') and padinfo[q][2]=='9' or (padinfo[q][1]=='U2' and padinfo[q][2]=='28'):continue
             sid+=1;s=np.array(padcells[q]);
-            u,_=search(s,len(s),None,mk,gg,par,sv,sid,n,k,vk,own_,vown_,occ,hist,vhist,pres,viac*.2,bias,lw,NL,NY,NX,H,V,(0,NX,0,NY),True,POK if nm!='GND' else PAL)
-            if u<0:fail.append(q);continue
-            P=[]
-            while u>=0:P.append(u);u=par[u]
+            P=KEEP.get((n,q))
+            if P is not None:P=list(P)
+            else:
+                u,_=search(s,len(s),None,mk,gg,par,sv,sid,n,k,vk,own_,vown_,occ,hist,vhist,pres,viac*.2,bias,lw,NL,NY,NX,H,V,(0,NX,0,NY),True,POK if nm!='GND' else PAL)
+                if u<0:fail.append(q);continue
+                P=[]
+                while u>=0:P.append(u);u=par[u]
             segs.append(P[::-1])
             for a,b in zip(P,P[1:]):
                 if a//SZ!=b//SZ:cells.append(b);kind.append(1);viablock(vk,b%SZ,undo)
@@ -405,7 +409,14 @@ def main(maxit,tlim,resume=None):
         drop=[]
         for i,(sg,fl) in RT0.items():
             nm=n0[i]
-            if nm in PL or nm not in NI or old.get(nm)!=new.get(nm):drop.append(nm);continue
+            if nm in PL and nm in NI and not os.environ.get('NOKEEP'):
+                n=NI[nm];k=int(KC[n]);vk=int(VK[n]);st={int(s_[0]):[int(v) for v in s_] for s_ in sg}
+                for q in pinsof[n]:
+                    pc=set(int(v) for v in padcells[q])
+                    for u0,s_ in st.items():
+                        if u0 in pc and all(own_[k][v] in(FREE,n) for v in s_) and all(vown_[vk][v2%SZ] in(FREE,n) for v1,v2 in zip(s_,s_[1:]) if v1//SZ!=v2//SZ):KEEP[(n,q)]=s_[::-1];break
+                print('keep',nm,len([1 for z in KEEP if z[0]==n]),'of',len(pinsof[n]))
+            if nm in PL or nm not in NI or old.get(nm)!=new.get(nm) or (os.environ.get('DROP') and nm.startswith(os.environ['DROP'])):drop.append(nm);continue
             n=NI[nm];k=int(KC[n]);vk=int(VK[n]);cells=[];kind=[];ok=True
             for S in sg:
                 P=S[::-1]
@@ -441,7 +452,7 @@ def main(maxit,tlim,resume=None):
                     u=q[0][occ[KC[n],q[0]]>1];print('   ',nets[n],KC[n],sorted({(round(X0+(v%NX)*G),round(Y0+(v%SZ)//NX*G),LAY[v//SZ][:3]) for v in u})[:4])
         if not bad:break
         if time.time()-t0>tlim:break
-        rng=np.random.default_rng(it);todo=list(bad)
+        rng=np.random.default_rng(it+1000*int(os.environ.get('SEED','0')));todo=list(bad)
         for n in bad:
             cnt[n]=cnt.get(n,0)+1
             if cnt[n]>=10 and KC[n]!=0 and it>12:
