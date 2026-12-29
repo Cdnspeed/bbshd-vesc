@@ -51,6 +51,6 @@ High-voltage lithium batteries at these currents can cause fire and serious inju
 
 ## Credits and license
 
-The circuits come from the INNOTRACE Shrimp VESC controller, published on the Endless Sphere forum. [THIRD-PARTY.md](THIRD-PARTY.md) lists what comes from others and what was left out.
+The circuits come from the INNOTRACE Shrimp VESC controller, published on the Endless Sphere forum. VESC is Benjamin Vedder's open source motor controller project. [THIRD-PARTY.md](THIRD-PARTY.md) lists what comes from others and what was left out.
 
-No license has been chosen, so no permission to reuse these files is given here.
+This project's own contributions are licensed under CC BY-SA 4.0, the license of Vedder's VESC hardware. The boards are modified copies of the Shrimp, and **the terms for the Shrimp-derived parts are unconfirmed**, so the license does not cover them. See [LICENSE.md](LICENSE.md).
