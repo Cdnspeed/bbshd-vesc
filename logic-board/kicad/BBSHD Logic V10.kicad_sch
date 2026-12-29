@@ -94098,7 +94098,7 @@
 			)
 		)
 	)
-	(text "V10 ADDITIONS\n\nR205 to R210: 10 ohm in series with each current sensing input of IC101.\nThey limit the current when switching spikes push the inputs below ground.\n10 ohm is the most the amplifier allows. Placed beside IC101."
+	(text "V10 ADDITIONS\n\nR205 to R210: 10 ohm in series with each current sensing input of IC101.\nThey limit the current when switching spikes push the inputs below ground.\n10 ohm is the most the amplifier allows. Placed beside IC101.\n\nLIMIT: keep the total load on 5 V (display, sensors, throttle)\nunder about 0.4 A. More can pull down the 12 V gate drive supply.\nFIRMWARE: turn off the processor's internal pull-ups on the hall\ninputs. With 10k in series the low level is otherwise too high."
 		(exclude_from_sim no)
 		(at 1036.32 538.48 0)
 		(effects

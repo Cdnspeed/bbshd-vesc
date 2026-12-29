@@ -66,7 +66,7 @@ for c,x,n,src in(('C202',1040.13,'HALL U SIGNAL','C103'),('C203',1057.91,'HALL V
     y=655.32;s=clone('C116',c,x,y,0);place(s,'Reference',x+2.54,y-1.27,0,'left');place(s,'Value',x+2.54,y+1.27,0,'left');lab(n,x,y-3.81,90);lab('GND',x,y+3.81,270)
     if c!='C205':part(s,'CAP CER 1NF 100V X8R 0402','CGA2B2X8R2A102K050BA','TDK',desc='')
     else:part(s,'CAP CER 0.1UF 50V X7R 0402','CGA2B3X7R1H104K050EE','TDK',desc='')
-text('V10 ADDITIONS\\n\\nR205 to R210: 10 ohm in series with each current sensing input of IC101.\\nThey limit the current when switching spikes push the inputs below ground.\\n10 ohm is the most the amplifier allows. Placed beside IC101.',1036.32,538.48)
+text('V10 ADDITIONS\\n\\nR205 to R210: 10 ohm in series with each current sensing input of IC101.\\nThey limit the current when switching spikes push the inputs below ground.\\n10 ohm is the most the amplifier allows. Placed beside IC101.\\n\\nLIMIT: keep the total load on 5 V (display, sensors, throttle)\\nunder about 0.4 A. More can pull down the 12 V gate drive supply.\\nFIRMWARE: turn off the processor\'s internal pull-ups on the hall\\ninputs. With 10k in series the low level is otherwise too high.',1036.32,538.48)
 text('C202 to C204: 1 nF noise filter on each hall signal, beside the processor.\\nC205: 0.1 uF beside pins VIN and GND of U103.',1036.32,673.1)
 part(sy['R167'],'RES 3.6K OHM 1% 1/16W 0402','RC0402FR-073K6L','YAGEO',desc='')
 part(sy['L101'],'FIXED IND 68UH 1.6A 208MOHM SMD','SRR1050A-680Y','Bourns',desc='')

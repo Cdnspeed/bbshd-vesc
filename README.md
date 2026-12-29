@@ -3,7 +3,7 @@
 A VESC-based motor controller meant to fit in the stock controller's space on a Bafang BBSHD mid-drive. It is two stacked boards: a power board and a logic board.
 
 > **Not ready to build. Do not order either board yet.**
-> Neither board has been built or tested. Two checks are still open for R12: whether the large capacitors fit in the motor recess, and whether the board maker can hold the layer spacing with 2 oz inner copper. V10 still needs a simulation of its new 5 V converter, a review, firmware for this board and a bench test. Results so far come from KiCad checks and simulation only.
+> Neither board has been built or tested. Two checks are still open for R12: whether the large capacitors fit in the motor recess, and whether the board maker can hold the layer spacing with 2 oz inner copper. V10's supplies and sensor inputs passed in simulation, and so did its KEY circuit, tested as V9. V10 still needs a review, firmware for this board and a bench test. Results so far come from KiCad checks and simulation only.
 
 ![Power board R12](<power-board/R12 board, component side.png>)
 
@@ -14,7 +14,7 @@ A VESC-based motor controller meant to fit in the stock controller's space on a 
 | Board | Revision | Folder | State |
 |---|---|---|---|
 | Power board | R12, 6 layers, 2 oz copper | [power-board](power-board) | Routed. Order files exist but are not cleared for ordering. |
-| Logic board | V10, 6 layers | [logic-board](logic-board) | Routed. Needs a simulation of its new 5 V converter, a review, firmware for this board and a bench test. No order files yet. |
+| Logic board | V10, 6 layers | [logic-board](logic-board) | Routed. Needs a review, firmware for this board and a bench test. No order files yet. |
 
 R12 and V10 go together. [REVISIONS.md](REVISIONS.md) records every revision, what changed and why.
 
@@ -37,7 +37,7 @@ These are goals, not measured ratings.
 
 The R12 MOSFET footprint matches the pin list in Infineon's datasheet and three published footprints for the same package. Infineon's own package drawing has not been viewed.
 
-Buy R12's parts from `power-board/parts-list/`. The schematic still shows the part numbers from before some swaps.
+Buy parts from the `parts-list` folders. The schematics still show some part numbers from before the swaps.
 
 ## Folders
 
