@@ -1,13 +1,13 @@
 # BBSHD VESC controller: revision log
 
-Last updated 29 December 2026, 15:45 UTC.
+Last updated 29 December 2026, 15:50 UTC.
 
 ## Use these
 
 | Board | Revision | Folder | State |
 |---|---|---|---|
 | Power board | **R12** | power-board/ | **Not cleared to order.** Order files made, in "power-board/order-files (NOT CLEARED TO ORDER)". MOSFET footprint checked. Before paying, confirm the insulation thickness between layers with the board maker and check the capacitor fit. |
-| Logic board | **V9** | logic-board/ | **Not cleared to order.** Needs the owner's review, a second run of the KEY simulation and a bench test. No order files made yet. |
+| Logic board | **V9** | logic-board/ | **Not cleared to order.** KEY circuit passed a second, separate simulation. Needs the owner's review, firmware for this board and a bench test. No order files made yet. |
 
 R12 and V9 go together. **Neither board has been built or tested.** Results so far come from KiCad checks and simulation.
 

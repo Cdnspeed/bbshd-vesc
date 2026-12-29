@@ -3,7 +3,7 @@
 A VESC-based motor controller meant to fit in the stock controller's space on a Bafang BBSHD mid-drive. It is two stacked boards: a power board and a logic board.
 
 > **Not ready to build. Do not order either board yet.**
-> Neither board has been built or tested. Two checks are still open for R12: whether the large capacitors fit in the motor recess, and whether the board maker can hold the layer spacing with 2 oz inner copper. V9 still needs a review, a second run of the KEY simulation and a bench test. Results so far come from KiCad checks and simulation only.
+> Neither board has been built or tested. Two checks are still open for R12: whether the large capacitors fit in the motor recess, and whether the board maker can hold the layer spacing with 2 oz inner copper. V9 passed two separate simulations of its KEY circuit, but still needs a review, firmware for this board and a bench test. Results so far come from KiCad checks and simulation only.
 
 ![Power board R12](<power-board/R12 board, component side.png>)
 
@@ -14,7 +14,7 @@ A VESC-based motor controller meant to fit in the stock controller's space on a 
 | Board | Revision | Folder | State |
 |---|---|---|---|
 | Power board | R12, 6 layers, 2 oz copper | [power-board](power-board) | Routed. Order files exist but are not cleared for ordering. |
-| Logic board | V9, 6 layers | [logic-board](logic-board) | Routed. Needs review, a second run of the KEY simulation and a bench test. No order files yet. |
+| Logic board | V9, 6 layers | [logic-board](logic-board) | Routed. Needs review, firmware for this board and a bench test. No order files yet. |
 
 R12 and V9 go together. [REVISIONS.md](REVISIONS.md) records every revision, what changed and why.
 
@@ -32,7 +32,7 @@ These are goals, not measured ratings.
 - Have the board maker confirm the layer spacing with 2 oz inner copper.
 - Measure the motor recess to confirm that the large capacitors fit.
 - Measure how a Bafang CAN display drives its KEY wire, then set the V9 jumpers. `logic-board/Jumper settings.png` shows them.
-- Change the firmware settings. The settings supplied with the source design stop at 64 V, below an 84 V battery.
+- Make firmware for this board. Existing VESC builds do not match its pins. The settings supplied with the source design stop at 64 V, below an 84 V battery.
 - Check the voltage spikes with a scope, raising the current slowly.
 
 The R12 MOSFET footprint matches the pin list in Infineon's datasheet and three published footprints for the same package. Infineon's own package drawing has not been viewed.
