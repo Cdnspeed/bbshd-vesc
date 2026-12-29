@@ -1,0 +1,256 @@
+(footprint "CP_12.5x25_FormedLeads_C210"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(tags "100PX220MEFC12.5X20 ")
+	(property "Reference" "REF**"
+		(at 0 -0.5 180)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "5d77b0d7-f51a-4843-a736-ca3ca3c483eb")
+		(effects
+			(font
+				(size 0.05 0.05)
+				(thickness 0.01)
+				(bold yes)
+			)
+		)
+	)
+	(property "Value" "CAP ALUM 330UF 20% 100V RADIAL"
+		(at 0.1 0.5 180)
+		(layer "F.Fab")
+		(uuid "46dc1bca-6c70-4bee-ab02-a514df90f0d2")
+		(effects
+			(font
+				(size 0.05 0.05)
+				(thickness 0.01)
+				(bold yes)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c3155347-8306-4c54-894f-33fe0c51187b")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "330 uF 100 V aluminum electrolytic, 105C, 12.5x25 mm, 5 mm pitch. Alternate: Rubycon 100ZLJ220M12.5X25"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e7136b36-4440-4be5-bf35-84a9a102df0e")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "*Package/Footprint" "Radial, Can"
+		(at 0 0 180)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e863b06b-9691-4dc6-8261-8af4a15dfdef")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer" "Chemi-Con"
+		(at 0 0 180)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a1915ee5-a16b-4780-9bc4-a5afc97aaa74")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Type" "thru-hole"
+		(at 0 0 180)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "89d94f61-3c4f-4f7b-a57e-225bbdf7b72a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Your Instructions / Notes" ""
+		(at 0 0 180)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b469726c-b245-4303-a52d-e535d1078707")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Ordered" ""
+		(at 0 0 180)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7ab163a4-f1ab-45ad-b511-526ff3a2a941")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Link" "https://www.chemi-con.co.jp/products/relatedfiles/capacitor/catalog/KYCLL-e.PDF"
+		(at 0 0 180)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5634a882-8c2d-4239-a793-6a9aba223d32")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Mfg Part #" "EKYC101ELL331MK25S"
+		(at 0 0 180)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "93d7f821-5407-4a76-bd5e-7252d437fc6b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property ki_fp_filters "CP_*")
+	(sheetname "/")
+	(sheetfile "VESC Shrimp_AMPLIFIER.kicad_sch")
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -5.000001 0)
+		(end -4 0)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5a24df18-7dbc-43a4-8156-d25b943846c7")
+	)
+	(fp_line
+		(start -4.5 0.5)
+		(end -4.5 -0.5)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c89a7ddb-abe2-4966-8777-f83c16aae828")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 6.35 0)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "49fe8772-bd58-49fe-ac53-b743bf91fd65")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 6.500001 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "8d6bb38f-8b6e-4c50-ad8f-b2b3fef3b883")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 6.25 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "b1c718e9-8038-4da6-b1aa-9a09fe48e2cf")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(uuid "11a47b57-a2be-4e73-8f4a-9781c085b07b")
+		(effects
+			(font
+				(size 0.05 0.05)
+				(thickness 0.01)
+				(bold yes)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at -2.91673 4.104487)
+		(size 1.4 1.4)
+		(drill 0.8)
+		(layers "*.Mask" "F.Cu" "B.Cu" "In1.Cu" "In2.Cu" "In3.Cu" "In4.Cu")
+		(remove_unused_layers no)
+		(teardrops
+			(best_length_ratio 0.5)
+			(max_length 1)
+			(best_width_ratio 1)
+			(max_width 2)
+			(curved_edges yes)
+			(filter_ratio 0.9)
+			(enabled yes)
+			(allow_two_segments yes)
+			(prefer_zone_connections yes)
+		)
+		(uuid "765c0f7f-7d5f-4c5a-b037-603a17d65981")
+	)
+	(pad "2" thru_hole circle
+		(at 2.571606 4.299852)
+		(size 1.4 1.4)
+		(drill 0.8)
+		(layers "*.Mask" "F.Cu" "B.Cu" "In1.Cu" "In2.Cu" "In3.Cu" "In4.Cu")
+		(remove_unused_layers no)
+		(teardrops
+			(best_length_ratio 0.5)
+			(max_length 1)
+			(best_width_ratio 1)
+			(max_width 2)
+			(curved_edges yes)
+			(filter_ratio 0.9)
+			(enabled yes)
+			(allow_two_segments yes)
+			(prefer_zone_connections yes)
+		)
+		(uuid "865e315b-0a62-46ed-89cb-bfaa7bc18ffa")
+	)
+	(embedded_fonts no)
+)

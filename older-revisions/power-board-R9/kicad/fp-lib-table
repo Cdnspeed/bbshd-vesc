@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Idividual Parts Footprints, Symbols, 3D CAD")(type "KiCad")(uri "${KIPRJMOD}/Idividual Parts Footprints, Symbols, 3D CAD")(options "")(descr ""))
+)

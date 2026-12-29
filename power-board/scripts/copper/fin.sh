@@ -1,0 +1,1 @@
+cd /tmp/w13; python3 fill.py pic > f.txt; grep -v "Cu {" f.txt; python3 wr.py; sleep 1;  (python3 drc.py > drc.txt & python3 run.py | cut -c1-190 > run.txt & bash kdrc.sh > k.txt 2>&1 & wait); cat drc.txt run.txt; grep -v -i "fontconf\|lib_\|getcwd" k.txt | cut -c1-330

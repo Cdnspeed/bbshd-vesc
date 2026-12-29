@@ -1,0 +1,214 @@
+(footprint "R_0402_1005Metric_REDUCED"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
+	(tags "resistor")
+	(property "Reference" "REF**"
+		(at 0.01 -0.1 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "c25ade01-0042-497c-a981-e83158c40af5")
+		(effects
+			(font
+				(size 0.03 0.03)
+				(thickness 0.006)
+				(bold yes)
+			)
+		)
+	)
+	(property "Value" "R_0402_1005Metric_REDUCED"
+		(at 0 0.11 0)
+		(layer "F.Fab")
+		(uuid "c3b59da2-4edb-4ede-8a48-113aa24a330e")
+		(effects
+			(font
+				(size 0.03 0.03)
+				(thickness 0.005)
+				(bold yes)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c18677ff-68e7-4c28-9a5d-a40250b51243")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5a55b96a-c64b-4c18-88b6-a03c04c7262c")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -0.1 -0.225)
+		(end 0.1 -0.225)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b621b687-06de-4ebb-9314-fe9a1f7d4592")
+	)
+	(fp_line
+		(start -0.1 0.225)
+		(end 0.1 0.225)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8b795610-604a-4ee3-989d-b13cd1ff95ce")
+	)
+	(fp_line
+		(start -0.85 0.175)
+		(end -0.85 -0.175)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "cc3ab094-1911-4b43-8d33-5bdfe221e4a8")
+	)
+	(fp_line
+		(start -0.625 -0.4)
+		(end 0.625 -0.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c0ce8ee9-25f9-465c-9044-9d49e66d51f2")
+	)
+	(fp_line
+		(start 0.625 0.4)
+		(end -0.625 0.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "5da5e8d9-4a46-49f4-9096-38b379e0d6de")
+	)
+	(fp_line
+		(start 0.85 -0.175)
+		(end 0.85 0.175)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "391b76ff-dbcb-4642-b153-6c16312134f7")
+	)
+	(fp_arc
+		(start -0.85 -0.175)
+		(mid -0.784099 -0.334099)
+		(end -0.625 -0.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6d0fd52f-8aa1-49cd-836c-8824739bb6de")
+	)
+	(fp_arc
+		(start -0.625 0.4)
+		(mid -0.784099 0.334099)
+		(end -0.85 0.175)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "226ea4cc-d9d9-4858-b313-70c18d726bca")
+	)
+	(fp_arc
+		(start 0.625 -0.4)
+		(mid 0.784099 -0.334099)
+		(end 0.85 -0.175)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "28674e54-1480-4117-8a32-f2e15814ff58")
+	)
+	(fp_arc
+		(start 0.85 0.175)
+		(mid 0.784099 0.334099)
+		(end 0.625 0.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "963cbaad-f2ca-40b2-8970-c6bffe481637")
+	)
+	(fp_rect
+		(start -0.5 -0.25)
+		(end 0.5 0.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "c914042b-b4b9-415c-87f8-44b20462b255")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0.01 0 0)
+		(layer "F.Fab")
+		(uuid "8a841123-ad7f-4fe9-9ba6-47d4ead3f3b2")
+		(effects
+			(font
+				(size 0.03 0.03)
+				(thickness 0.005)
+				(bold yes)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -0.5 0)
+		(size 0.5 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "48182bf3-ed91-4b91-ab2a-c01abaf3005b")
+	)
+	(pad "2" smd roundrect
+		(at 0.5 0)
+		(size 0.5 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.3)
+		(uuid "9cf151e3-9ea6-46b4-a66d-adf2cfdff05c")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

@@ -1,0 +1,6 @@
+*.png binary
+*.zip binary
+*.xlsx binary
+*.kicad_* -text
+*.csv -text
+*.gbr -text

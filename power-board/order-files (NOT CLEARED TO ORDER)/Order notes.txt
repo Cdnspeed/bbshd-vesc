@@ -1,0 +1,13 @@
+BBSHD power board R12, turned 61 degrees for fabrication
+Size 99.2 x 99.2 mm, 6 layers
+Copper: 2 oz on all layers, inner and outer
+Thickness: 1.6 mm
+Layer order: F_Cu, In1_Cu, In2_Cu, In3_Cu, In4_Cu, B_Cu
+Vias in pads and under the MOSFETs: must be resin filled and copper capped (the MOSFET bodies rest flat on the board)
+Smallest via: 0.3 mm hole, 0.5 mm pad
+Smallest track 0.17 mm, smallest gap between nets about 0.18 mm
+To confirm with the fab before ordering: the real layer stack with 2 oz inner copper. The design assumes 0.1 mm between F/In1, In2/In3 and In4/B, and 0.39 mm cores.
+MOSFETs: gate corner and pads checked on 29 Dec 2026 against Infineon's pin table and three published PG-HDSOP-16 footprints. The outer pad ends are 0.87 mm shorter than Infineon's, on purpose, because of the board edge.
+Large capacitors: bend the leads 4 to 5 mm toward the outer edge.
+Use the part positions file in this folder only with these turned files.
+Status: design under review, no prototype built.

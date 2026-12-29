@@ -1,0 +1,1 @@
+O="/mnt/project-files/Shrimp-12FET-R12/VESC Shrimp_AMPLIFIER_12FET"; for e in kicad_pcb kicad_sch; do cp "/mnt/project-files/Shrimp-18FET-R11/VESC Shrimp_AMPLIFIER_18FET/VESC Shrimp_AMPLIFIER.$e" "$O/"; done; cd /tmp/w13; python3 build.py >b.txt || cat b.txt

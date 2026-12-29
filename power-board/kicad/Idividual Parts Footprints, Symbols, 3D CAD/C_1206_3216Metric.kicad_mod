@@ -1,0 +1,275 @@
+(footprint "C_1206_3216Metric"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Capacitor 1206 (3216 Metric), snubber")
+	(tags "capacitor")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "fb4e1a31-5130-4f01-bdc9-4f2abf4a9c6d")
+		(effects
+			(font (size 0.1 0.1) (thickness 0.02) (bold yes))))
+	(property "Value" "CAP CER 4700PF 630V C0G 1206"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "994927e3-aa1c-4b3d-88cf-da84ee76896f")
+		(effects
+			(font (size 0.1 0.1) (thickness 0.02) (bold yes))))
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "db588d15-99fa-44e4-b664-4503d28d412f")
+		(effects
+			(font (size 1.27 1.27) (thickness 0.15))))
+	(property "Description" "Ceramic capacitor, phase snubber"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "251ee87d-01d9-4f37-ad5f-c40a1cc01901")
+		(effects
+			(font (size 1.27 1.27) (thickness 0.15))))
+	(property "*Package/Footprint" "1206"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "98738926-6c65-4018-b5a6-6af43312fbf9")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Manufacturer" "KEMET"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c54089be-0831-494e-a485-8593702f5fb6")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Mfg Part #" "C1206C472JBGACAUTO"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b84a7497-91a3-4339-9eb7-297714bf48bd")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Type" "SMD"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a0183f10-4dac-4a0d-926e-5aae622317e6")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Your Instructions / Notes" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d16d02c3-49ce-4a76-bf51-4075df22d4fa")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Ordered" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e371d2d2-6b7f-418f-9c17-098cf8841494")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Link" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "894c8fbb-fb50-4ef9-8a59-3d7962957481")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "*Mfg Part #" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3b5607ee-0711-4633-9d5a-b541683448af")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Height" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0e8ccee2-0f7a-4ed7-af54-179059372f49")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Manufacturer_Name" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cb1108ea-e889-40b2-9a51-b84c4fe65153")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Manufacturer_Part_Number" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1225d0b8-8d65-4b60-820e-38ed9e4143a0")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Mouser Part Number" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7e3e47f6-870e-4447-a018-312433294e16")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Mouser Price/Stock" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ce223850-466f-4166-9bd4-183cd6ee2eee")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Original Obsolete Part Link" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "dc85c99d-e049-4159-b5c3-2b46eb53aa76")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Original Out Of Stock Part Link" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c4cf7b7e-b65e-43a4-b2bc-3700b8188c40")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Sim.Device" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2fcd4366-1f3d-425f-92a0-2970bbd5ba9e")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Sim.Pins" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "81eb0014-e3c9-4cf0-b8b2-3aa74bd860be")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property ki_fp_filters "C_*")
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -0.65 0.8)
+		(end 0.65 0.8)
+		(stroke
+			(width 0.15)
+			(type solid))
+		(layer "F.SilkS")
+		(uuid "34892c2b-6804-4fbd-b33c-75672b4e8651"))
+	(fp_line
+		(start -0.65 -0.8)
+		(end 0.65 -0.8)
+		(stroke
+			(width 0.15)
+			(type solid))
+		(layer "F.SilkS")
+		(uuid "bd9be18a-9ee9-4b5f-9a46-760cf937cc05"))
+	(fp_line
+		(start -2.2 -1)
+		(end 2.2 -1)
+		(stroke
+			(width 0.05)
+			(type solid))
+		(layer "F.CrtYd")
+		(uuid "a0b7cfa1-ab31-44d8-a4ec-05d5c99f8231"))
+	(fp_line
+		(start 2.2 -1)
+		(end 2.2 1)
+		(stroke
+			(width 0.05)
+			(type solid))
+		(layer "F.CrtYd")
+		(uuid "a6720817-3319-4160-8a6c-146795ea644c"))
+	(fp_line
+		(start 2.2 1)
+		(end -2.2 1)
+		(stroke
+			(width 0.05)
+			(type solid))
+		(layer "F.CrtYd")
+		(uuid "6e3b5a85-d8c9-4d3e-b9fe-b79ae9942c85"))
+	(fp_line
+		(start -2.2 1)
+		(end -2.2 -1)
+		(stroke
+			(width 0.05)
+			(type solid))
+		(layer "F.CrtYd")
+		(uuid "2567b32e-a4cc-428c-af1a-1944d054b75f"))
+	(fp_line
+		(start -1.6 -0.8)
+		(end 1.6 -0.8)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab")
+		(uuid "03c5b87b-dae8-49bc-8b63-d4f34be4f451"))
+	(fp_line
+		(start 1.6 -0.8)
+		(end 1.6 0.8)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab")
+		(uuid "5248eb02-eea8-408f-8011-473fee5f1d11"))
+	(fp_line
+		(start 1.6 0.8)
+		(end -1.6 0.8)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab")
+		(uuid "54ea3f19-1cf8-426a-a76f-2778da66b930"))
+	(fp_line
+		(start -1.6 0.8)
+		(end -1.6 -0.8)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab")
+		(uuid "d49c8ed2-e46a-4c37-b61f-db194ad80391"))
+	(pad "1" smd roundrect
+		(at -1.475 0 0)
+		(size 1.15 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.217391)
+		(uuid "de5d3c28-8b68-496a-ae11-6a8a8f5d3389"))
+	(pad "2" smd roundrect
+		(at 1.475 0 0)
+		(size 1.15 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.217391)
+		(uuid "4955625c-0682-4cef-80a1-5eeceee71541"))
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+		(offset
+			(xyz 0 0 0))
+		(scale
+			(xyz 1 1 1))
+		(rotate
+			(xyz 0 0 0))))

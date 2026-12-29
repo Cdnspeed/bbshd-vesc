@@ -1,0 +1,250 @@
+(footprint "SQW-102-01-L-D-VS"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 0.3 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "4af75f70-d54a-4203-b157-6b2d5fddfdfb")
+		(effects
+			(font (size 0.1 0.1) (thickness 0.02) (bold yes))))
+	(property "Value" "CONN RCPT 2MM 4POS DL VERT SMD"
+		(at 0 -0.4 0)
+		(layer "F.Fab")
+		(uuid "a0e2f0b8-a05e-4986-847e-9fd612167413")
+		(effects
+			(font (size 0.1 0.1) (thickness 0.02) (bold yes))))
+	(property "Datasheet" ""
+		(at -3 -0.000001 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bdb7470f-a219-4f42-9160-895abc39b116")
+		(effects
+			(font (size 1.27 1.27) (thickness 0.15))))
+	(property "Description" "CONN RCPT 2MM 4POS DL VERT SMD"
+		(at -3 -0.000001 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8101dc2a-e6c6-46a8-aa5d-8afd3da63a06")
+		(effects
+			(font (size 1.27 1.27) (thickness 0.15))))
+	(property "*Package/Footprint" "Custom"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6b1e1777-9918-46a4-adfb-d348d83a7575")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Manufacturer" "Samtec Inc."
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ef709e44-e847-4547-a6ab-393310ce21b1")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Type" "SMD"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c51c8639-52eb-49b3-844e-9848d71165ad")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Your Instructions / Notes" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cc03a392-cbe1-4101-ac1e-cd94712eb011")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Ordered" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "99631a36-9985-494f-90af-482a361d9d72")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Link" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8a42f54b-3c31-4d08-bd41-2e3a42b95eb1")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Mfg Part #" "SQW-102-01-L-D-VS"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7c205056-3641-4c1b-aab3-7f92bdd4cbab")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "f44cd93f-5722-48cd-932e-621e479b0c14")
+		(effects
+			(font (size 0.1 0.1) (thickness 0.02) (bold yes))))
+	(fp_line
+		(start -2.35 2.85)
+		(end 2.35 2.85)
+		(stroke
+			(width 0.05)
+			(type default))
+		(layer "F.CrtYd")
+		(uuid "6baa35ae-4d5f-4e03-8c52-adcc1052268e"))
+	(fp_line
+		(start 2.35 2.85)
+		(end 2.35 -2.85)
+		(stroke
+			(width 0.05)
+			(type default))
+		(layer "F.CrtYd")
+		(uuid "0b28ff6a-a6d4-4534-b5bb-73f69e7fbd27"))
+	(fp_line
+		(start 2.35 -2.85)
+		(end -2.35 -2.85)
+		(stroke
+			(width 0.05)
+			(type default))
+		(layer "F.CrtYd")
+		(uuid "6e4df00a-9fbf-40a4-a37a-acafba5bef15"))
+	(fp_line
+		(start -2.35 -2.85)
+		(end -2.35 2.85)
+		(stroke
+			(width 0.05)
+			(type default))
+		(layer "F.CrtYd")
+		(uuid "05f74d8a-63bd-4e2e-aaae-ec50586464d3"))
+	(fp_line
+		(start -2.12 1.975)
+		(end 2.12 1.975)
+		(stroke
+			(width 0.1)
+			(type default))
+		(layer "F.Fab")
+		(uuid "5881336b-521d-4f23-b506-a811fe828e7a"))
+	(fp_line
+		(start 2.12 1.975)
+		(end 2.12 -1.975)
+		(stroke
+			(width 0.1)
+			(type default))
+		(layer "F.Fab")
+		(uuid "cca480ef-293d-4b2f-8c54-5e26fa484e05"))
+	(fp_line
+		(start 2.12 -1.975)
+		(end -2.12 -1.975)
+		(stroke
+			(width 0.1)
+			(type default))
+		(layer "F.Fab")
+		(uuid "2db7dccc-2781-4619-bf87-56f13e24aba4"))
+	(fp_line
+		(start -2.12 -1.975)
+		(end -2.12 1.975)
+		(stroke
+			(width 0.1)
+			(type default))
+		(layer "F.Fab")
+		(uuid "a691a56c-bb76-467c-b9d9-e1265811c0f0"))
+	(fp_line
+		(start -2.12 1.975)
+		(end -2.12 -1.975)
+		(stroke
+			(width 0.15)
+			(type default))
+		(layer "F.SilkS")
+		(uuid "e7c4a79c-ef22-43a5-9366-806375550244"))
+	(fp_line
+		(start 2.12 1.975)
+		(end 2.12 -1.975)
+		(stroke
+			(width 0.15)
+			(type default))
+		(layer "F.SilkS")
+		(uuid "ab481ab9-5184-432a-bdbd-f272befe0e9d"))
+	(fp_circle
+		(center -2.25 -2.6)
+		(end -2.05 -2.6)
+		(stroke
+			(width 0)
+			(type solid))
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "48bc44ef-a86b-4214-820f-7bc2c74cc505"))
+	(pad "1" smd roundrect
+		(at -1 -1.64)
+		(size 1.016 2.24)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.2952755906)
+		(teardrops
+			(best_length_ratio 0.5)
+			(max_length 1)
+			(best_width_ratio 1)
+			(max_width 2)
+			(curved_edges yes)
+			(filter_ratio 0.9)
+			(enabled yes)
+			(allow_two_segments yes)
+			(prefer_zone_connections yes))
+		(uuid "108fb223-b559-43f4-a85e-59f12ae7135a"))
+	(pad "2" smd roundrect
+		(at -1 1.64)
+		(size 1.016 2.24)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.2952755906)
+		(teardrops
+			(best_length_ratio 0.5)
+			(max_length 1)
+			(best_width_ratio 1)
+			(max_width 2)
+			(curved_edges yes)
+			(filter_ratio 0.9)
+			(enabled yes)
+			(allow_two_segments yes)
+			(prefer_zone_connections yes))
+		(uuid "d85b2e89-5c8e-4e35-a66c-1383e9fe368d"))
+	(pad "3" smd roundrect
+		(at 1 -1.64)
+		(size 1.016 2.24)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.2952755906)
+		(teardrops
+			(best_length_ratio 0.5)
+			(max_length 1)
+			(best_width_ratio 1)
+			(max_width 2)
+			(curved_edges yes)
+			(filter_ratio 0.9)
+			(enabled yes)
+			(allow_two_segments yes)
+			(prefer_zone_connections yes))
+		(uuid "18ffa090-7f6c-488f-ab8c-eaf005e1a6f2"))
+	(pad "4" smd roundrect
+		(at 1 1.64)
+		(size 1.016 2.24)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.2952755906)
+		(teardrops
+			(best_length_ratio 0.5)
+			(max_length 1)
+			(best_width_ratio 1)
+			(max_width 2)
+			(curved_edges yes)
+			(filter_ratio 0.9)
+			(enabled yes)
+			(allow_two_segments yes)
+			(prefer_zone_connections yes))
+		(uuid "cd72825b-9c5d-4ec8-896c-b4611a5da082"))
+	(embedded_fonts no))

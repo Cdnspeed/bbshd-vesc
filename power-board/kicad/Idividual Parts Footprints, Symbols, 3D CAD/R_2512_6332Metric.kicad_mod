@@ -1,0 +1,251 @@
+(footprint "R_2512_6332Metric"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Resistor 2512 (6332 Metric), snubber")
+	(tags "resistor")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "680ead1c-1e76-44ad-8cbc-bddbcc7a65c1")
+		(effects
+			(font (size 0.06 0.06) (thickness 0.01) (bold yes))))
+	(property "Value" "RES 1.5 OHM 5% 3W 2512"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "f3d7be05-93ca-4537-9be5-a1f4deb4fb02")
+		(effects
+			(font (size 0.06 0.06) (thickness 0.01) (bold yes))))
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "624b534e-c995-4521-8849-92695f887d4d")
+		(effects
+			(font (size 1.27 1.27) (thickness 0.15))))
+	(property "Description" "Resistor, thick film, phase snubber"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9a405658-eb1f-4373-992b-811204f4baa8")
+		(effects
+			(font (size 1.27 1.27) (thickness 0.15))))
+	(property "*Package/Footprint" "2512"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b63f079b-673c-46f9-a960-73beb2c5fee5")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Manufacturer" "TE Connectivity"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a0fd8e03-ecf2-4d72-895b-03a586e287f5")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Mfg Part #" "35221R5JT"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3f647320-59f4-4c46-a2ca-39f2c21665fd")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Type" "SMD"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d9701296-a623-4f53-8c3e-a0fdae07a614")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Your Instructions / Notes" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "45e65817-afb0-4e93-83ef-335edf152520")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Ordered" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2cc28359-3d9a-49c4-adb8-20b461f9434d")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Link" "https://www.digikey.com/en/products/detail/te-connectivity-passive-product/35221R5JT/5245030"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "86c685c3-c132-4099-9d65-bdba94d4e215")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Height" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b453a2ff-9aab-4288-aaa8-b05f51f152ce")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Manufacturer_Name" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "dafb0f14-827f-40fd-a507-f5947d4709d2")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Manufacturer_Part_Number" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "416e19b8-9af8-4a24-a5f3-a2a8a46bc9c7")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Mouser Part Number" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "488a26bc-de21-4f90-bb66-a4d2d36ce56b")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Mouser Price/Stock" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f70458c9-cd6d-4234-ab33-b3913038ed1f")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Sim.Device" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cb2b1e0e-5e38-47d2-9541-c40149490b54")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property "Sim.Pins" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5f35346e-13d0-4c25-9286-1685c7d1083e")
+		(effects
+			(font (size 1 1) (thickness 0.15))))
+	(property ki_fp_filters "R_*")
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.125 1.6)
+		(end 2.125 1.6)
+		(stroke
+			(width 0.15)
+			(type solid))
+		(layer "F.SilkS")
+		(uuid "1d2af73b-e05a-49e6-90ba-6d3fe6c7f0b3"))
+	(fp_line
+		(start -2.125 -1.6)
+		(end 2.125 -1.6)
+		(stroke
+			(width 0.15)
+			(type solid))
+		(layer "F.SilkS")
+		(uuid "09f5a8ea-e6a4-4f31-8f58-b459e0a50233"))
+	(fp_line
+		(start -3.8 -1.8)
+		(end 3.8 -1.8)
+		(stroke
+			(width 0.05)
+			(type solid))
+		(layer "F.CrtYd")
+		(uuid "3c88830e-d674-4455-8481-822c5114e50a"))
+	(fp_line
+		(start 3.8 -1.8)
+		(end 3.8 1.8)
+		(stroke
+			(width 0.05)
+			(type solid))
+		(layer "F.CrtYd")
+		(uuid "1b74bc83-9c0c-4756-b5d5-2b87af1c93e8"))
+	(fp_line
+		(start 3.8 1.8)
+		(end -3.8 1.8)
+		(stroke
+			(width 0.05)
+			(type solid))
+		(layer "F.CrtYd")
+		(uuid "d27fca83-b575-402e-bf32-6db9ea8621c8"))
+	(fp_line
+		(start -3.8 1.8)
+		(end -3.8 -1.8)
+		(stroke
+			(width 0.05)
+			(type solid))
+		(layer "F.CrtYd")
+		(uuid "ea8abba3-ede7-442a-9de5-a15f4c69acdb"))
+	(fp_line
+		(start -3.175 -1.6)
+		(end 3.175 -1.6)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab")
+		(uuid "885b42fd-f12c-44ed-9cf7-741cd1fd54ca"))
+	(fp_line
+		(start 3.175 -1.6)
+		(end 3.175 1.6)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab")
+		(uuid "f0f139c5-f380-42db-b561-62d6d8d4d069"))
+	(fp_line
+		(start 3.175 1.6)
+		(end -3.175 1.6)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab")
+		(uuid "d35db008-53be-4194-a693-a3051e23c021"))
+	(fp_line
+		(start -3.175 1.6)
+		(end -3.175 -1.6)
+		(stroke
+			(width 0.1)
+			(type solid))
+		(layer "F.Fab")
+		(uuid "075014cd-89fd-4c85-b2b5-24f6622cf4f0"))
+	(pad "1" smd roundrect
+		(at -3 0 0)
+		(size 1.25 3.24)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.2)
+		(uuid "5472d342-0f08-4a05-b1b6-8b12d1c56d65"))
+	(pad "2" smd roundrect
+		(at 3 0 0)
+		(size 1.25 3.24)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.2)
+		(uuid "79b4e1c4-acbf-42f5-8d9a-5540aec20bf8"))
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
+		(offset
+			(xyz 0 0 0))
+		(scale
+			(xyz 1 1 1))
+		(rotate
+			(xyz 0 0 0))))

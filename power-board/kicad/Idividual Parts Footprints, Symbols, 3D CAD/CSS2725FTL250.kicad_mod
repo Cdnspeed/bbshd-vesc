@@ -1,0 +1,266 @@
+(footprint "CSS2725FTL250"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(tags "net tie Current Sense Resistor")
+	(property "Reference" "R**"
+		(at 0 -0.6 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "479e7709-38e8-4867-a962-5de05d9c2876")
+		(effects
+			(font
+				(size 0.05 0.05)
+				(thickness 0.01)
+				(bold yes)
+			)
+		)
+	)
+	(property "Value" "CSS2725FTL250"
+		(at 0 -0.2 0)
+		(layer "F.Fab")
+		(uuid "c3582f36-51e5-404a-a3d5-44768cdd7211")
+		(effects
+			(font
+				(size 0.05 0.05)
+				(thickness 0.01)
+				(bold yes)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c149bf23-5c67-4763-b592-f3916f688fbd")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a0f031c8-d03a-48fa-99e4-0c1501ff271b")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(net_tie_pad_groups "1, 3" "2, 4")
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_poly
+		(pts
+			(xy -0.37 -0.085) (xy -0.7 -0.085) (xy -0.7 0.085) (xy -0.37 0.085)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Cu")
+		(uuid "245470bb-1359-42f7-a769-f67c5f8c7815")
+	)
+	(fp_poly
+		(pts
+			(xy 0.7 -0.085) (xy 0.37 -0.085) (xy 0.37 0.085) (xy 0.7 0.085)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Cu")
+		(uuid "ec62b650-3db4-4eee-aa19-34adaad09e96")
+	)
+	(fp_line
+		(start -0.46 -3.22)
+		(end 0.46 -3.22)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "58d08d20-9cec-48f4-b305-074d617ca487")
+	)
+	(fp_line
+		(start 0.46 3.22)
+		(end -0.46 3.22)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "cd5883f7-44c5-4453-96d2-6daee60f4566")
+	)
+	(fp_line
+		(start -3.94 3.18)
+		(end -3.94 -3.18)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "9f66def2-b69b-45b4-8061-499c605c62bf")
+	)
+	(fp_line
+		(start -3.59 -3.53)
+		(end 3.59 -3.53)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "d0af2498-5076-442d-a0e1-4559684a254c")
+	)
+	(fp_line
+		(start 3.6 3.53)
+		(end -3.59 3.53)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "c32b76a2-9947-41f9-b126-595424688f57")
+	)
+	(fp_line
+		(start 3.94 -3.18)
+		(end 3.94 3.18)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "f208de2d-d56e-49d1-bd61-fdbf3be98e5c")
+	)
+	(fp_arc
+		(start -3.94 -3.18)
+		(mid -3.837487 -3.427487)
+		(end -3.59 -3.53)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "c768db7d-ea67-4c86-b544-e5eab8c93340")
+	)
+	(fp_arc
+		(start -3.59 3.53)
+		(mid -3.837487 3.427487)
+		(end -3.94 3.18)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "388297ec-c303-433e-adb7-faa8b8edc459")
+	)
+	(fp_arc
+		(start 3.59 -3.53)
+		(mid 3.837487 -3.427487)
+		(end 3.94 -3.18)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "285b3c9b-1245-4b36-9c36-28cf892f8e9e")
+	)
+	(fp_arc
+		(start 3.94 3.18)
+		(mid 3.837487 3.427487)
+		(end 3.59 3.53)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "6d6fd809-29c8-4248-84ac-74c9a66e1892")
+	)
+	(fp_line
+		(start -1.245 3.225)
+		(end -1.245 -3.225)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "169d492e-6958-4745-89a4-fcc75de334c9")
+	)
+	(fp_line
+		(start 1.245 -3.225)
+		(end 1.245 3.225)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "055815c3-80f6-4f77-8903-88928c17364f")
+	)
+	(fp_rect
+		(start -3.405 -3.225)
+		(end 3.405 3.225)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "6f64f6b9-c175-4d24-b4c6-1d629610635a")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0.3 0)
+		(layer "F.Fab")
+		(uuid "ba8c6159-82b9-4c52-bc2d-70d3e61f6bf0")
+		(effects
+			(font
+				(size 0.05 0.05)
+				(thickness 0.01)
+				(bold yes)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -2.25 0)
+		(size 3.18 6.86)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.0786163522)
+		(uuid "56ddf93a-8fb6-43ac-b2ad-1585ddb94ed9")
+	)
+	(pad "2" smd roundrect
+		(at 2.25 0 180)
+		(size 3.18 6.86)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.0786163522)
+		(uuid "b52ed783-7bfe-4312-a043-2daecfc02500")
+	)
+	(pad "3" smd circle
+		(at -0.37 0)
+		(size 0.17 0.17)
+		(layers "F.Cu")
+		(uuid "7bf7461d-4f03-43fe-aeec-fe09b8184bcf")
+	)
+	(pad "4" smd circle
+		(at 0.37 0)
+		(size 0.17 0.17)
+		(layers "F.Cu")
+		(uuid "52f20070-c6ea-418d-bbae-c64660e6c635")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/Idividual Parts Footprints, Symbols, 3D CAD/CSS2725FTL250.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

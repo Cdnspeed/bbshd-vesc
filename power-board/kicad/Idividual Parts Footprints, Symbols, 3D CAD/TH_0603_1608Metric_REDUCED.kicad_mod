@@ -1,0 +1,213 @@
+(footprint "TH_0603_1608Metric_REDUCED"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Thermistor SMD 0603 (1608 Metric) Reduced Footprint")
+	(tags "thermistor")
+	(property "Reference" "REF**"
+		(at 0.02 -0.17 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "6df974b4-b819-4abf-a570-cfac24b90f22")
+		(effects
+			(font
+				(size 0.05 0.05)
+				(thickness 0.01)
+				(bold yes)
+			)
+		)
+	)
+	(property "Value" "TH_0603_1608Metric_REDUCED"
+		(at 0 0.17 0)
+		(layer "F.Fab")
+		(uuid "43a2d3f9-8880-4891-bb65-e1f1adf1c2a5")
+		(effects
+			(font
+				(size 0.05 0.05)
+				(thickness 0.01)
+				(bold yes)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0814cc48-e15c-47d7-a42f-32beb2895ccf")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9ae02bb0-5305-4720-96a2-b8307ae3a157")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -0.3 -0.375)
+		(end 0.3 -0.375)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b4ad9560-f58e-447a-bbe1-e2a95d4fbfed")
+	)
+	(fp_line
+		(start 0.3 0.375)
+		(end -0.3 0.375)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "348d8950-ccaf-4d65-8b55-c21a2fad313e")
+	)
+	(fp_line
+		(start -1.15 0.3)
+		(end -1.15 -0.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "11488658-9171-4560-85ef-b72e6c986c3c")
+	)
+	(fp_line
+		(start -0.9 -0.55)
+		(end 0.9 -0.55)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "e04256ed-4414-4806-8ffe-6dabcff647b3")
+	)
+	(fp_line
+		(start 0.9 0.55)
+		(end -0.9 0.55)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "bed0b6b2-4af2-4c2e-82c6-32c9ca545363")
+	)
+	(fp_line
+		(start 1.15 -0.3)
+		(end 1.15 0.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "bf02ca68-1e8d-4b4e-bd03-fb9af4e6fed9")
+	)
+	(fp_arc
+		(start -1.15 -0.3)
+		(mid -1.076777 -0.476777)
+		(end -0.9 -0.55)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f393007b-9d4c-4ef9-af7c-c699686da742")
+	)
+	(fp_arc
+		(start -0.9 0.55)
+		(mid -1.076777 0.476777)
+		(end -1.15 0.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "40f5fc8b-f18c-4644-b223-3def340a4eb1")
+	)
+	(fp_arc
+		(start 0.9 -0.55)
+		(mid 1.076777 -0.476777)
+		(end 1.15 -0.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "71dcc97b-d1b8-45d9-85d7-38cdb24dae9b")
+	)
+	(fp_arc
+		(start 1.15 0.3)
+		(mid 1.076777 0.476777)
+		(end 0.9 0.55)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6eebaf3d-ff6c-4603-ab77-3fab2ff33f30")
+	)
+	(fp_rect
+		(start -0.8 -0.4)
+		(end 0.8 0.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "455bad1b-5ca3-427d-a9ef-a578d6fd0279")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "2dfd6efa-e1ab-4e55-ab2b-7f9e70f33afa")
+		(effects
+			(font
+				(size 0.05 0.05)
+				(thickness 0.01)
+				(bold yes)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -0.75 0)
+		(size 0.6 0.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "958f80d5-b7aa-4100-9f8f-c88ef419994d")
+	)
+	(pad "2" smd roundrect
+		(at 0.75 0)
+		(size 0.6 0.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "dbf61a86-b574-45d2-ba89-95e1ee8fabb2")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/Idividual Parts Footprints, Symbols, 3D CAD/TH_0603_1608Metric_REDUCED.STEP"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

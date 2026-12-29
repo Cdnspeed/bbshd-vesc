@@ -1,0 +1,211 @@
+(footprint "C_1206_3216Metric_REDUCED"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
+	(tags "capacitor")
+	(property "Reference" "REF**"
+		(at 0 -0.49 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "a951b95c-9c4d-4fcf-b8da-716db515a2a7")
+		(effects
+			(font
+				(size 0.1 0.1)
+				(thickness 0.02)
+			)
+		)
+	)
+	(property "Value" "C_1206_3216Metric_REDUCED"
+		(at 0 0.43 0)
+		(layer "F.Fab")
+		(uuid "9a107b4e-5063-49bd-af37-1f0871dde704")
+		(effects
+			(font
+				(size 0.1 0.1)
+				(thickness 0.02)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "46f35569-fe49-4b98-8b8f-99895224ec0f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "87c5305e-06dd-4847-add4-ebf291369a35")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -0.705 -0.825)
+		(end 0.717504 -0.825)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "31f566c7-3c22-4a44-aeb9-2db6f297ed2f")
+	)
+	(fp_line
+		(start -0.705 0.825)
+		(end 0.717504 0.825)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d0914384-f532-4be3-962e-c72a6699f700")
+	)
+	(fp_line
+		(start -2.15 0.649999)
+		(end -2.15 -0.65)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "e6706d2d-077e-4c0b-926f-806ce2ffdfab")
+	)
+	(fp_line
+		(start -1.8 -1)
+		(end 1.8 -1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f7061385-5121-4345-bac8-432d4d6805d5")
+	)
+	(fp_line
+		(start 1.8 1)
+		(end -1.799999 1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "fa879220-7932-494e-9e25-90f6cde85aee")
+	)
+	(fp_line
+		(start 2.15 -0.65)
+		(end 2.15 0.65)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f4ddef76-fffb-4f35-8b9a-fe57791cef61")
+	)
+	(fp_arc
+		(start -2.15 -0.65)
+		(mid -2.047487 -0.897487)
+		(end -1.8 -1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "8f9696f1-efd0-4b68-a8a8-7879c3998521")
+	)
+	(fp_arc
+		(start -1.8 1)
+		(mid -2.047487 0.897487)
+		(end -2.15 0.65)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "45e20aee-c3b9-4404-a11d-498b7efb548b")
+	)
+	(fp_arc
+		(start 1.8 -1)
+		(mid 2.047487 -0.897487)
+		(end 2.15 -0.65)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "c147f13d-8376-4f77-b228-b14c7b73db27")
+	)
+	(fp_arc
+		(start 2.15 0.65)
+		(mid 2.047487 0.897487)
+		(end 1.8 1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "4fa13fc9-9dc9-4cee-9be6-f89dbf0a2b4f")
+	)
+	(fp_rect
+		(start -1.6 -0.8)
+		(end 1.6 0.8)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "9cc5c0dc-08ae-4d6a-a0f2-68ea5b9a7141")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "72b8cba8-dabe-43be-848f-9577db77e89d")
+		(effects
+			(font
+				(size 0.1 0.1)
+				(thickness 0.02)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -1.475 0)
+		(size 1.15 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.217391)
+		(uuid "9d5a36ce-12eb-4f06-ab19-fce6ec139efe")
+	)
+	(pad "2" smd roundrect
+		(at 1.475 0)
+		(size 1.15 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.217391)
+		(uuid "d72c9f87-e57e-4db0-867b-e7d2163627df")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

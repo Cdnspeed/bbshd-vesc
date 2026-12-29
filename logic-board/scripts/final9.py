@@ -1,0 +1,37 @@
+import pcbnew,json,sys
+b=pcbnew.LoadBoard(sys.argv[1]);T=1e6;F='/w/pk8/BBSHD Logic V8.kicad_pcb'
+ID=json.load(open('/w/ids9.json'));RN={'JM':'JM1','JP':'JP1'}
+for f in b.Footprints():
+    r=f.GetReference()
+    if r in ID:f.SetPath(pcbnew.KIID_PATH('/'+ID[r]));f.SetSheetname('/')
+    if r in RN:f.SetReference(RN[r])
+    if r[0]=='M' and r[1:].isdigit():
+        for q in f.GetFields():
+            if q.GetName()=='Description':q.SetText('M2 clearance hole over a power board standoff');q.SetVisible(False)
+for r in('R116','R111','R202','R201'):
+    for q in b.FindFootprintByReference(r).GetFields():
+        if q.GetName()=='Manufacturer':q.SetText('YAGEO')
+for q in b.FindFootprintByReference('R117').GetFields():
+    if q.GetName()=='Link':q.SetText([z for z in b.FindFootprintByReference('R115').GetFields() if z.GetName()=='Link'][0].GetText())
+for r in('D104','D105'):
+    for q in b.FindFootprintByReference(r).GetFields():
+        if q.GetName()=='Description':q.SetText('Diode 200 V 200 mA')
+for r in('SJ1','SJ2','SJ3'):
+    for q in b.FindFootprintByReference(r).GetFields():
+        if q.GetName()=='Description':q.SetText('Solder jumper, 3 pads, shipped open: no part to buy');q.SetVisible(False)
+for d in list(b.GetDrawings()):
+    if isinstance(d,pcbnew.PCB_TEXT):b.Delete(d)
+def txt(t,x,y,a,s,h=.8,w=.15):
+    q=pcbnew.PCB_TEXT(b);q.SetText(t);q.SetLayer(pcbnew.B_SilkS if s else pcbnew.F_SilkS);q.SetMirrored(bool(s));q.SetTextSize(pcbnew.VECTOR2I(int(h*T),int(h*T)));q.SetTextThickness(int(w*T))
+    q.SetPosition(pcbnew.VECTOR2I(int(x*T),int(y*T)))
+    v=(-a-19.5)%180          # angle in the squared-up view
+    if v>90:v-=180
+    q.SetTextAngleDegrees((v+19.5)%360);b.Add(q)
+LB=json.load(open('/w/lab9.json'))
+for t,x,y,a,s,h in LB['t']:txt(t,x,y,a,s,h)
+for P in LB['l']:
+    for p,q in zip(P,P[1:]+P[:1]):
+        if abs(p[0]-q[0])+abs(p[1]-q[1])<.002:continue
+        z=pcbnew.PCB_SHAPE(b);z.SetShape(pcbnew.SHAPE_T_SEGMENT);z.SetLayer(pcbnew.B_SilkS);z.SetWidth(int(.15*T));z.SetStart(pcbnew.VECTOR2I(int(p[0]*T),int(p[1]*T)));z.SetEnd(pcbnew.VECTOR2I(int(q[0]*T),int(q[1]*T)));b.Add(z)
+txt(*LB['f'])
+b.BuildConnectivity();pcbnew.ZONE_FILLER(b).Fill(b.Zones());pcbnew.SaveBoard(F,b)

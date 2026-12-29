@@ -1,0 +1,8 @@
+*.kicad_prl
+fp-info-cache
+*-backups/
+~*.lck
+__pycache__/
+*.pkl
+.DS_Store
+Thumbs.db

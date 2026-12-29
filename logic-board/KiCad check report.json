@@ -1,0 +1,605 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-29T14:37:50",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "key": "pth_inside_courtyard"
+        },
+        {
+            "description": "NPTH inside courtyard",
+            "key": "npth_inside_courtyard"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.9",
+    "schematic_parity": [],
+    "source": "BBSHD Logic V8.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Thermal relief connection to zone incomplete (layer F.Cu; 2 spokes connected to isolated island)",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, B.Cu and 3 more, priority 0",
+                    "pos": {
+                        "x": 81.20181,
+                        "y": 101.39517
+                    },
+                    "uuid": "99534fdd-f332-43a8-9068-03e2292d6370"
+                },
+                {
+                    "description": "Pad 2 [GND] of Y1 on F.Cu",
+                    "pos": {
+                        "x": 105.548032,
+                        "y": 91.31402
+                    },
+                    "uuid": "8d0a2a34-c10d-4e83-9941-ac2aa32a28fb"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "NPTH pad of P8",
+                    "pos": {
+                        "x": 97.083771,
+                        "y": 88.052365
+                    },
+                    "uuid": "a160770c-0558-456d-8b02-b59167abd9f2"
+                },
+                {
+                    "description": "NPTH pad of P7",
+                    "pos": {
+                        "x": 97.083771,
+                        "y": 88.052365
+                    },
+                    "uuid": "e36f9e41-1204-4724-83af-b086206d5cfb"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "NPTH pad of P7",
+                    "pos": {
+                        "x": 101.533243,
+                        "y": 85.398903
+                    },
+                    "uuid": "25ca01ba-a14a-4085-93e4-6ebfa0813b17"
+                },
+                {
+                    "description": "NPTH pad of P8",
+                    "pos": {
+                        "x": 101.533243,
+                        "y": 85.398903
+                    },
+                    "uuid": "c123ad9e-8be6-45f8-b53e-11d1df0d8533"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "NPTH pad of P7",
+                    "pos": {
+                        "x": 102.211538,
+                        "y": 87.31435
+                    },
+                    "uuid": "f3081c86-742b-46b2-9bb5-8ad8afed5641"
+                },
+                {
+                    "description": "NPTH pad of P8",
+                    "pos": {
+                        "x": 102.211538,
+                        "y": 87.31435
+                    },
+                    "uuid": "fd1a1e66-f5a4-4c41-91c9-4f64c5deb183"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Footprint 'D_SOD-123FL_REDUCED' does not match copy in library 'Idividual Parts Footprints, Symbols, 3D CAD'",
+            "items": [
+                {
+                    "description": "Footprint D117",
+                    "pos": {
+                        "x": 99.222465,
+                        "y": 94.720954
+                    },
+                    "uuid": "06d97a6e-c680-404e-8502-5095b0ec1a57"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'D_SOD-123_REDUCED' does not match copy in library 'Idividual Parts Footprints, Symbols, 3D CAD'",
+            "items": [
+                {
+                    "description": "Footprint D103",
+                    "pos": {
+                        "x": 149.992308,
+                        "y": 82.311865
+                    },
+                    "uuid": "2306f017-fcd8-4366-b111-1778fcca3ce5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'SOT-23' does not match copy in library 'Idividual Parts Footprints, Symbols, 3D CAD'",
+            "items": [
+                {
+                    "description": "Footprint Q101",
+                    "pos": {
+                        "x": 144.493929,
+                        "y": 75.772154
+                    },
+                    "uuid": "3d3f8227-9833-4fd4-bf08-b5d072491369"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'D_SOD-123FL_REDUCED' does not match copy in library 'Idividual Parts Footprints, Symbols, 3D CAD'",
+            "items": [
+                {
+                    "description": "Footprint D116",
+                    "pos": {
+                        "x": 106.97404,
+                        "y": 107.623496
+                    },
+                    "uuid": "4182ba92-0edf-40d1-bc4e-5ee562f6b933"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'RT8259GJ6' does not match copy in library 'Idividual Parts Footprints, Symbols, 3D CAD'",
+            "items": [
+                {
+                    "description": "Footprint U103",
+                    "pos": {
+                        "x": 125.931366,
+                        "y": 68.289257
+                    },
+                    "uuid": "4a253765-d4af-4268-930d-3fedc0045ecc"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'SN65HVD1050AQDRQ1' does not match copy in library 'Idividual Parts Footprints, Symbols, 3D CAD'",
+            "items": [
+                {
+                    "description": "Footprint IC102",
+                    "pos": {
+                        "x": 106.243475,
+                        "y": 85.339168
+                    },
+                    "uuid": "585fa7c2-9fc1-4453-8db2-7dfcc59e00f6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'D_SOD-123FL_REDUCED' does not match copy in library 'Idividual Parts Footprints, Symbols, 3D CAD'",
+            "items": [
+                {
+                    "description": "Footprint D111",
+                    "pos": {
+                        "x": 107.489445,
+                        "y": 109.827891
+                    },
+                    "uuid": "195f2b91-b2b1-414b-ab9f-370521a9dfcd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint '636101111001' does not match copy in library 'Idividual Parts Footprints, Symbols, 3D CAD'",
+            "items": [
+                {
+                    "description": "Footprint J101",
+                    "pos": {
+                        "x": 157.715038,
+                        "y": 80.903164
+                    },
+                    "uuid": "305e5c05-34b2-4a64-a326-602f422bbed5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'BSS123W-7-F' does not match copy in library 'Idividual Parts Footprints, Symbols, 3D CAD'",
+            "items": [
+                {
+                    "description": "Footprint Q104",
+                    "pos": {
+                        "x": 102.689157,
+                        "y": 81.293574
+                    },
+                    "uuid": "483ddcc1-b3cf-4aa9-9950-580da94f7b26"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'SOT-223-3_TabPin2_REDUCED' does not match copy in library 'Idividual Parts Footprints, Symbols, 3D CAD'",
+            "items": [
+                {
+                    "description": "Footprint U102",
+                    "pos": {
+                        "x": 118.418789,
+                        "y": 69.093115
+                    },
+                    "uuid": "65f7319d-98bb-4b9c-be9c-3d173ef32a1a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'EYSGJNZWY' does not match copy in library 'Idividual Parts Footprints, Symbols, 3D CAD'",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 157.503724,
+                        "y": 85.698771
+                    },
+                    "uuid": "895e191f-b1a6-4e29-8c64-ce738d3005aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'LM5164QDDARQ1_MODIFIED 2' does not match copy in library 'Idividual Parts Footprints, Symbols, 3D CAD'",
+            "items": [
+                {
+                    "description": "Footprint U101",
+                    "pos": {
+                        "x": 150.856759,
+                        "y": 73.518958
+                    },
+                    "uuid": "8a9a48bf-2043-4efc-9a55-2c760dad3376"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'D_SOD-123FL_REDUCED' does not match copy in library 'Idividual Parts Footprints, Symbols, 3D CAD'",
+            "items": [
+                {
+                    "description": "Footprint D118",
+                    "pos": {
+                        "x": 100.092176,
+                        "y": 77.704606
+                    },
+                    "uuid": "c094dea9-2232-4e39-a303-45335a6a45b5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'BSS123W-7-F' does not match copy in library 'Idividual Parts Footprints, Symbols, 3D CAD'",
+            "items": [
+                {
+                    "description": "Footprint Q102",
+                    "pos": {
+                        "x": 136.231121,
+                        "y": 77.902531
+                    },
+                    "uuid": "c15145ea-781c-4307-8344-2d29920704bd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'NR6028T150M' does not match copy in library 'Idividual Parts Footprints, Symbols, 3D CAD'",
+            "items": [
+                {
+                    "description": "Footprint L102",
+                    "pos": {
+                        "x": 126.647273,
+                        "y": 65.967086
+                    },
+                    "uuid": "e4fdd85c-ff4e-4420-a465-34450fc01f0a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'INA4181A1IPWR' does not match copy in library 'Idividual Parts Footprints, Symbols, 3D CAD'",
+            "items": [
+                {
+                    "description": "Footprint IC101",
+                    "pos": {
+                        "x": 103.321033,
+                        "y": 115.282186
+                    },
+                    "uuid": "fcce922b-9adb-4335-9f12-73384a2b1e2d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'SCK' on B.Silkscreen",
+                    "pos": {
+                        "x": 92.500855,
+                        "y": 105.959287
+                    },
+                    "uuid": "ac6ffd12-cbbf-4379-93ff-6c4a7b58d7cf"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'THR' on B.Silkscreen",
+                    "pos": {
+                        "x": 109.411692,
+                        "y": 76.092649
+                    },
+                    "uuid": "82fdff2e-c3d8-445b-8c26-2422980d1fb7"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'D+' on B.Silkscreen",
+                    "pos": {
+                        "x": 102.308483,
+                        "y": 65.093643
+                    },
+                    "uuid": "774d5518-8187-435f-b0fa-3dd14e1d6388"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'D-' on B.Silkscreen",
+                    "pos": {
+                        "x": 103.805988,
+                        "y": 66.118627
+                    },
+                    "uuid": "14b7395d-f462-459e-a263-a7f20832e70d"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6400 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'MISO' on B.Silkscreen",
+                    "pos": {
+                        "x": 93.678023,
+                        "y": 108.194552
+                    },
+                    "uuid": "8c004426-9d3b-4843-abd0-90a1e60b9a14"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6400 mm)",
+            "items": [
+                {
+                    "description": "PCB text '5V' on B.Silkscreen",
+                    "pos": {
+                        "x": 107.549263,
+                        "y": 75.011502
+                    },
+                    "uuid": "29f0849b-0371-4376-82bb-46b06066cb76"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6400 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'KEY' on B.Silkscreen",
+                    "pos": {
+                        "x": 112.836525,
+                        "y": 69.73358
+                    },
+                    "uuid": "60387e03-d047-4df8-bc49-9176f11b626a"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'BTN' on B.Silkscreen",
+                    "pos": {
+                        "x": 134.999918,
+                        "y": 75.474231
+                    },
+                    "uuid": "8bc63b58-2c51-43ee-8408-014475b3b4dd"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'H/TX' on B.Silkscreen",
+                    "pos": {
+                        "x": 110.339729,
+                        "y": 69.16117
+                    },
+                    "uuid": "97f541f2-caef-4671-9df7-48038593fe34"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1302 mm)",
+            "items": [
+                {
+                    "description": "Segment on B.Silkscreen",
+                    "pos": {
+                        "x": 86.935991,
+                        "y": 116.209607
+                    },
+                    "uuid": "170e1559-a2e1-493f-98fe-ee79445bc55a"
+                },
+                {
+                    "description": "PCB text 'PAS' on B.Silkscreen",
+                    "pos": {
+                        "x": 87.472065,
+                        "y": 116.810331
+                    },
+                    "uuid": "3152af80-bf48-4482-9241-ee1b9a675348"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1173 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'PAS' on B.Silkscreen",
+                    "pos": {
+                        "x": 87.472065,
+                        "y": 116.810331
+                    },
+                    "uuid": "3152af80-bf48-4482-9241-ee1b9a675348"
+                },
+                {
+                    "description": "Segment on B.Silkscreen",
+                    "pos": {
+                        "x": 87.139697,
+                        "y": 116.180071
+                    },
+                    "uuid": "d1ecb758-24ef-4444-82d4-2894c5a026e6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1439 mm)",
+            "items": [
+                {
+                    "description": "Segment on B.Silkscreen",
+                    "pos": {
+                        "x": 87.333727,
+                        "y": 116.111362
+                    },
+                    "uuid": "0de1d2e1-55f7-4ceb-865d-83dee1e33abc"
+                },
+                {
+                    "description": "PCB text 'PAS' on B.Silkscreen",
+                    "pos": {
+                        "x": 87.472065,
+                        "y": 116.810331
+                    },
+                    "uuid": "3152af80-bf48-4482-9241-ee1b9a675348"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0810 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'H/TX' on B.Silkscreen",
+                    "pos": {
+                        "x": 110.339729,
+                        "y": 69.16117
+                    },
+                    "uuid": "97f541f2-caef-4671-9df7-48038593fe34"
+                },
+                {
+                    "description": "Segment on B.Silkscreen",
+                    "pos": {
+                        "x": 114.545378,
+                        "y": 71.957946
+                    },
+                    "uuid": "e2d2fb35-df75-484c-94c3-d471c67fb287"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        }
+    ]
+}
