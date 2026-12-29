@@ -32,7 +32,7 @@ These are goals, not measured ratings.
 - Have the board maker confirm the layer spacing with 2 oz inner copper.
 - Measure the motor recess to confirm that the large capacitors fit.
 - Measure how a Bafang CAN display drives its KEY wire, then set the V9 jumpers. `logic-board/Jumper settings.png` shows them.
-- Make firmware for this board. Existing VESC builds do not match its pins. The settings supplied with the source design stop at 64 V, below an 84 V battery.
+- Make firmware for this board. The closest VESC build found, for the Luna BBSHD, does not match all of its pins. The settings supplied with the source design stop at 64 V, below an 84 V battery.
 - Check the voltage spikes with a scope, raising the current slowly.
 
 The R12 MOSFET footprint matches the pin list in Infineon's datasheet and three published footprints for the same package. Infineon's own package drawing has not been viewed.
