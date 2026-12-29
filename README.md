@@ -41,7 +41,7 @@ The R12 MOSFET footprint matches the pin list in Infineon's datasheet and three 
 
 - `power-board/` and `logic-board/`: KiCad projects, parts lists, pictures and the scripts used to make them
 - `simulation/`: simulated bench test. The picture shows power board R10, which had 100 V MOSFETs, not R12.
-- `older-revisions/`: routed boards that were replaced. Reference only, never order from here. In particular, do not build logic board V8: it may not switch off, and a wrong KEY jumper could damage the processor. They have known faults, and their part libraries are left out.
+- `older-revisions/`: routed boards that were replaced. Reference only, never order from here. They have known faults, and their part libraries are left out. In particular, do not build logic board V8: it may not switch off, and a wrong KEY jumper could damage the processor.
 
 Open the `.kicad_pro` files in KiCad 10. The boards and schematics contain their own footprints and symbols. Parts show without 3D models because the models are not included. The scripts are working files with paths from the machine they ran on, so they will not run as they are.
 
