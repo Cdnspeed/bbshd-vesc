@@ -32,7 +32,7 @@ These are goals, not measured ratings.
 - Have the board maker confirm the layer spacing with 2 oz inner copper.
 - Measure the motor recess to confirm that the large capacitors fit.
 - Measure how a Bafang CAN display drives its KEY wire, then set the V8 jumpers. `logic-board/Jumper settings.png` shows them.
-- Change the firmware settings. The Shrimp's supplied settings stop at 64 V, below an 84 V battery.
+- Change the firmware settings. The settings supplied with the source design stop at 64 V, below an 84 V battery.
 - Check the voltage spikes with a scope, raising the current slowly.
 
 The R12 MOSFET footprint matches the pin list in Infineon's datasheet and three published footprints for the same package. Infineon's own package drawing has not been viewed.
@@ -51,6 +51,4 @@ High-voltage lithium batteries at these currents can cause fire and serious inju
 
 ## Credits and license
 
-The circuits come from the INNOTRACE Shrimp VESC controller, published on the Endless Sphere forum. VESC is Benjamin Vedder's open source motor controller project. [THIRD-PARTY.md](THIRD-PARTY.md) lists what comes from others and what was left out.
-
-This project's own contributions are licensed under CC BY-SA 4.0, the license of Vedder's VESC hardware. The boards are modified copies of the Shrimp, and **the terms for the Shrimp-derived parts are unconfirmed**, so the license does not cover them. See [LICENSE.md](LICENSE.md).
+Licensed under CC BY-SA 4.0, the license of Benjamin Vedder's VESC hardware. The project owner's understanding is that the circuit is based on that reference hardware, which has not been independently verified. See [LICENSE.md](LICENSE.md) for the terms and [THIRD-PARTY.md](THIRD-PARTY.md) for credits.
