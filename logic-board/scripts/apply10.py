@@ -71,14 +71,15 @@ for r in('D104','D105'):
     o=b.FindFootprintByReference(r);n_={p.GetNumber():p.GetNetname() for p in o.Pads()};b.Delete(o);nets(cl('D109',r),n_['1'],n_['2'])
 o=b.FindFootprintByReference('R111');n_={p.GetNumber():p.GetNetname() for p in o.Pads()};b.Delete(o);nets(cl('R116','R111'),n_['1'],n_['2'])
 nets(cl('R35','R202'),'KEY SIGNAL','Net-(SJ3-A)');nets(cl('R35','R203'),'Net-(SJ1-B)','SCK');nets(cl('R35','R204'),'Net-(SJ2-B)','MISO')
-for r,q in(('SJ1',('CANH','DISPLAY DATA 1','Net-(SJ1-B)')),('SJ2',('CANL','DISPLAY DATA 2','Net-(SJ2-B)')),('SJ3',('Net-(SJ3-A)','GND','KEY BUTTON'))):
-    f=pcbnew.FootprintLoad('/w/pk8/Idividual Parts Footprints, Symbols, 3D CAD','SolderJumper_3_Open');f.SetReference(r);f.SetFPID(pcbnew.LIB_ID('Idividual Parts Footprints, Symbols, 3D CAD','SolderJumper_3_Open'))
-    f.SetValue({'SJ1':'CAN H or UART TX','SJ2':'CAN L or UART RX','SJ3':'KEY: HELD or BUTTON'}[r]);b.Add(f);nets(f,*q);f.Reference().SetVisible(False);f.Value().SetVisible(False);f.SetExcludedFromBOM(True)
+nets(cl('D109','D201'),'+3.3V VCC','KEY SIGNAL')
+for r,q in(('SJ4',('KEY','KEY HELD')),('SJ5',('SUPPLY FUSED','BUTTON SUPPLY')),('SJ1',('CANH','DISPLAY DATA 1','Net-(SJ1-B)')),('SJ2',('CANL','DISPLAY DATA 2','Net-(SJ2-B)')),('SJ3',('Net-(SJ3-A)','GND','KEY BUTTON'))):
+    f=pcbnew.FootprintLoad('/w/pk9/Idividual Parts Footprints, Symbols, 3D CAD','SolderJumper_%d_Open'%len(q));f.SetReference(r);f.SetFPID(pcbnew.LIB_ID('Idividual Parts Footprints, Symbols, 3D CAD','SolderJumper_%d_Open'%len(q)))
+    f.SetValue({'SJ1':'CAN H or UART TX','SJ2':'CAN L or UART RX','SJ3':'KEY: HELD or BUTTON','SJ4':'KEY: HELD','SJ5':'KEY: BUTTON'}[r]);b.Add(f);nets(f,*q);f.Reference().SetVisible(False);f.Value().SetVisible(False);f.SetExcludedFromBOM(True)
 def one(r,p,x):
     q=b.FindNet(x)
     if q is None:q=pcbnew.NETINFO_ITEM(b,x);b.Add(q)
     [z.SetNet(q) for z in b.FindFootprintByReference(r).Pads() if z.GetNumber()==p]
-one('Q102','2','KEY BUTTON');one('D106','1','DISPLAY DATA 1');one('H24','1','DISPLAY DATA 1');one('D107','1','DISPLAY DATA 2');one('H25','1','DISPLAY DATA 2')
+one('R111','1','BUTTON SUPPLY');one('R201','1','KEY HELD');one('Q102','2','KEY BUTTON');one('D106','1','DISPLAY DATA 1');one('H24','1','DISPLAY DATA 1');one('D107','1','DISPLAY DATA 2');one('H25','1','DISPLAY DATA 2')
 for n,(x,y,a,s) in D.items():
     put(b.FindFootprintByReference(n),x,y,a,s)
     if n=='P7':put(b.FindFootprintByReference('P8'),x,y,a,1-s)
@@ -90,7 +91,7 @@ def val(r,v,pn):
     for q in f.GetFields():
         if q.GetName()=='Mfg Part #':q.SetText(pn)
         if q.GetName()=='Link':q.SetText('')
-for r,v,pn in(('F1','FUSE 750MA 125V 1206','TR/3216LV750-R'),('R201','RES 680K OHM 1% 1/8W 0805 (150V)','RC0805FR-07680KL'),('R116','RES 357K OHM 1% 1/8W 0805 (150V)','RC0805FR-07357KL'),('R117','RES 100 kOhm 0.1% 0.21W 0603','TNPW0603100KBEEA'),('R111','RES 357K OHM 1% 1/8W 0805 (150V)','RC0805FR-07357KL'),('R202','RES 11K OHM 1% 1/16W 0402','RC0402FR-0711KL'),('D104','DIODE STANDARD 200V 200MA SOD123','BAV21W-7-F'),('D105','DIODE STANDARD 200V 200MA SOD123','BAV21W-7-F')):val(r,v,pn)
+for r,v,pn in(('F1','FUSE 750MA 125V 1206','TR/3216LV750-R'),('R201','RES 680K OHM 1% 1/8W 0805 (150V)','RC0805FR-07680KL'),('R116','RES 357K OHM 1% 1/8W 0805 (150V)','RC0805FR-07357KL'),('R117','RES 100 kOhm 0.1% 0.21W 0603','TNPW0603100KBEEA'),('R111','RES 357K OHM 1% 1/8W 0805 (150V)','RC0805FR-07357KL'),('R202','RES 11K OHM 1% 1/16W 0402','RC0402FR-0711KL'),('Q101','MOSFET P-CH 30V 4.3A SOT23','AO3407A'),('D104','DIODE STANDARD 200V 200MA SOD123','BAV21W-7-F'),('D105','DIODE STANDARD 200V 200MA SOD123','BAV21W-7-F')):val(r,v,pn)
 pcbnew.SaveBoard('/w/NDIR/p.kicad_pcb',b)
 
 # duplicate ids from the copied header: give every copy fresh ones

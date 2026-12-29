@@ -1,7 +1,8 @@
 import json,math
 from cfg9 import *;from fit9 import g
 import shapely
-d=json.load(open('pl901.json'));R=json.load(open('g901.json'))
+from pl10 import P,g
+d=json.load(open('pl1001.json'));R=json.load(open('g1001.json'))
 T=dict(H7='KEY',H25='L/RX',H19='BAT+',H24='H/TX',H28='GND',H20='D-',H21='D+',H29='GND',H4='BRK',H30='GND',H3='THR',H31='5V',H32='5V',H6='SPD',H15='5V',H13='GND',H16='HU',H17='HV',H18='HW',H1='TMP',H26='5V',H27='GND',H22='PA',H23='PB',H2='TQ',H10='MOSI',H12='SCK',H11='MISO',H9='CSN',H14='AUX1',H5='AUX2',H8='3V3')
 C={r:HN[r] for r in T}
 O=shapely.union_all([g(n,*d[n][:3],1) for n in d if d[n][3]==1 and n[0]!='H']+[Polygon([k2f(*q) for q in p['polys']['B.Cu']]).buffer(.15) for p in R['pads'] if 'B.Cu' in p['polys']]+[Point(v).buffer(1.6) for v in ST.values()])
@@ -34,8 +35,10 @@ def near(t,r,k,ks=(1,.875,.8,.75)):
     print(t,r,k,b and [round(v,2) for v in b[:5]])
     if b:O=O.union(b[5]);SJL.append((t,*f2k(b[1],b[2]),b[3]-19.5,1,.8*b[4]))
 SJL=[]
-for r in('SJ1','SJ2','SJ3'):x,y=d[r][:2];O=O.union(box(x-1.15,y-2.2,x+1.15,y+2.2))
-near('CAN','SJ2','1');near('UART','SJ2','3');near('HELD','SJ3','1');near('BTN','SJ3','3')
+for r,h_ in(('SJ1',2.2),('SJ2',2.2),('SJ3',2.1),('SJ4',1.45),('SJ5',1.45)):x,y=d[r][:2];O=O.union(box(x-1.1,y-h_,x+1.1,y+h_))
+near('CAN','SJ2','1');near('UART','SJ2','3');
+for t,x,y in(('HELD',141.65,70.27),('BTN',143,77.55),('KEY',142.95,78.75)):
+    q=box(x-len(t)*.76*.875/2,y-.35,x+len(t)*.76*.875/2,y+.35);print(t,ins.contains(q),round(q.distance(O),2));O=O.union(q);SJL.append((t,*f2k(x,y),-19.5,1,.62 if t=='HELD' else .7))
 todo=sorted(T,key=lambda r:T[r]=='5V')
 for r in todo:
     t=T[r];c=C[r];best=None
@@ -73,12 +76,12 @@ def seek(t,cx,cy,R):
                 q=affinity.translate(affinity.rotate(box(-L/2,-.4,L/2,.4),a,origin=(0,0)),x,y)
                 if ins.contains(q) and q.distance(O)>=.22:b=(e,x,y,a,q)
     return b
-for t,p,R_ in(('KEY',(141,76),6),('DATA',(121.5,74.4),6)):
+for t,p,R_ in(('DATA',(121.5,74.4),6),):
     b=seek(t,*p,R_);print(t,b and b[:4])
     if b:O=O.union(b[4]);TT.append((t,b[1],b[2],b[3]))
 out+=SJL
 b=seek('HALL',86.6,86,5);print('hall',b and b[:4])
 if b:O=O.union(b[4]);TT.append(('HALL',b[1],b[2],b[3]))
 O=shapely.union_all([g(n,*d[n][:3],0) for n in d if d[n][3]==0 and n[0]!='H']+[Point(v).buffer(1.3) for v in HN.values()]+[Point(v).buffer(2.) for v in ST.values()]+[Polygon([k2f(*q) for q in p['polys']['F.Cu']]).buffer(.15) for p in R['pads'] if 'F.Cu' in p['polys']])
-b=seek('BBSHD LOGIC V8',98,100,30);print('title',b and b[:4]);FT=['BBSHD LOGIC V8',*f2k(b[1],b[2]),b[3]-19.5,0,.8]
-json.dump(dict(f=FT,t=out+[(t,*f2k(x,y),a-19.5,1,.8) for t,x,y,a in TT],l=[[f2k(*p) for p in q.simplify(.01).exterior.coords] for _,q in LN]),open('lab9.json','w'));print(len(out))
+b=seek('BBSHD LOGIC V9',98,100,30);print('title',b and b[:4]);FT=['BBSHD LOGIC V9',*f2k(b[1],b[2]),b[3]-19.5,0,.8]
+json.dump(dict(f=FT,t=out+[(t,*f2k(x,y),a-19.5,1,.8) for t,x,y,a in TT],l=[[f2k(*p) for p in q.simplify(.01).exterior.coords] for _,q in LN]),open('lab10.json','w'));print(len(out))

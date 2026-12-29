@@ -1,9 +1,9 @@
 import json,re,csv,collections
 from openpyxl import Workbook
 from openpyxl.styles import Font,PatternFill,Alignment,Border,Side
-OUT='/mnt/project-files/BBSHD-Logic-V8/Parts list/'
+OUT='/mnt/project-files/BBSHD-Logic-V9/Parts list/'
 FX=0.72
-o=json.load(open('/root/w/bomx9.json'))
+o=json.load(open('/root/w/bomx10.json'))
 fit=collections.defaultdict(list)
 for x in o:
     if x['dnp'] or not x.get('f_Mfg Part #'): continue
@@ -66,7 +66,7 @@ D={
 'BAV21W-7-F':('Diode, 200 V, SOD-123, KEY circuit',None,'Diodes Incorporated','BAV21W-FDICT-ND','236,425',round(.41*FX,2),'Read 29 Dec 2026.'),
 'RC0402FR-0711KL':('Resistor, 11 kOhm 1%, 0402',None,'YAGEO','311-11.0KLRCT-ND','448,927',.10,'Read 29 Dec 2026. Price approximate.'),
 'BZT52C13-TP':('Zener diode, 13 V, SOD-123','MMSZ5243B-TP','Micro Commercial Components','MMSZ5243B-TPMSCT-ND','3,424',.14,'Original is out of stock. Same maker, voltage, power and size.'),
-'IRLML9301TRPBF':('MOSFET, P-channel 30 V, SOT-23, KEY circuit','DMP3098L-7','Diodes Incorporated','DMP3098LDICT-ND','5,688',round(.95*FX,2),'Original is discontinued. Same voltage and size, gate rated 20 V (needs about 14 V). Compare the pin order in both datasheets before soldering.'),
+'AO3407A':('MOSFET, P-channel 30 V, SOT-23, KEY circuit',None,'Alpha & Omega Semiconductor','785-1006-1-ND','382,246',round(.83*FX,2),'Do not swap: chosen because it needs at least 1.4 V to switch on. Marked not for new designs, but well stocked.'),
 }
 D={k:v for k,v in D.items() if k in fit}
 LCSC={'LM5164QDDARQ1':('C477928','LM5164DDAR'),'RT8259GJ6':('C425775','RT8259GJ6')}
@@ -74,7 +74,7 @@ assert set(D)==set(fit),(set(fit)-set(D),set(D)-set(fit))
 wb=Workbook();ws=wb.active;ws.title='Parts list'
 F=lambda **k:Font(name='Arial',size=k.pop('size',10),**k)
 W=Alignment(wrap_text=True,vertical='top')
-ws['A1']='BBSHD logic board V8, parts list';ws['A1'].font=F(size=14,bold=True)
+ws['A1']='BBSHD logic board V9, parts list';ws['A1'].font=F(size=14,bold=True)
 ws['A2']='Boards';ws['C2']=1;ws['A2'].font=F();ws['C2'].font=F(bold=True,color='0000FF');ws['C2'].fill=PatternFill('solid',fgColor='FFF2CC')
 ws['D2']=f'Change the yellow cell. Prices are USD per piece, read 28 or 29 Dec 2026 unless a date is shown. Prices read in Canadian dollars were converted at {FX}.';ws['D2'].font=F()
 H=['#','Per board','Needed','Part','Reference','Schematic part number','Part to order','Buy from','Order number','Stock','Price','Cost','Notes']
@@ -111,13 +111,13 @@ for t in ('Orange = a substitute for the schematic part; the schematic still has
  'Quantities are exact, except two extra 10 kOhm resistors in the DigiKey file (see below). For hand assembly, add 5 to 10 spares of each 0402 and 0603 part; they are easy to lose.'):
     ws.cell(r,1,t).font=F();r+=1
 r+=1;ws.cell(r,1,'Left off the board on purpose').font=F(size=12,bold=True);r+=1
-for t in ('Solder jumpers SJ1, SJ2, SJ3 are part of the board: nothing to buy.',
+for t in ('Solder jumpers SJ1 to SJ5 are part of the board: nothing to buy.',
  'Pedal sensor pull-ups R156 and R158 (10 kOhm, TNPW040210K0BEED): unfitted as on the Shrimp, but needed if the BBSHD pedal sensor has open-collector outputs (not confirmed). The DigiKey file has two extra 10 kOhm resistors for them.',
  'Also unfitted on the original Shrimp: R107, R162.'):
     ws.cell(r,1,t).font=F();r+=1
 for c,w in zip('ABCDEFGHIJKLM',(4,8,8,34,34,25,24,14,30,20,9,9,64)): ws.column_dimensions[c].width=w
 ws.freeze_panes='E5';ws.page_setup.orientation='landscape';ws.page_setup.fitToWidth=1;ws.page_setup.fitToHeight=0;ws.sheet_properties.pageSetUpPr.fitToPage=True
-wb.save(OUT+'BBSHD-Logic-V8 parts list.xlsx')
+wb.save(OUT+'BBSHD-Logic-V9 parts list.xlsx')
 for f,h,rows in(('DigiKey upload, one board.csv','DigiKey Part Number',dk),('LCSC upload, one board.csv','LCSC Part Number',lc)):
     with open(OUT+f,'w',newline='') as fh:
         w=csv.writer(fh);w.writerow(['Quantity',h,'Manufacturer Part Number','Customer Reference']);w.writerows(rows+([[2,'TNP10.0KDACT-ND','TNPW040210K0BEED','Spare for R156 R158']] if f.startswith('DigiKey') else []))

@@ -2432,6 +2432,8 @@
  "jumpers": {
   "SJ1": "CAN H or UART TX",
   "SJ2": "CAN L or UART RX",
-  "SJ3": "KEY: HELD or BUTTON"
+  "SJ3": "KEY: HELD or BUTTON",
+  "SJ4": "KEY: HELD, closed",
+  "SJ5": "KEY: BUTTON, closed"
  }
 }

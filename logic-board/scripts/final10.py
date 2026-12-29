@@ -1,6 +1,6 @@
 import pcbnew,json,sys
-b=pcbnew.LoadBoard(sys.argv[1]);T=1e6;F='/w/pk8/BBSHD Logic V8.kicad_pcb'
-ID=json.load(open('/w/ids9.json'));RN={'JM':'JM1','JP':'JP1'}
+b=pcbnew.LoadBoard(sys.argv[1]);T=1e6;F='/w/pk9/BBSHD Logic V9.kicad_pcb'
+ID=json.load(open('/w/ids10.json'));RN={'JM':'JM1','JP':'JP1'}
 for f in b.Footprints():
     r=f.GetReference()
     if r in ID:f.SetPath(pcbnew.KIID_PATH('/'+ID[r]));f.SetSheetname('/')
@@ -13,12 +13,15 @@ for r in('R116','R111','R202','R201'):
         if q.GetName()=='Manufacturer':q.SetText('YAGEO')
 for q in b.FindFootprintByReference('R117').GetFields():
     if q.GetName()=='Link':q.SetText([z for z in b.FindFootprintByReference('R115').GetFields() if z.GetName()=='Link'][0].GetText())
+for q in b.FindFootprintByReference('Q101').GetFields():
+    if q.GetName()=='Manufacturer':q.SetText('Alpha & Omega Semiconductor')
+    if q.GetName()=='Link':q.SetText('')
 for r in('D104','D105'):
     for q in b.FindFootprintByReference(r).GetFields():
         if q.GetName()=='Description':q.SetText('Diode 200 V 200 mA')
-for r in('SJ1','SJ2','SJ3'):
+for r in('SJ1','SJ2','SJ3','SJ4','SJ5'):
     for q in b.FindFootprintByReference(r).GetFields():
-        if q.GetName()=='Description':q.SetText('Solder jumper, 3 pads, shipped open: no part to buy');q.SetVisible(False)
+        if q.GetName()=='Description':q.SetText('Solder jumper, %d pads, shipped open: no part to buy'%(2 if r in('SJ4','SJ5') else 3));q.SetVisible(False)
 for d in list(b.GetDrawings()):
     if isinstance(d,pcbnew.PCB_TEXT):b.Delete(d)
 def txt(t,x,y,a,s,h=.8,w=.15):
@@ -27,7 +30,7 @@ def txt(t,x,y,a,s,h=.8,w=.15):
     v=(-a-19.5)%180          # angle in the squared-up view
     if v>90:v-=180
     q.SetTextAngleDegrees((v+19.5)%360);b.Add(q)
-LB=json.load(open('/w/lab9.json'))
+LB=json.load(open('/w/lab10.json'))
 for t,x,y,a,s,h in LB['t']:txt(t,x,y,a,s,h)
 for P in LB['l']:
     for p,q in zip(P,P[1:]+P[:1]):

@@ -1,5 +1,5 @@
 import pcbnew,json
-b=pcbnew.LoadBoard('/w/pk8/BBSHD Logic V8.kicad_pcb');T=1e6
+b=pcbnew.LoadBoard('/w/pk9/BBSHD Logic V9.kicad_pcb');T=1e6
 LN=['F.Cu','In1.Cu','In2.Cu','In3.Cu','In4.Cu','B.Cu'];R=dict(tr=[],via=[],pad=[],zone=[])
 pt=lambda o:[[o.CPoint(k).x/T,o.CPoint(k).y/T] for k in range(o.PointCount())]
 for t in b.GetTracks():

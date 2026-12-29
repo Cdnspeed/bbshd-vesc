@@ -36,7 +36,7 @@ H=[Line2D([],[],color=c,lw=5,label=t) for c,t in(('#1f5fd0','Signals'),('#d62f2f
 W=100.5;Hh=67.5
 fig,ax=plt.subplots(3,2,figsize=(20,22.3));fig.subplots_adjust(.01,.045,.99,.955,.02,.07)
 for i,((l,t),a) in enumerate(zip(L,ax.flat)):draw(a,l,t,20*.485*72/W,19,i+1)
-fig.text(.012,.978,'Logic board V8: every copper layer, all seen from the motor side',fontsize=28,weight='bold');fig.legend(handles=H,loc='lower center',ncol=4,fontsize=18,frameon=False)
+fig.text(.012,.978,'Logic board V9: every copper layer, all seen from the motor side',fontsize=28,weight='bold');fig.legend(handles=H,loc='lower center',ncol=4,fontsize=18,frameon=False)
 fig.savefig('ly_all.png',dpi=100)
 for i,(l,t) in enumerate(L):
     f,a=plt.subplots(figsize=(16,12.2));f.subplots_adjust(.01,.07,.99,.95);draw(a,l,t,15.68*72/W,24,i+1);f.legend(handles=H,loc='lower center',ncol=4,fontsize=14,frameon=False);f.savefig(f'ly_{i+1}.png',dpi=150);plt.close(f)

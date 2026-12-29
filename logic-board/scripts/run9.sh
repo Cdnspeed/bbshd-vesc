@@ -1,1 +1,0 @@
-n=$1;g=$2;shift 2; mkdir -p t$n; cp route8.py t$n/route.py; cp cfg9.py t$n/cfg8.py; cp cfg5.py frame.py t$n/; cp $g t$n/geo.json; cd t$n; exec env "$@" timeout ${TO:-560} python3 route.py 200 ${TL:-150} > r.log 2>&1

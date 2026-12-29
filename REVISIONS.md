@@ -1,15 +1,15 @@
 # BBSHD VESC controller: revision log
 
-Last updated 29 December 2026, 14:42 UTC.
+Last updated 29 December 2026, 15:45 UTC.
 
 ## Use these
 
 | Board | Revision | Folder | State |
 |---|---|---|---|
 | Power board | **R12** | power-board/ | **Not cleared to order.** Order files made, in "power-board/order-files (NOT CLEARED TO ORDER)". MOSFET footprint checked. Before paying, confirm the insulation thickness between layers with the board maker and check the capacitor fit. |
-| Logic board | **V8** | logic-board/ | **Not cleared to order.** Needs the owner's review and a bench test. No order files made yet. |
+| Logic board | **V9** | logic-board/ | **Not cleared to order.** Needs the owner's review, a second run of the KEY simulation and a bench test. No order files made yet. |
 
-R12 and V8 go together. **Neither board has been built or tested.** Results so far come from KiCad checks and simulation.
+R12 and V9 go together. **Neither board has been built or tested.** Results so far come from KiCad checks and simulation.
 
 Do not order anything from "older-revisions/".
 
@@ -17,7 +17,8 @@ Do not order anything from "older-revisions/".
 
 | Power board | Logic board | Notes |
 |---|---|---|
-| R12 | V8 | Current pair |
+| R12 | V9 | Current pair |
+| R12 | V8 | Same connectors, but **do not build V8**: it may not switch off, and a wrong KEY jumper could damage the processor |
 | R12 | V7 | Also fits, but V7's phase wire slots are too shallow for 8 AWG |
 | R11 | V7 | Replaced pair. Same connectors and screws as R12, with 100 V MOSFETs |
 | R10 | V4 to V7 | Same connectors and screws as R11, but no spike-damping parts |
@@ -64,7 +65,8 @@ R1 here is the first revision made in this project. It is not the older "BBSHD-R
 
 | Rev | Date (UTC) | What changed | Why | State |
 |---|---|---|---|---|
-| **V8** | 29 Dec 14:39 | Solder jumpers choose a CAN or UART display and how KEY works (held on by the display, or a button to ground). The KEY button circuit is now fitted, with 200 V diodes. Phase wire slots about 1.6 mm deeper. The 12 V converter shifted to make room. Connectors, screws and wire holes did not move. | Either of the owner's displays works, a Bafang CAN display or the Waveshare 1.75, and 8 AWG phase wires fit. | **Current**, not cleared to order |
+| **V9** | 29 Dec 15:43 | KEY circuit fixed. Two more solder jumpers (SJ4, SJ5) set how KEY works, and a clamp keeps the processor's KEY input at 3.3 V. Outline, connectors, screws and wire holes did not move from V8. | In simulation V8 could stay on after being switched off, and a wrong KEY jumper could damage the processor. | **Current**, not cleared to order |
+| V8 | 29 Dec 14:39 | Solder jumpers choose a CAN or UART display and how KEY works (held on by the display, or a button to ground). The KEY button circuit is now fitted, with 200 V diodes. Phase wire slots about 1.6 mm deeper. The 12 V converter shifted to make room. Connectors, screws and wire holes did not move. | Either of the owner's displays works, a Bafang CAN display or the Waveshare 1.75, and 8 AWG phase wires fit. | Replaced by V9. **Do not build.** |
 | V7 | 29 Dec 03:14, parts list 03:33 | Display wire carries battery voltage through its own fuse. KEY is a held on/off input at battery voltage. | The owner's decision on how the display switches the controller. | Replaced by V8 |
 | V6 | 29 Dec 02:58 | Wires grouped by cable: main (8), hall, pedal sensor, speed sensor, USB. 6 layers instead of 8. | Cleaner wiring, simpler board. | Replaced |
 | V5 | 29 Dec 02:15, copper fix 02:31 | Straight parallel traces, parts in rows, about 24% less board area, hall pins beside the other wires. Copper cleared under the Bluetooth antenna. | The owner: traces looked jagged and placement looked random. | Replaced |
@@ -75,7 +77,7 @@ R1 here is the first revision made in this project. It is not the older "BBSHD-R
 
 ## Still open
 
-- **Display:** set V8's jumpers for the display used (see "Jumper settings.png"). For a Bafang CAN display, first measure whether KEY gives battery voltage or pulls to ground.
+- **Display:** set V9's jumpers for the display used (see "Jumper settings.png"). For a Bafang CAN display, first measure whether KEY gives battery voltage or pulls to ground.
 - **Phase wires:** 8 AWG chosen. The CAD leaves about 0.4 mm between a 6.5 mm thick wire and the cover wall, so measure the wire's outside diameter.
 - **Capacitors:** measure from a cover screw hole centre to the recess edge. About 5.5 mm means the 25 mm capacitors fit, about 9 mm means they hit.
 - **Cover standoffs:** whether four holes can be tapped in the cover.
