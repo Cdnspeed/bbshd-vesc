@@ -13,7 +13,7 @@ A VESC-based motor controller meant to fit in the stock controller's space on a 
 
 | Board | Revision | Folder | State |
 |---|---|---|---|
-| Power board | R13, 6 layers, 2 oz copper | [power-board](power-board) | Routed. Order files exist but are not cleared for ordering. |
+| Power board | R13, 6 layers, 2 oz copper | [power-board](power-board) | **Do not order R13.** Two of its capacitors sit too close to the phase wires, and R14 is being made to fix that. Order files exist but are not cleared for ordering. |
 | Logic board | V14, 6 layers | [logic-board](logic-board) | Routed. V15 is being made to replace it, so do not order it. Needs a review, firmware for this board and a bench test. JLCPCB order files exist, for assembly on one side or both, but are not cleared for ordering. |
 
 R13 and V14 go together. [REVISIONS.md](REVISIONS.md) records every revision, what changed and why.
