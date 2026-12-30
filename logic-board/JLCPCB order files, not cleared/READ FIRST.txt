@@ -1,8 +1,8 @@
-BBSHD logic board V12, files for JLCPCB
+BBSHD logic board V13, files for JLCPCB
 NOT CLEARED TO ORDER. Still open: the owner's review, a bench test, firmware for this board, the Samtec header fit.
 
-The board is V12, unchanged. The panel only adds two 5 mm rails, six break-off tabs, alignment marks and tooling holes.
-Compared with V12's own output: no copper, mask, paste, silkscreen or drill is missing or moved.
+The panel only adds two 5 mm rails, six break-off tabs, alignment marks and tooling holes.
+Compared with V13's own output: no copper, mask, paste, silkscreen or drill is missing or moved.
 
 Board options: 6 layers, 1.6 mm, panel 94.9 x 88.7 mm, "panel by customer", 1 design. Smallest hole 0.25 mm in a 0.45 mm pad, smallest track 0.15 mm.
 Outer copper 1 oz, ENIG finish suggested (fine pads on both sides).
@@ -17,5 +17,14 @@ Rotations: calculated from the board, using published correction tables for JLCP
 - U2 has no JLCPCB drawing: send them the module's pin 1 position from the board's silkscreen
 - D115 and D203: our footprint is drawn upright, so 90 degrees was added
 
-Parts not in the assembly files: JM1 and JP1 (Samtec headers, by hand), wires, and the places left empty (R107, R156, R158, R162).
+- D2 is a different red LED than on V12: check its polarity mark too
+
+Programming header P7 (2.54 mm holes, labels printed on both sides):
+3V3 and GND: shared. DIO, CLK, RST: main processor (SWDIO, SWCLK, reset). BD, BC: Bluetooth module (SWDIO, SWCLK).
+3V3 is the board's own 3.3 V: connect it to the programmer's voltage sense or supply pin as the programmer requires, never 5 V.
+A fitted 2.54 mm header (8.5 mm above the board) goes on the power board side and leaves about 2.6 mm to the capacitors on the power board. Take the jumper wires off before stacking.
+
+Parts fee: 58 part types, 30 of them Extended (V12: 62 and 55). Upload the new parts list to see the new fee before deciding anything.
+
+Parts not in the assembly files: JM1 and JP1 (Samtec headers, by hand), P7 (programming header, by hand), wires, and the places left empty (R107, R156, R158, R162).
 Do not accept a replacement JLCPCB offers for U101, Q101, L101, U104, D202, R125 or U2 without checking.

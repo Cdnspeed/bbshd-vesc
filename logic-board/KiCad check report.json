@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-29T21:05:07",
+    "date": "2026-12-30T03:33:38",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -39,78 +39,9 @@
     ],
     "kicad_version": "10.0.9",
     "schematic_parity": [],
-    "source": "BBSHD Logic V12.kicad_pcb",
+    "source": "BBSHD Logic V13.kicad_pcb",
     "unconnected_items": [],
     "violations": [
-        {
-            "description": "Drilled holes co-located",
-            "items": [
-                {
-                    "description": "NPTH pad of P8",
-                    "pos": {
-                        "x": 97.083771,
-                        "y": 88.052365
-                    },
-                    "uuid": "a160770c-0558-456d-8b02-b59167abd9f2"
-                },
-                {
-                    "description": "NPTH pad of P7",
-                    "pos": {
-                        "x": 97.083771,
-                        "y": 88.052365
-                    },
-                    "uuid": "e36f9e41-1204-4724-83af-b086206d5cfb"
-                }
-            ],
-            "severity": "warning",
-            "type": "holes_co_located"
-        },
-        {
-            "description": "Drilled holes co-located",
-            "items": [
-                {
-                    "description": "NPTH pad of P7",
-                    "pos": {
-                        "x": 101.533243,
-                        "y": 85.398903
-                    },
-                    "uuid": "25ca01ba-a14a-4085-93e4-6ebfa0813b17"
-                },
-                {
-                    "description": "NPTH pad of P8",
-                    "pos": {
-                        "x": 101.533243,
-                        "y": 85.398903
-                    },
-                    "uuid": "c123ad9e-8be6-45f8-b53e-11d1df0d8533"
-                }
-            ],
-            "severity": "warning",
-            "type": "holes_co_located"
-        },
-        {
-            "description": "Drilled holes co-located",
-            "items": [
-                {
-                    "description": "NPTH pad of P7",
-                    "pos": {
-                        "x": 102.211538,
-                        "y": 87.31435
-                    },
-                    "uuid": "f3081c86-742b-46b2-9bb5-8ad8afed5641"
-                },
-                {
-                    "description": "NPTH pad of P8",
-                    "pos": {
-                        "x": 102.211538,
-                        "y": 87.31435
-                    },
-                    "uuid": "fd1a1e66-f5a4-4c41-91c9-4f64c5deb183"
-                }
-            ],
-            "severity": "warning",
-            "type": "holes_co_located"
-        },
         {
             "description": "Footprint 'D_SOD-123FL_REDUCED' does not match copy in library 'Idividual Parts Footprints, Symbols, 3D CAD'",
             "items": [
@@ -355,12 +286,222 @@
             "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
             "items": [
                 {
+                    "description": "PCB text 'DIO' on F.Silkscreen",
+                    "pos": {
+                        "x": 95.597945,
+                        "y": 90.986125
+                    },
+                    "uuid": "8b701cbe-ec3d-48a3-8441-b056c6ef7562"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'BC' on F.Silkscreen",
+                    "pos": {
+                        "x": 97.157737,
+                        "y": 87.781652
+                    },
+                    "uuid": "1b42eecb-4f9d-401b-ba45-d511b68d4769"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'CLK' on F.Silkscreen",
+                    "pos": {
+                        "x": 97.992254,
+                        "y": 90.138256
+                    },
+                    "uuid": "f2cab53c-5b7e-45c4-a3f7-3df57e49fcaf"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'BD' on F.Silkscreen",
+                    "pos": {
+                        "x": 99.552047,
+                        "y": 86.933783
+                    },
+                    "uuid": "661d7b26-894d-4339-97d7-83e3b457d240"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'GND' on F.Silkscreen",
+                    "pos": {
+                        "x": 100.386564,
+                        "y": 89.290387
+                    },
+                    "uuid": "d7b8b006-a312-4b28-8843-5704739cb8f6"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "PCB text '3V3' on F.Silkscreen",
+                    "pos": {
+                        "x": 101.946356,
+                        "y": 86.085913
+                    },
+                    "uuid": "989ca6b3-2f16-4904-b7ba-d8b972db8ee8"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'RST' on F.Silkscreen",
+                    "pos": {
+                        "x": 102.780873,
+                        "y": 88.442517
+                    },
+                    "uuid": "92925f8f-9a90-485e-9c7a-0d6bb9e8eeb6"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
                     "description": "PCB text 'SCK' on B.Silkscreen",
                     "pos": {
                         "x": 92.500855,
                         "y": 105.959287
                     },
-                    "uuid": "aefc79a7-bbce-438b-9461-9753052957bc"
+                    "uuid": "cc0edb7d-5ae7-4ff3-89eb-8dcf38abf1e4"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'DIO' on B.Silkscreen",
+                    "pos": {
+                        "x": 95.597945,
+                        "y": 90.986125
+                    },
+                    "uuid": "7b68de80-635c-4b5d-9280-3a191e03439f"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'BC' on B.Silkscreen",
+                    "pos": {
+                        "x": 97.157737,
+                        "y": 87.781652
+                    },
+                    "uuid": "bace472b-5b62-4a50-a9fd-afe91082dee7"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'CLK' on B.Silkscreen",
+                    "pos": {
+                        "x": 97.992254,
+                        "y": 90.138256
+                    },
+                    "uuid": "cbf01b05-6266-474e-b98a-6d2e0102a73a"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'BD' on B.Silkscreen",
+                    "pos": {
+                        "x": 99.552047,
+                        "y": 86.933783
+                    },
+                    "uuid": "fa4503aa-049f-4d8d-9704-042daf684b2f"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'GND' on B.Silkscreen",
+                    "pos": {
+                        "x": 100.386564,
+                        "y": 89.290387
+                    },
+                    "uuid": "03486b72-3b6b-4676-9beb-3419c3d9680c"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "PCB text '3V3' on B.Silkscreen",
+                    "pos": {
+                        "x": 101.946356,
+                        "y": 86.085913
+                    },
+                    "uuid": "b34f197b-1407-42d4-baf1-7eb778b4cf25"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'RST' on B.Silkscreen",
+                    "pos": {
+                        "x": 102.780873,
+                        "y": 88.442517
+                    },
+                    "uuid": "95005bde-9e09-4427-ab41-7169c0092293"
                 }
             ],
             "severity": "warning",
@@ -375,7 +516,7 @@
                         "x": 109.411692,
                         "y": 76.092649
                     },
-                    "uuid": "55e6a577-8dcc-486a-8a08-a674a60fd797"
+                    "uuid": "ee0f12d6-e289-4b09-bde5-320631287e3a"
                 }
             ],
             "severity": "warning",
@@ -390,7 +531,7 @@
                         "x": 115.819485,
                         "y": 73.885674
                     },
-                    "uuid": "3455e165-d3c0-495f-9144-fa221d4ef57f"
+                    "uuid": "04f95b4a-71b2-4c80-b193-9a11aff3401b"
                 }
             ],
             "severity": "warning",
@@ -405,7 +546,7 @@
                         "x": 102.308483,
                         "y": 65.093643
                     },
-                    "uuid": "700fcb18-24db-4b5b-b1a9-71c96ee1b8c7"
+                    "uuid": "f7f003b2-8d18-4bb8-b922-384eb5712d11"
                 }
             ],
             "severity": "warning",
@@ -420,7 +561,7 @@
                         "x": 103.805988,
                         "y": 66.118627
                     },
-                    "uuid": "66b39f12-ae61-40a6-8d5c-34528fceb8c2"
+                    "uuid": "536bdb75-e231-4ed2-9b28-3beea06005ad"
                 }
             ],
             "severity": "warning",
@@ -435,7 +576,7 @@
                         "x": 131.057695,
                         "y": 68.086418
                     },
-                    "uuid": "ff14f5e5-8706-4d0b-93ee-517d5d17c1be"
+                    "uuid": "3a28f905-a0f9-4038-b336-4c2c2a4ebbf1"
                 }
             ],
             "severity": "warning",
@@ -450,7 +591,7 @@
                         "x": 93.678023,
                         "y": 108.194552
                     },
-                    "uuid": "718a39a1-f43d-4e4a-88ca-50c9f9ec8287"
+                    "uuid": "9791e095-261e-4722-a7a4-542375d2b46f"
                 }
             ],
             "severity": "warning",
@@ -465,7 +606,7 @@
                         "x": 107.549263,
                         "y": 75.011502
                     },
-                    "uuid": "4cf0e273-602b-4743-a93e-8241a819d5ee"
+                    "uuid": "58cbaf3c-aece-4c5d-8fc6-213dc5dfc674"
                 }
             ],
             "severity": "warning",
@@ -480,7 +621,7 @@
                         "x": 112.836525,
                         "y": 69.73358
                     },
-                    "uuid": "736707ea-137a-453b-bf9b-ad0a5d33bf81"
+                    "uuid": "2e232037-b3f3-4c09-a91b-72ee5d4e1e90"
                 }
             ],
             "severity": "warning",
@@ -495,7 +636,7 @@
                         "x": 134.760375,
                         "y": 74.498209
                     },
-                    "uuid": "6233ef68-93da-4d2c-a9f6-f32a89c6dbd0"
+                    "uuid": "b8b3aa4c-dafd-48ba-b21b-449d5035aee8"
                 }
             ],
             "severity": "warning",
@@ -510,7 +651,7 @@
                         "x": 135.113811,
                         "y": 75.646069
                     },
-                    "uuid": "f8a13ac8-5d7c-41ac-a8bf-2cb1cebc4139"
+                    "uuid": "5c7f7815-81c4-46c5-bcf1-86cec5372b0a"
                 }
             ],
             "severity": "warning",
@@ -525,7 +666,7 @@
                         "x": 113.157217,
                         "y": 78.217501
                     },
-                    "uuid": "9d7db33c-fb70-435e-a8b3-6a0cbdc893b1"
+                    "uuid": "5a2f0cb0-c658-4915-81d1-fc545935fb89"
                 }
             ],
             "severity": "warning",
@@ -540,7 +681,7 @@
                         "x": 110.339729,
                         "y": 69.16117
                     },
-                    "uuid": "e4a7c44b-b6bc-4eca-a4a5-3818479252ca"
+                    "uuid": "7c640d15-717d-4105-9801-3bc3801e1e2c"
                 }
             ],
             "severity": "warning",
@@ -550,20 +691,20 @@
             "description": "Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1302 mm)",
             "items": [
                 {
-                    "description": "PCB text 'PAS' on B.Silkscreen",
-                    "pos": {
-                        "x": 87.472065,
-                        "y": 116.810331
-                    },
-                    "uuid": "1de4c2a0-9c4b-4c84-b07f-70ff4cd5c6d5"
-                },
-                {
                     "description": "Segment on B.Silkscreen",
                     "pos": {
                         "x": 86.935991,
                         "y": 116.209607
                     },
-                    "uuid": "55376030-417e-49f2-81b5-ea34e7d9e6f8"
+                    "uuid": "9ab17fb7-8ae2-4f8d-ae1e-4039deb6f9f8"
+                },
+                {
+                    "description": "PCB text 'PAS' on B.Silkscreen",
+                    "pos": {
+                        "x": 87.472065,
+                        "y": 116.810331
+                    },
+                    "uuid": "d022ecc4-b8cd-4729-8475-356e86c84df6"
                 }
             ],
             "severity": "warning",
@@ -573,20 +714,20 @@
             "description": "Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1173 mm)",
             "items": [
                 {
-                    "description": "PCB text 'PAS' on B.Silkscreen",
-                    "pos": {
-                        "x": 87.472065,
-                        "y": 116.810331
-                    },
-                    "uuid": "1de4c2a0-9c4b-4c84-b07f-70ff4cd5c6d5"
-                },
-                {
                     "description": "Segment on B.Silkscreen",
                     "pos": {
                         "x": 87.139697,
                         "y": 116.180071
                     },
-                    "uuid": "83960a54-c322-4ee5-ba60-069d4926636e"
+                    "uuid": "2774832b-0c33-4848-82da-a16d460654a3"
+                },
+                {
+                    "description": "PCB text 'PAS' on B.Silkscreen",
+                    "pos": {
+                        "x": 87.472065,
+                        "y": 116.810331
+                    },
+                    "uuid": "d022ecc4-b8cd-4729-8475-356e86c84df6"
                 }
             ],
             "severity": "warning",
@@ -596,20 +737,20 @@
             "description": "Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1439 mm)",
             "items": [
                 {
-                    "description": "PCB text 'PAS' on B.Silkscreen",
-                    "pos": {
-                        "x": 87.472065,
-                        "y": 116.810331
-                    },
-                    "uuid": "1de4c2a0-9c4b-4c84-b07f-70ff4cd5c6d5"
-                },
-                {
                     "description": "Segment on B.Silkscreen",
                     "pos": {
                         "x": 87.333727,
                         "y": 116.111362
                     },
-                    "uuid": "93cfdeff-797e-4a2d-96fb-5751f28f4a8f"
+                    "uuid": "77739709-2014-4ab3-9a22-9f5ed2c2394f"
+                },
+                {
+                    "description": "PCB text 'PAS' on B.Silkscreen",
+                    "pos": {
+                        "x": 87.472065,
+                        "y": 116.810331
+                    },
+                    "uuid": "d022ecc4-b8cd-4729-8475-356e86c84df6"
                 }
             ],
             "severity": "warning",
@@ -624,7 +765,7 @@
                         "x": 114.545378,
                         "y": 71.957946
                     },
-                    "uuid": "b0e72845-7d18-47a2-9e04-c99c8b7f1241"
+                    "uuid": "29cd598a-6cd2-4981-a744-e17cd2b8e3f6"
                 },
                 {
                     "description": "PCB text 'H/TX' on B.Silkscreen",
@@ -632,7 +773,7 @@
                         "x": 110.339729,
                         "y": 69.16117
                     },
-                    "uuid": "e4a7c44b-b6bc-4eca-a4a5-3818479252ca"
+                    "uuid": "7c640d15-717d-4105-9801-3bc3801e1e2c"
                 }
             ],
             "severity": "warning",
@@ -642,20 +783,20 @@
             "description": "Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1336 mm)",
             "items": [
                 {
+                    "description": "PCB text 'HELD' on B.Silkscreen",
+                    "pos": {
+                        "x": 131.057695,
+                        "y": 68.086418
+                    },
+                    "uuid": "3a28f905-a0f9-4038-b336-4c2c2a4ebbf1"
+                },
+                {
                     "description": "Segment of SJ3 on B.Silkscreen",
                     "pos": {
                         "x": 130.314561,
                         "y": 68.773916
                     },
                     "uuid": "f0dd3299-b894-4275-87f2-59aef22561ed"
-                },
-                {
-                    "description": "PCB text 'HELD' on B.Silkscreen",
-                    "pos": {
-                        "x": 131.057695,
-                        "y": 68.086418
-                    },
-                    "uuid": "ff14f5e5-8706-4d0b-93ee-517d5d17c1be"
                 }
             ],
             "severity": "warning",
@@ -665,20 +806,20 @@
             "description": "Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1478 mm)",
             "items": [
                 {
+                    "description": "PCB text 'HELD' on B.Silkscreen",
+                    "pos": {
+                        "x": 131.057695,
+                        "y": 68.086418
+                    },
+                    "uuid": "3a28f905-a0f9-4038-b336-4c2c2a4ebbf1"
+                },
+                {
                     "description": "Arc of SJ3 on B.Silkscreen",
                     "pos": {
                         "x": 130.548227,
                         "y": 69.433764
                     },
                     "uuid": "b744ed20-b647-4081-a4b8-a0c9579aae74"
-                },
-                {
-                    "description": "PCB text 'HELD' on B.Silkscreen",
-                    "pos": {
-                        "x": 131.057695,
-                        "y": 68.086418
-                    },
-                    "uuid": "ff14f5e5-8706-4d0b-93ee-517d5d17c1be"
                 }
             ],
             "severity": "warning",
@@ -688,20 +829,20 @@
             "description": "Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0164 mm)",
             "items": [
                 {
+                    "description": "PCB text 'HELD' on B.Silkscreen",
+                    "pos": {
+                        "x": 131.057695,
+                        "y": 68.086418
+                    },
+                    "uuid": "3a28f905-a0f9-4038-b336-4c2c2a4ebbf1"
+                },
+                {
                     "description": "Segment of SJ4 on B.Silkscreen",
                     "pos": {
                         "x": 132.737738,
                         "y": 67.947649
                     },
                     "uuid": "f6cb803f-f9e6-4c9b-853f-0ef6d79b7cf0"
-                },
-                {
-                    "description": "PCB text 'HELD' on B.Silkscreen",
-                    "pos": {
-                        "x": 131.057695,
-                        "y": 68.086418
-                    },
-                    "uuid": "ff14f5e5-8706-4d0b-93ee-517d5d17c1be"
                 }
             ],
             "severity": "warning",
@@ -711,20 +852,20 @@
             "description": "Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0161 mm)",
             "items": [
                 {
+                    "description": "PCB text 'HELD' on B.Silkscreen",
+                    "pos": {
+                        "x": 131.057695,
+                        "y": 68.086418
+                    },
+                    "uuid": "3a28f905-a0f9-4038-b336-4c2c2a4ebbf1"
+                },
+                {
                     "description": "Arc of SJ4 on B.Silkscreen",
                     "pos": {
                         "x": 132.405816,
                         "y": 68.807781
                     },
                     "uuid": "e5c6b51a-4834-4882-9851-bc6b8c8d6a8e"
-                },
-                {
-                    "description": "PCB text 'HELD' on B.Silkscreen",
-                    "pos": {
-                        "x": 131.057695,
-                        "y": 68.086418
-                    },
-                    "uuid": "ff14f5e5-8706-4d0b-93ee-517d5d17c1be"
                 }
             ],
             "severity": "warning",
