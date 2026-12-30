@@ -1,30 +1,18 @@
-BBSHD logic board V13, files for JLCPCB
+BBSHD logic board V14, files for JLCPCB
 NOT CLEARED TO ORDER. Still open: the owner's review, a bench test, firmware for this board, the Samtec header fit.
 
-The panel only adds two 5 mm rails, six break-off tabs, alignment marks and tooling holes.
-Compared with V13's own output: no copper, mask, paste, silkscreen or drill is missing or moved.
+Two ways to order. The Gerbers are the same.
+1. JLCPCB solders the power board side only. Choose Economic assembly, one side: top. 112 parts of 40 types, all Basic or Preferred, no Extended parts. The other 56 parts per board are soldered by hand: see "Parts to solder by hand.xlsx" and "Hand soldering map.png".
+2. JLCPCB solders both sides. This needs Standard assembly. 62 types, 18 of them Extended. JLCPCB's price page charges $1.53 for every type there, Basic or not.
+JLCPCB's parts match may show "Extended" beside Preferred parts. Preferred parts should carry no loading fee in Economic assembly. Check the fee line before paying.
 
-Board options: 6 layers, 1.6 mm, panel 94.9 x 88.7 mm, "panel by customer", 1 design. Smallest hole 0.25 mm in a 0.45 mm pad, smallest track 0.15 mm.
-Outer copper 1 oz, ENIG finish suggested (fine pads on both sides).
-Assembly: Standard (not Economic), both sides, rails and marks supplied by us, minimum 2 boards.
-Rails: at least 5 mm, marks 1 mm with 2 mm mask opening, centres 3.85 mm from the edge, on both sides. One mark is offset so the panel can't go in turned around.
+Board: 6 layers, 1.6 mm, panel 94.9 x 88.7 mm, "panel by customer", 1 design. Smallest hole 0.25 mm in a 0.45 mm pad, smallest track 0.15 mm. Outer copper 1 oz, ENIG finish suggested. Rails break off.
 
-Upload: the Gerber zip, then the BOM and CPL files. All positions count from the panel's lower left corner.
+CHECK PIN 1 IN JLCPCB'S PREVIEW. Rotations are calculated from published correction tables. The library drawings could not be opened here. Look above all at Q101, Q103, Q105 (SOT-23), IC102 and every diode. For way 2 also U1, U2, U101 to U104, IC101, Q102, Q104, J101, D2, D3, D202.
+D115 and D203 are a smaller diode on the old pads, with less solder paste on the long pad.
 
-Rotations: calculated from the board, using published correction tables for JLCPCB's part library. The library drawings themselves could not be opened here, so CHECK PIN 1 IN JLCPCB'S PREVIEW, and ask for "confirm parts placement", for:
-- Bottom (motor side): U1, U2, U101, U102, IC101, D2, D3, D202, J101, SW101 and every other diode
-- SOT-23 and SOT-323 style parts, where the tables disagree or the package is not listed: Q101 to Q105, U103, U104
-- U2 has no JLCPCB drawing: send them the module's pin 1 position from the board's silkscreen
-- D115 and D203: our footprint is drawn upright, so 90 degrees was added
+Programming header P7: 3V3 and GND shared. DIO, CLK, RST: main processor. BD, BC: Bluetooth (SWDIO, SWCLK). Never 5 V.
+BOOT button SW101 can stay empty: bridge its two pads with tweezers.
 
-- D2 is a different red LED than on V12: check its polarity mark too
-
-Programming header P7 (2.54 mm holes, labels printed on both sides):
-3V3 and GND: shared. DIO, CLK, RST: main processor (SWDIO, SWCLK, reset). BD, BC: Bluetooth module (SWDIO, SWCLK).
-3V3 is the board's own 3.3 V: connect it to the programmer's voltage sense or supply pin as the programmer requires, never 5 V.
-A fitted 2.54 mm header (8.5 mm above the board) goes on the power board side and leaves about 2.6 mm to the capacitors on the power board. Take the jumper wires off before stacking.
-
-Parts fee: 58 part types, 30 of them Extended (V12: 62 and 55). Upload the new parts list to see the new fee before deciding anything.
-
-Parts not in the assembly files: JM1 and JP1 (Samtec headers, by hand), P7 (programming header, by hand), wires, and the places left empty (R107, R156, R158, R162).
-Do not accept a replacement JLCPCB offers for U101, Q101, L101, U104, D202, R125 or U2 without checking.
+By hand in both cases: JM1, JP1 (Samtec), P7, wires. Leave empty: R107, R156, R158, R162.
+Do not accept a substitute for U101, L101, U104, D202, R125, R172 or U2.

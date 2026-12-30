@@ -1,15 +1,15 @@
 # BBSHD VESC controller: revision log
 
-Last updated 30 December 2026, 03:40 UTC.
+Last updated 30 December 2026, 03:42 UTC.
 
 ## Use these
 
 | Board | Revision | Folder | State |
 |---|---|---|---|
 | Power board | **R12** | power-board/ | **Not cleared to order.** Order files are in two sets: "power-board/JLCPCB order files, not cleared", and "power-board/order-files (NOT CLEARED TO ORDER)". Use one set, not both. MOSFET footprint checked. Before paying, confirm the insulation thickness between layers with the board maker and check the capacitor fit. |
-| Logic board | **V13** | logic-board/ | **Not cleared to order.** Its KEY circuit passed in simulation. Its supplies and sensor inputs passed on V10 and V11 and were not run again. It still needs the owner's review, a firmware setup for this board and a bench test. Board fabrication and assembly files exist for JLCPCB only, in "logic-board/JLCPCB order files, not cleared". |
+| Logic board | **V14** | logic-board/ | **Not cleared to order.** The circuits changed since V13 passed in simulation. It still needs the owner's review, a firmware setup for this board and a bench test. Order files and the parts list are for JLCPCB only, in "logic-board/JLCPCB order files, not cleared". |
 
-R12 and V13 go together. **Neither board has been built or tested.** Results so far come from KiCad checks and simulation.
+R12 and V14 go together. **Neither board has been built or tested.** Results so far come from KiCad checks and simulation.
 
 Do not order anything from "older-revisions/".
 
@@ -17,8 +17,9 @@ Do not order anything from "older-revisions/".
 
 | Power board | Logic board | Notes |
 |---|---|---|
-| R12 | V13 | Current pair |
-| R12 | V12 | Also fits. No known fault that makes it unsafe, but V13 replaces it |
+| R12 | V14 | Current pair |
+| R12 | V13 | Also fits. No known fault that makes it unsafe, but V14 replaces it |
+| R12 | V12 | Also fits. No known fault that makes it unsafe, but its programming pads don't match the standard Tag-Connect cable |
 | R12 | V11 | Also fits. No known fault that makes it unsafe, but its Bluetooth module is discontinued |
 | R12 | V10 | Also fits. No known fault that makes it unsafe, but later revisions replace it |
 | R12 | V9 | Also fits. No known fault that makes it unsafe, but later revisions replace it |
@@ -69,7 +70,8 @@ R1 here is the first revision made in this project. It is not the older "BBSHD-R
 
 | Rev | Date (UTC) | What changed | Why | State |
 |---|---|---|---|---|
-| **V13** | 30 Dec 03:36 | One regular 2.54 mm programming header (P7) for the processor and the Bluetooth module, in place of the two Tag-Connect footprints. More JLCPCB Basic parts: R166 is now 1k, R167 3.3k, R202 12k, D103 12 V, and D109, D119 and D201 are BAV21W. No other part moved. About 30 connections were routed again. | Easier programming and lower assembly fees. The KEY circuit was simulated again with the new values and passed. | **Current**, not cleared to order |
+| **V14** | 30 Dec 04:00 | More parts changed to types JLCPCB doesn't charge extra for, and some circuits changed to suit them. If JLCPCB solders only the power board side, none of its parts are Extended, and 56 parts per board are soldered by hand. The surge protectors are rated 200 W instead of 400 W, the 12 V supply now runs at about 12.4 V (simulated), and two capacitors near the 84 V coil are a less heat-tolerant type. The changed circuits passed simulation. Shape, connectors, screws and wire holes are the same as V13. | To bring JLCPCB's Extended part fee as close to zero as the circuit allows. | **Current**, not cleared to order |
+| V13 | 30 Dec 03:36 | One regular 2.54 mm programming header (P7) replaces the two sets of programming pads, P7 and P8. The CAN chip and many small parts are now JLCPCB Basic parts. R166 is 1k, R167 3.3k, R202 12k and D103 12 V. D109, D119 and D201 are BAV21W, and the KEY circuit passed simulation again with them. About 30 connections were rerouted. Shape, connectors, screws, wire holes, jumpers and all other part positions are the same as V12. | The old pads didn't match the standard cable. Extended part types at JLCPCB drop from 55 to 30, which lowers its fee. | Replaced by V14 |
 | V12 | 29 Dec 21:05 | V11 with a new Bluetooth module, the KAGA FEI EJ2832AA2 (U2), in place of the EYSGJNZWY. Pad 6 is now unconnected, as in the maker's datasheet. All 28 pads were checked against its drawing. Everything else is the same as V11, including shape, connectors, screws, wire holes and jumpers. | The old module is discontinued. **The two modules can't be swapped:** the new one doesn't fit V11 and the old one doesn't fit V12. | Replaced by V13 |
 | V11 | 29 Dec 19:45 | A jumper (SJ7) puts battery voltage or 5 V on the display wire. A second jumper (SJ6) bypasses KEY, so the controller is always on. The 12 V converter is LM5164DDAR again (1 A), and U104 limits the display's 5 V to about 1.2 to 1.3 A. D202, D203, C206, C207, R212 and R213 support and protect that limiter. Shape, connectors, screws and wire holes did not move. | The owner wants the choice of battery voltage or 5 V, a way to bypass KEY, and enough supply for a 1 A display. | Replaced by V12 |
 | V10 | 29 Dec 17:52 | 10 ohm resistors on the six current sensing inputs (R205 to R210), 1 nF on each hall signal (C202 to C204), and speed sensor resistor R167 from 2k to 3.6k. New 5 V converter (U103, SCT2330TVBR) with a new coil (L102). D101 and D102 removed. The 12 V converter chip is now bought as LM5163DDAR and its coil L101 as Bourns SRR1050A-680Y, on the same pads. Parts list uses the direct swaps, with a Mouser file for R125. The KEY circuit and jumpers are the same as V9. Shape, connectors, screws and wire holes did not move. Notes added to the schematic at 17:57, with no board change. | Cleaner current, hall and speed sensor signals. The old 5 V converter (RT8259) is discontinued. Cheaper, easier parts. The $0.10 coil first suggested for L101 is only rated for 30 V and would see over 70 V, so don't use it. | Replaced by V11 |
@@ -85,22 +87,22 @@ R1 here is the first revision made in this project. It is not the older "BBSHD-R
 
 ## Still open
 
-- **Display:** set V13's jumpers for the display used, from V13's own "Jumper settings.png". Earlier boards' settings are different. SJ4 and SJ5 must never be closed together. Don't set DATA to CAN with the Waveshare. With SJ7 on 5 V, the display has no power while the controller is off, so close SJ6 or use a switch that puts battery voltage on KEY. Closing SJ6 means the controller draws power all the time. For a Bafang CAN display, first measure whether KEY gives battery voltage or pulls to ground.
+- **Display:** set V14's jumpers for the display used, from V14's own "Jumper settings.png". Earlier boards' settings are different. SJ4 and SJ5 must never be closed together. Don't set DATA to CAN with the Waveshare. With SJ7 on 5 V, the display has no power while the controller is off, so close SJ6 or use a switch that puts battery voltage on KEY. Closing SJ6 means the controller draws power all the time. For a Bafang CAN display, first measure whether KEY gives battery voltage or pulls to ground.
 - **Phase wires:** 8 AWG chosen. The CAD leaves about 0.4 mm between a 6.5 mm thick wire and the cover wall, so measure the wire's outside diameter.
 - **Capacitors:** measure from a cover screw hole centre to the recess edge. About 5.5 mm means the 25 mm capacitors fit, about 9 mm means they hit.
 - **Cover standoffs:** whether four holes can be tapped in the cover.
 - **Layer spacing:** 2 oz inner copper is thought to be possible. The board maker still has to confirm the insulation thickness between layers on R12. The design assumes 0.1 mm between layers 1-2, 3-4 and 5-6.
-- **JLCPCB, logic board V13:** its files are not cleared to order. Check pin 1 of the parts named in its "READ FIRST.txt" in JLCPCB's preview, and the equivalent parts marked yellow in "Parts at JLCPCB.xlsx". The Bluetooth module isn't in JLCPCB's library, so it has to be sourced or sent in. The board is unchanged V13 in a new frame with rails.
+- **JLCPCB, logic board V14:** its files are not cleared to order. There are two sets, one where JLCPCB solders the power board side only and one where it solders both sides. The owner has not chosen yet. Check pin 1 of the parts named in "READ FIRST.txt" in JLCPCB's preview. The board is unchanged V14 in a new frame with rails.
 - **JLCPCB, power board R12:** its files are not cleared to order. JLCPCB must first confirm the layer stack (the question to send is in "Order notes and question for JLCPCB.txt"), and the part directions must be checked in its placement preview. Since 30 Dec 03:35, JLCPCB places the component side only. The twelve MOSFETs and the small parts beside them are soldered by hand, as in "Soldering the MOSFET side.txt". The earlier two-sided set is in this repository's history. The board is unchanged R12 in a new frame with rails.
 - **Voltage spikes:** simulated only, so check R12 with a scope at slowly rising current.
 - **Firmware:** the supplied Shrimp settings stop at 64 V and need changing for an 84 V pack.
 - **Standby draw:** the display's own draw and the large capacitors' leakage are not in the figures above, so measure them.
 - **Firmware setup:** this board still needs its own VESC firmware target. With KEY on BTN, the board only stays on if the firmware holds it on.
 - **KEY on BTN:** moisture in a connector that leaks KEY to ground could wake the controller. HELD is not affected.
-- **Part numbers:** the R12 and V13 schematics still show some part numbers from before the swaps. Buy from the parts lists.
-- **V13 supplies:** they are the same as V11's, which passed in simulation. The 12 V converter must be LM5164DDAR, not the LM5163DDAR used on V10. A 1 A display on 5 V gets about 4.3 to 4.45 V at the board, so keep its cable under 0.25 ohm in total, both wires counted. As a rough estimate, the 12 V converter runs 32 to 68 C above its surroundings at 84 V with that display, so measure it on the bench.
-- **V13 assembly:** don't put a washer under the logic board screw beside the two coils. Diode D202 is only 0.52 mm from a 4 mm screw head there, in the CAD.
-- **Bluetooth module:** it needs its firmware loaded once with an SWD programmer, such as a J-Link.
+- **Part numbers:** the R12 schematic still shows some part numbers from before the swaps. Buy from the parts lists.
+- **V14 supplies:** the 12 V supply is now about 12.4 V. That still has to be checked against the gate drivers on R12. The 12 V converter must be LM5164DDAR, not the LM5163DDAR used on V10. The next figures come from V11. A 1 A display on 5 V gets about 4.3 to 4.45 V at the board, so keep its cable under 0.25 ohm in total, both wires counted. As a rough estimate, the 12 V converter runs 32 to 68 C above its surroundings at 84 V with that display, so measure it on the bench.
+- **V14 assembly:** don't put a washer under the logic board screw beside the two coils. Diode D202 is only 0.52 mm from a 4 mm screw head there, in the CAD.
+- **Bluetooth module:** it needs its firmware loaded once with an SWD programmer, such as a J-Link, through header P7. Take the jumper wires off P7 before stacking the boards. Fit P7 on the power board side only: on the motor side it would almost touch LED D3 and make the stack 28.2 mm.
 - **Sensors:** firmware should correct current readings that come out 0.8% low, and turn off the processor's own pull-ups on the hall inputs.
 
 ## Adding a revision
