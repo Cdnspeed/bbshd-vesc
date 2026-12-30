@@ -1,0 +1,27 @@
+Soldering the MOSFET side of R12
+General method, not tested on this board. Try one board first.
+
+YOU SOLDER: 12 MOSFETs, C141 to C146 (10 nF) and R118, R183 to R187 (10k). The small parts are needed: they hold the gates off. Work with an antistatic strap.
+
+BEFORE
+1. Leave the board in its frame. Rest the frame's edges on supports so the parts underneath hang free.
+2. Do this side before the wires, sockets, fuse and large capacitors, so nothing plastic gets hot and the board can lie level.
+3. Check direction with "Part directions, both sides.png". The white dot is the pin 1 mark on the MOSFET, and the gate is at the other end of the same row. The part fits just as well turned around, so check all twelve. If your parts have no clear mark, ask before soldering.
+
+SOLDERING
+4. Use paste through a stencil, then an oven, or a preheater below with hot air above. An iron alone is a poor choice: the copper is heavy, facing rows are very close, and the pads barely extend past the leads.
+5. Use 63/37 leaded paste, which melts at 183 C. JLCPCB's lead-free joints melt near 217 C, so keep the board below about 210 C and the other side stays solid. Never use low temperature bismuth paste.
+6. Warm the whole board slowly to 120 to 150 C, about 1 to 2 C per second, measured on the board. Then bring the MOSFETs to about 205 C for well under a minute. Uneven or fast heating can crack the ceramic capacitors.
+7. Place the 0402 parts and all twelve MOSFETs in one go if you use an oven. With hot air, do the 0402 parts first, then one phase at a time.
+8. Keep every MOSFET flat on the board. All twelve tops must sit level, because they press on the heat pad. Let the board cool on its own.
+
+CHECK BEFORE GOING ON
+9. Look for bridges between leads, above all where two rows face each other.
+10. With a meter: battery plus to minus and each phase to battery plus and minus must not be a short. Gate to source on every MOSFET should read about 10k.
+
+THEN
+11. Battery and phase wires, with the board warmed to about 100 to 120 C.
+12. Fuse F101, sockets JM and JP, then the six large capacitors. Watch the plus marks.
+13. Cut the seven tabs with a small saw or side cutters. Do not snap the board out.
+The metal tops are live: battery voltage on Q1, Q3, Q5, Q7, Q9 and Q11, phase voltage on the others. The heat pad must insulate.
+First power-up: a current-limited supply at low voltage, never the battery.

@@ -89,7 +89,7 @@ R1 here is the first revision made in this project. It is not the older "BBSHD-R
 - **Cover standoffs:** whether four holes can be tapped in the cover.
 - **Layer spacing:** 2 oz inner copper is thought to be possible. The board maker still has to confirm the insulation thickness between layers on R12. The design assumes 0.1 mm between layers 1-2, 3-4 and 5-6.
 - **JLCPCB, logic board V12:** its files are not cleared to order. Check pin 1 of the parts named in its "READ FIRST.txt" in JLCPCB's preview, and the 18 equivalent parts marked yellow in "Parts at JLCPCB.xlsx". The Bluetooth module isn't in JLCPCB's library, so it has to be sourced or sent in. The board is unchanged V12 in a new frame with rails.
-- **JLCPCB, power board R12:** its files are not cleared to order. JLCPCB must first confirm the layer stack (the question to send is in "Order notes and question for JLCPCB.txt"), and the MOSFET rotations must be checked in its placement preview. The board is unchanged R12 in a new frame with rails.
+- **JLCPCB, power board R12:** its files are not cleared to order. JLCPCB must first confirm the layer stack (the question to send is in "Order notes and question for JLCPCB.txt"), and the part directions must be checked in its placement preview. JLCPCB places the component side only. The MOSFET side is soldered by hand: see "Soldering the MOSFET side.txt". The board is unchanged R12 in a new frame with rails.
 - **Voltage spikes:** simulated only, so check R12 with a scope at slowly rising current.
 - **Firmware:** the supplied Shrimp settings stop at 64 V and need changing for an 84 V pack.
 - **Standby draw:** the display's own draw and the large capacitors' leakage are not in the figures above, so measure them.

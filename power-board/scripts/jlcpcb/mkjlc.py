@@ -6,34 +6,38 @@ P={d['ref']:d for d in json.load(open(W+'parts.json'))}
 S='JLCPCB stock';G='Global sourcing or send in';H='Solder by hand'
 dk='https://www.digikey.com/en/products/detail/';jp='https://jlcpcb.com/partdetail/';lc='https://www.lcsc.com/product-detail/'
 # schematic value match by refs: refs, description, footprint text, part, C no, status, seen stock, url, note
+B_='Basic';E_='Extended';M='Solder yourself, MOSFET side';H='Solder yourself, component side'
+# refs, part, package, MPN, C no, library, C$ on the owner's 30 Dec quote for 5 boards, reason it stays Extended / note, link
 T=[
-(['Q%d'%i for i in range(1,13)],'MOSFET 135 V, top-cooled','PG-HDSOP-16','IPTC020N13NM6ATMA1','C9900174069',G,'Not shown on the page',jp+'48220058-IPTC020N13NM6ATMA1/C9900174069','Listed by JLCPCB, but the page shows no stock. Ask for a price in Global Sourcing. Otherwise send in from Newark, 08AM2270 (335 in stock, sold in fives). Never accept C52742238, a VBsemi copy.'),
-('C20 C21 C22 C24 C27 C28 C30 C31 C37 C38 C39 C40 C65 C66 C67 C68 C69 C70 C117 C118 C201 C202 C203 C204'.split(),'Ceramic 4.7 uF 100 V X7R','1210','12101C475K4T2A','C2325876',S,'1,976 (13 Nov 2026)',lc.replace('detail','image')+'C2325876.html','Same part as the schematic.'),
-(['R119','R121','R123'],'Shunt 0.25 mOhm 1% 4 W','2725','CSS2725FTL250','',G,'No LCSC listing found',dk+'stackpole-electronics-inc/CSS2725FTL250/1923223','DigiKey had 57. Do not accept another brand until its pads are compared.'),
-(['IC103','IC104','IC105'],'Half-bridge gate driver','VSON-8 4x4 mm','UCC27211ADRMR','C1848363',S,'8,131 (14 Dec 2026)',lc+'gate-drivers_texas-instruments-ucc27211adrmr_C1848363.html',''),
-(['C127','C128','C129'],'Ceramic 4.7 uF 50 V X7R','0805','GRM21BZ71H475KE15L','C437557',S,'71,465 (27 Nov 2026)',lc+'C437557.html',''),
-(['C135','C136','C137'],'Ceramic 1 uF 50 V X7R','0603','CL10B105KB8NQNC','C5199872',S,'2,353,250 (2 Nov 2026)',lc+'Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_Samsung-Electro-Mechanics-CL10B105KB8NQNC_C5199872.html','Schematic part is 35 V; this one is 50 V.'),
-(['C%d'%i for i in range(141,147)],'Ceramic 10 nF 100 V X7R','0402','CC0402KRX7R0BB103','C527014',S,'60,800 (1 Oct 2026)',lc+'C527014.html',''),
-(['D110'],'TVS diode 85 V','SMB (DO-214AA)','SMBJ85A-13-F','C135108',S,'325',lc+'TVS_DIODES_SMBJ85A-13-F_SMBJ85A-13-F_C135108.html','One direction only. Never a CA version.'),
-(['D%d'%i for i in range(120,126)],'Schottky 30 V 0.5 A','TUMD2M','RSX051VYM30FHTR','C3760000',G,'Out of stock',lc+'schottky-diodes_rohm-semicon-rsx051vym30fhtr_C3760000.html','DigiKey had 10,109.'),
-(['F101'],'Fuse 1.5 A 125 V','1206','TR/3216LV1.5-R','',G,'Not usable',dk+'eaton-electronics-division/TR-3216LV1-5-R/1645710','LCSC C3164336 is listed at 63 V DC, below the 84 V battery, so its number is left out. Use the DigiKey part, 283-5282-1-ND.'),
-(['R%d'%i for i in range(129,135)],'Gate-on 33 Ohm 1% 0.5 W','0805','ERJP06F33R0V','C441971',S,'18,300 (19 Oct 2026)',lc+'C441971.html','Pulse type. 0.5 W instead of 0.75 W.'),
-(['R%d'%i for i in range(136,142)],'Gate-off 10 Ohm 1% 0.5 W','0805','CRCW080510R0FKEAHP','C844598',S,'117,520 (24 Oct 2026)',lc+'chip-resistor-surface-mount_vishay-intertech-crcw080510r0fkeahp_C844598.html','0.5 W instead of 0.75 W.'),
-(['R126','R127','R128'],'66.5 kOhm 0.1% 0.26 W','0805','TNPW080566K5BEEA','',G,'No LCSC listing found','https://www.digikey.com/en/products/detail/vishay-dale/TNPW080566K5BEEA/1607490','Mouser 71-TNPW080566K5BEEA had 4,035. LCSC C2849312 is only 0.13 W, too close to the 0.1 W it can see, and is out of stock.'),
-('R118 R183 R184 R185 R186 R187 R188 R189 R190 R191 R192 R193'.split(),'10 kOhm 1%','0402','0402WGF1002TCE','C25744',S,'12,498,900 (22 Nov 2026)',lc+'Chip-Resistor-Surface-Mount_Uniroyal-Elec-0402WGF1002TCE_C25744.html',''),
-(['R180','R181','R182'],'2 kOhm 0.1%','0402','RT0402BRD072KL','C852711',S,'471,300 (12 Nov 2026)','https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount_YAGEO-RT0402BRD072KL_C852711.html','Same value and tolerance as the schematic part, Yageo. Keep 0.1%.'),
-(['TH101'],'NTC 10 kOhm B3380','0603','NCP18XH103F03RB','C13564',S,'596,500 (26 Dec 2026)',lc+'C13564.html','1% instead of 0.5%.'),
-(['R201','R202','R203'],'1.5 Ohm 5% 3 W','2512','35221R5JT','',G,'No LCSC listing found',dk+'te-connectivity-passive-product/35221R5JT/5245030','DigiKey had 80,565. No wirewound part.'),
-(['C211','C212','C213'],'Ceramic 4.7 nF 630 V C0G','1206','GRM31C5C2J472JWA3L','C3872563',S,'415 (28 Oct 2026)',lc+'C3872563.html','Murata, same value, voltage and C0G type.'),
+('C20 C21 C22 C24 C27 C28 C30 C31 C37 C38 C39 C40 C65 C66 C67 C68 C69 C70 C117 C118 C201 C202 C203 C204'.split(),'Ceramic 4.7 uF 100 V X7R','1210','12101C475K4T2A','C2325876',E_,127.0736,'Must be 100 V at 84 V. No Basic part of this value and rating was found.',lc+'C2325876.html'),
+(['C127','C128','C129'],'Ceramic 4.7 uF 50 V X7R','0805','GRM21BZ71H475KE15L','C437557',E_,2.9486,'Basic C1779 is X5R and 25 V, limited to 85 C. This sits beside the hot MOSFETs and needs X7R.',lc+'C437557.html'),
+(['C135','C136','C137'],'Ceramic 1 uF 50 V X7R','0603','CL10B105KB8NQNC','C5199872',E_,0.6174,'Boot capacitor. Basic C15849 is X5R: hot and at 12 V it could fall below the 0.5 uF needed.',lc+'C5199872.html'),
+(['C211','C212','C213'],'Ceramic 4.7 nF 630 V C0G','1206','GRM31C5C2J472JWA3L','C3872563',E_,3.4991,'Must be C0G and 200 V or more. No Basic part found.',lc+'C3872563.html'),
+(['D110'],'TVS diode 85 V','SMB (DO-214AA)','SMBJ85A-13-F','C135108',E_,1.3533,'No Basic 85 V clamp found.',lc+'C135108.html'),
+(['D%d'%i for i in range(120,126)],'Schottky 40 V 1 A','SOD-323','1N5819WS','C191023',B_,None,'Replaces RSX051VYM30FHTR, which is 29 short. Leads land on both pads; the solder paste on the larger pad was made smaller for it.',lc+'C191023.html'),
+(['IC103','IC104','IC105'],'Half-bridge gate driver','VSON-8 4x4 mm','UCC27211ADRMR','C1848363',E_,29.6844,'No Basic 120 V half-bridge driver fits this footprint.',lc+'C1848363.html'),
+(['R119','R121','R123'],'Shunt 0.25 mOhm 1% 4 W','2725','CSS2725FTL250','C346493',E_,20.1902,'Current measurement. No Basic part found.',jp+'C346493'),
+(['R126','R127','R128'],'66.5 kOhm 0.1%','0805','TNPW080566K5BEEA','C2088938',E_,12.1780,'Can reach 0.1 W and must hold the battery voltage. Basic 0805 parts are 0.125 W, too close.',jp+'C2088938'),
+(['R%d'%i for i in range(129,135)],'Gate-on 33 Ohm 1% 0.5 W, pulse type','0805','ERJP06F33R0V','C441971',E_,1.1687,'Pulse rated, 0.25 W or more. 33 Ohm C17634 is only 0.125 W. If it fails, a MOSFET can fail with it.',lc+'C441971.html'),
+(['R%d'%i for i in range(136,142)],'Gate-off 10 Ohm 1% 0.5 W','0805','CRCW080510R0FKEAHP','C844598',E_,1.7457,'Same reason. 10 Ohm C17415 is only 0.125 W.',lc+'C844598.html'),
+(['R180','R181','R182'],'2 kOhm 1%','0402','0402WGF2001TCE','C4109',B_,None,'Replaces the 0.1% part. Phase voltage readings can differ by about 1% between phases. Current readings are not affected.',lc+'C4109.html'),
+(['R%d'%i for i in range(188,194)],'10 kOhm 1%','0402','0402WGF1002TCE','C25744',B_,0.0582,'Already Basic.',lc+'C25744.html'),
+(['R201','R202','R203'],'1.5 Ohm 5% 3 W','2512','35221R5JT','C4268786',E_,18.7771,'Spike damping, 3 W, not wirewound. No Basic part found.',jp+'C4268786'),
+(['TH101'],'NTC 10 kOhm B3380','0603','NCP18XH103F03RB','C13564',E_,0.4259,'The firmware expects this temperature curve. No Basic match found.',lc+'C13564.html'),
 ]
-HAND=[(['C26','C29','C207','C208','C209','C210'],'Large capacitor 220 uF 100 V','100ZLJ220M12.5X25','Leads are bent and laid by hand. Hold until the recess measurement.'),
-(['JM'],'20 pin socket, 2 mm','SQW-110-01-L-D-VS','The one LCSC version seen (C20908651) is out of stock. Can be sent in instead.'),
-(['JP'],'6 pin socket, 2 mm','SQW-103-01-L-D-VS','Order from Samtec. 1.6 mm from the panel edge, under JLCPCB\'s 2.5 mm rule, so solder it by hand.'),
-(['H8','H9','H10','H11','H12'],'Phase and battery wire pads','8 AWG wire','Solder these before the large capacitors.')]
+HAND=[(M,['Q%d'%i for i in range(1,13)],'MOSFET 135 V, top-cooled','IPTC020N13NM6ATMA1','Newark 08AM2270, sold in fives. Not the VBsemi copy (LCSC C52742238).'),
+(M,['C%d'%i for i in range(141,147)],'Ceramic 10 nF 100 V X7R, 0402','C0402C103K1RACAUTO','DigiKey 399-C0402C103K1RACAUTOCT-ND. Needed, not optional: gate to source.'),
+(M,['R118','R183','R184','R185','R186','R187'],'10 kOhm 1%, 0402','0402WGF1002TCE','LCSC C25744, or DigiKey TNP10.0KDACT-ND. Needed: holds the gates off.'),
+(H,['F101'],'Fuse 1.5 A 125 V, 1206','TR/3216LV1.5-R','DigiKey 283-5282-1-ND, about $1.51. JLCPCB has none; its sourcing service adds a $20 inspection fee for fuses. The other 1206 fuses found are 63 V DC or less, too low for 84 V.'),
+(H,['JM'],'20 pin socket, 2 mm','SQW-110-01-L-D-VS','Samtec.'),
+(H,['JP'],'6 pin socket, 2 mm','SQW-103-01-L-D-VS','Samtec.'),
+(H,['C26','C29','C207','C208','C209','C210'],'Large capacitor 220 uF 100 V','100ZLJ220M12.5X25','DigiKey 1189-1040-ND. Hold until the recess measurement.')]
 CORR={**{f'Q{i}':270 for i in range(1,13)},'IC103':270,'IC104':270,'IC105':270,**{f'D{i}':90 for i in range(120,126)}}
-refs=[r for t in T for r in t[0]];hand=[r for h in HAND for r in h[0] if r[0]!='H']
+refs=[r for t in T for r in t[0]];hand=[r for h in HAND for r in h[1]]
 assert len(refs)==len(set(refs)) and set(refs)|set(hand)==set(P),(set(P)^(set(refs)|set(hand)))
 key=lambda r:(''.join(c for c in r if c.isalpha()),int(''.join(c for c in r if c.isdigit()) or 0))
+assert all(P[r]['side']=='Bottom' for r in refs),'JLCPCB places the component side only'
+assert {r for r in P if P[r]['side']=='Top'}=={r for h in HAND if h[0]==M for r in h[1]}
 rows=[]
 for r in sorted(refs,key=key):
     d=P[r];v=d['rot'] if d['side']=='Top' else 180-d['rot'];R=round((v+CORR.get(r,0))%360,2);rows.append([r,round(d['x'],4),round(d['y'],4),d['side'],R])
@@ -53,21 +57,21 @@ with open(O+'BBSHD-Power-R12 JLCPCB placement.csv','w',newline='') as f:
 with open(O+'BBSHD-Power-R12 JLCPCB parts list.csv','w',newline='') as f:
     c=csv.writer(f);c.writerow(['Comment','Designator','Footprint','JLCPCB Part #'])
     for t in T:c.writerow([t[3],','.join(t[0]),t[2],t[4]])
-wb=Workbook();w=wb.active;w.title='Who supplies what';A=lambda **k:Font(name='Arial',size=10,**k);wr=Alignment(wrap_text=True,vertical='top')
-w['A1']='BBSHD power board R12 at JLCPCB: who supplies and solders each part';w['A1'].font=Font(name='Arial',size=14,bold=True)
-w['A2']='Not cleared to order. Stock was read from public pages on the dates shown and must be checked again. JLCPCB needs a few spare small parts per type.';w['A2'].font=A()
-for i,h in enumerate(['Supply','Per board','Part','Reference','Order part','JLCPCB number','Stock seen','Note'],1):
-    c=w.cell(4,i,h);c.font=A(bold=True,color='FFFFFF');c.fill=PatternFill('solid',fgColor='1F3A5F')
-col={S:'E2EFDA',G:'FCE4D6',H:'DDEBF7'};n=5
-allr=[(t[5],len(t[0]),t[1],', '.join(t[0]),t[3],t[4],t[6],t[8],t[7]) for t in T]+[(H,len(h[0]),h[1],', '.join(h[0]),h[2],'','',h[3],'') for h in HAND]
-allr.sort(key=lambda z:[G,S,H].index(z[0]))
-for z in allr:
-    for i,v in enumerate(z[:8],1):c=w.cell(n,i,v or None);c.font=A();c.alignment=wr
-    w.cell(n,1).fill=PatternFill('solid',fgColor=col[z[0]])
-    if z[8]:w.cell(n,5).hyperlink=z[8];w.cell(n,5).font=A(color='0563C1',underline='single')
-    n+=1
-for i,x in enumerate([26,10,30,40,26,16,24,70],1):w.column_dimensions['ABCDEFGH'[i-1]].width=x
-w.freeze_panes='A5';w.page_setup.orientation='landscape';w.page_setup.fitToWidth=1;w.page_setup.fitToHeight=0;w.sheet_properties.pageSetUpPr.fitToPage=True
+wb=Workbook();w=wb.active;w.title='JLCPCB places these';A=lambda **k:Font(name='Arial',size=10,**k);wr=Alignment(wrap_text=True,vertical='top')
+def head(w,t,sub,H,W):
+    w['A1']=t;w['A1'].font=Font(name='Arial',size=14,bold=True);w['A2']=sub;w['A2'].font=A()
+    for i,h in enumerate(H,1):c=w.cell(4,i,h);c.font=A(bold=True,color='FFFFFF');c.fill=PatternFill('solid',fgColor='1F3A5F');c.alignment=wr
+    for i,x in enumerate(W):w.column_dimensions['ABCDEFGHI'[i]].width=x
+    w.freeze_panes='A5';w.page_setup.orientation='landscape';w.page_setup.fitToWidth=1;w.page_setup.fitToHeight=0;w.sheet_properties.pageSetUpPr.fitToPage=True
+head(w,'BBSHD power board R12, component side, placed by JLCPCB','Not cleared to order. Costs are Canadian dollars for 5 boards, from the 30 Dec 2026 quote. New Basic parts have no quote yet.',['Library','Per board','Part','Reference','Order part','JLCPCB number','C$ for 5 boards','Why'],[12,10,32,38,24,16,14,80])
+n=5
+for t in sorted(T,key=lambda t:t[5]!=B_):
+    for i,v in enumerate([t[5],len(t[0]),t[1],', '.join(t[0]),t[3],t[4],t[6],t[7]],1):c=w.cell(n,i,v);c.font=A();c.alignment=wr
+    w.cell(n,1).fill=PatternFill('solid',fgColor='E2EFDA' if t[5]==B_ else 'FCE4D6');w.cell(n,7).number_format='0.00';w.cell(n,5).hyperlink=t[8];w.cell(n,5).font=A(color='0563C1',underline='single');n+=1
+w.cell(n,3,'Quoted parts total').font=A(bold=True);c=w.cell(n,7,f'=SUM(G5:G{n-1})');c.font=A(bold=True);c.number_format='0.00'
+w=wb.create_sheet('You solder these');head(w,'BBSHD power board R12, parts to buy and solder yourself','Change the yellow cell for the number of boards.',['Side','Per board','Needed','Part','Reference','Order part','Where, and notes'],[34,10,10,34,38,26,80])
+w['F2']='Boards';w['F2'].font=A(bold=True);w['G2']=5;w['G2'].font=A(bold=True,color='0000FF');w['G2'].fill=PatternFill('solid',fgColor='FFF2CC');w['G2'].alignment=Alignment(horizontal='left')
+for n,h in enumerate(HAND,5):
+    for i,v in enumerate([h[0],len(h[1]),f'=B{n}*$G$2',h[2],', '.join(h[1]),h[3],h[4]],1):c=w.cell(n,i,v);c.font=A();c.alignment=wr
 wb.save(O+'BBSHD-Power-R12 who supplies what.xlsx')
-from collections import Counter
-print(Counter(z[0] for z in allr),Counter({k:sum(z[1] for z in allr if z[0]==k) for k in col}),len(T),'types placed',len(rows),'parts placed')
+q=sum(t[6] or 0 for t in T);print('types',len(T),'basic',sum(t[5]==B_ for t in T),'placed',len(rows),'quoted C$',round(q,2))
