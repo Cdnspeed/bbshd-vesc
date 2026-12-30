@@ -1,13 +1,13 @@
 # BBSHD VESC controller: revision log
 
-Last updated 29 December 2026, 21:17 UTC.
+Last updated 30 December 2026, 03:26 UTC.
 
 ## Use these
 
 | Board | Revision | Folder | State |
 |---|---|---|---|
-| Power board | **R12** | power-board/ | **Not cleared to order.** Order files made, in "power-board/order-files (NOT CLEARED TO ORDER)". MOSFET footprint checked. Before paying, confirm the insulation thickness between layers with the board maker and check the capacitor fit. A separate set for JLCPCB is in its "JLCPCB order files, not cleared" subfolder. |
-| Logic board | **V12** | logic-board/ | **Not cleared to order.** Its supplies, sensor inputs and KEY circuit passed in simulation. It still needs the owner's review, a firmware setup for this board and a bench test. JLCPCB order files are in "logic-board/JLCPCB order files, not cleared". |
+| Power board | **R12** | power-board/ | **Not cleared to order.** Order files are in two sets: "power-board/JLCPCB order files, not cleared", and "power-board/order-files (NOT CLEARED TO ORDER)". Use one set, not both. MOSFET footprint checked. Before paying, confirm the insulation thickness between layers with the board maker and check the capacitor fit. |
+| Logic board | **V12** | logic-board/ | **Not cleared to order.** Its supplies, sensor inputs and KEY circuit passed in simulation. It still needs the owner's review, a firmware setup for this board and a bench test. The parts list and supplier upload files are made. Board fabrication and assembly files exist for JLCPCB only, in "logic-board/JLCPCB order files, not cleared". |
 
 R12 and V12 go together. **Neither board has been built or tested.** Results so far come from KiCad checks and simulation.
 
@@ -88,7 +88,8 @@ R1 here is the first revision made in this project. It is not the older "BBSHD-R
 - **Capacitors:** measure from a cover screw hole centre to the recess edge. About 5.5 mm means the 25 mm capacitors fit, about 9 mm means they hit.
 - **Cover standoffs:** whether four holes can be tapped in the cover.
 - **Layer spacing:** 2 oz inner copper is thought to be possible. The board maker still has to confirm the insulation thickness between layers on R12. The design assumes 0.1 mm between layers 1-2, 3-4 and 5-6.
-- **JLCPCB:** its files are not cleared to order. JLCPCB must first confirm the layer stack (the question to send is in "Order notes and question for JLCPCB.txt"), and the MOSFET rotations must be checked in its placement preview. The board is unchanged R12 in a new frame with rails.
+- **JLCPCB, logic board V12:** its files are not cleared to order. Check pin 1 of the parts named in its "READ FIRST.txt" in JLCPCB's preview, and the 18 equivalent parts marked yellow in "Parts at JLCPCB.xlsx". The Bluetooth module isn't in JLCPCB's library, so it has to be sourced or sent in. The board is unchanged V12 in a new frame with rails.
+- **JLCPCB, power board R12:** its files are not cleared to order. JLCPCB must first confirm the layer stack (the question to send is in "Order notes and question for JLCPCB.txt"), and the MOSFET rotations must be checked in its placement preview. The board is unchanged R12 in a new frame with rails.
 - **Voltage spikes:** simulated only, so check R12 with a scope at slowly rising current.
 - **Firmware:** the supplied Shrimp settings stop at 64 V and need changing for an 84 V pack.
 - **Standby draw:** the display's own draw and the large capacitors' leakage are not in the figures above, so measure them.

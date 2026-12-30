@@ -30,6 +30,12 @@ PUBLISHED ASSEMBLY FEES, USD, per order (read 29 Dec 2026)
 Two-sided setup 51.12, stencils 16.42, fixtures 16.42, loading 18 part types 27.54. About 112 in total.
 Board, parts, shipping, duty and optional X-ray are extra. Sending in our own parts adds at least 10 for handling, plus refundable duty and tax.
 
+PART LOADING FEE, checked 30 Dec 2026
+JLCPCB's price page charges 1.53 per part type on Standard assembly, Basic and Extended alike. Only one-sided Economic assembly lets Basic and Preferred parts load for free, and this board has parts on both sides.
+So swapping to Basic parts saves nothing here, and only fewer part types would. All 18 types differ in value, rating or size, so none can be merged without changing the circuit or the board.
+JLCPCB's FAQ still says 3 per Extended part. Charged that way, this board would pay at most about 55 (18 types at 3.07). If the quote shows more than that, stop and check.
+Optional: solder the fuse F101, R126 to R128 and R201 to R203 by hand. That removes three types JLCPCB doesn't stock and saves 4.59 at the 1.53 rate.
+
 STILL OPEN BEFORE ORDERING
 Insulation thickness (above), capacitor fit in the motor recess, no prototype built yet.
 The board itself is unchanged from R12. Only the frame around it is new. KiCad check: 0 unconnected; the only errors are the closely spaced break-off holes, which are meant to be that close.
