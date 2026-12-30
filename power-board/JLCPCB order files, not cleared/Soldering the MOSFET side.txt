@@ -1,27 +1,39 @@
-Soldering the MOSFET side of R12
-General method, not tested on this board. Try one board first.
+Soldering the MOSFET side of R13 with hot air and a hot plate
+General method, not tested on this board. Do one board first and check it before the others.
 
-YOU SOLDER: 12 MOSFETs, C141 to C146 (10 nF) and R118, R183 to R187 (10k). The small parts are needed: they hold the gates off. Work with an antistatic strap.
+YOU SOLDER: only the 12 MOSFETs on this side. Work with an antistatic strap.
+
+WHAT YOU NEED
+Paste stencil for the MOSFET side (worth it: 192 pads, about US$3 from JLCPCB, see the order notes).
+63/37 leaded solder paste. It melts at 183 C. JLCPCB's lead-free joints melt near 217 C, so there is a gap to work in. Never use low temperature bismuth paste.
+A thermocouple taped to the board. The plate's own display does not tell you the board temperature.
+Spacers under the two rails, taller than the tallest part underneath.
+
+WHY THE PLATE IS ONLY A PREHEATER
+JLCPCB's parts are already underneath, so the board cannot lie flat on the plate. Set it above the plate on spacers under the rails. The plate warms the whole board and the hot air does the last step.
 
 BEFORE
-1. Leave the board in its frame. Rest the frame's edges on supports so the parts underneath hang free.
-2. Do this side before the wires, sockets, fuse and large capacitors, so nothing plastic gets hot and the board can lie level.
-3. Check direction with "Part directions, both sides.png". The white dot is the pin 1 mark on the MOSFET, and the gate is at the other end of the same row. The part fits just as well turned around, so check all twelve. If your parts have no clear mark, ask before soldering.
+1. Leave the board in its frame. Do this side before the wires, sockets, fuse and large capacitors.
+2. Check direction with "Part directions, both sides.png". The white dot is the pin 1 mark on the MOSFET, and the gate is at the other end of the same row. The part fits just as well turned around, so check all twelve. If your parts have no clear mark, ask before soldering.
 
 SOLDERING
-4. Use paste through a stencil, then an oven, or a preheater below with hot air above. An iron alone is a poor choice: the copper is heavy, facing rows are very close, and the pads barely extend past the leads.
-5. Use 63/37 leaded paste, which melts at 183 C. JLCPCB's lead-free joints melt near 217 C, so keep the board below about 210 C and the other side stays solid. Never use low temperature bismuth paste.
-6. Warm the whole board slowly to 120 to 150 C, about 1 to 2 C per second, measured on the board. Then bring the MOSFETs to about 205 C for well under a minute. Uneven or fast heating can crack the ceramic capacitors.
-7. Place the 0402 parts and all twelve MOSFETs in one go if you use an oven. With hot air, do the 0402 parts first, then one phase at a time.
-8. Keep every MOSFET flat on the board. All twelve tops must sit level, because they press on the heat pad. Let the board cool on its own.
+3. Support the board so it cannot bend, line up the stencil, and spread the paste in one pass.
+4. Place all twelve MOSFETs. Press lightly so they sit flat.
+5. Set the board over the plate and raise it slowly to 120 to 150 C, about 1 to 2 C per second. Raise the plate setting until the thermocouple reads that. Uneven or fast heating can crack the ceramic capacitors.
+6. Bring the hot air to one phase (four MOSFETs) at a time. Use a wide nozzle and low airflow, and keep moving around the leads rather than aiming at the metal top. The solder turns shiny at about 183 C. Aim for about 205 C at the leads, for well under a minute.
+7. Keep the board below about 210 C, so the parts underneath stay put. Do not touch or bump the board while it is hot.
+8. All twelve tops must sit level, because they press on the heat pad. If one is high, reheat it and press it down gently.
+9. Turn the plate off and let the board cool on its own. No fan, no wet sponge on the board.
 
 CHECK BEFORE GOING ON
-9. Look for bridges between leads, above all where two rows face each other.
-10. With a meter: battery plus to minus and each phase to battery plus and minus must not be a short. Gate to source on every MOSFET should read about 10k.
+10. Look for bridges between leads, above all where two rows face each other. Fix them with flux, an iron and solder wick while the board is warm.
+11. With a meter: battery plus to minus, and each phase to battery plus and minus, must not be a short. Gate to source on every MOSFET should read about 10k. The 10k resistors are on the other side now, so this also checks the gate connections.
 
 THEN
-11. Battery and phase wires, with the board warmed to about 100 to 120 C.
-12. Fuse F101, sockets JM and JP, then the six large capacitors. Watch the plus marks.
-13. Cut the seven tabs with a small saw or side cutters. Do not snap the board out.
+12. Battery and phase wires, with the board warmed to about 100 to 120 C on the spacers.
+13. Fuse F101, sockets JM and JP, then the six large capacitors. Watch the plus marks.
+14. Cut the seven tabs with a small saw or side cutters. Do not snap the board out.
 The metal tops are live: battery voltage on Q1, Q3, Q5, Q7, Q9 and Q11, phase voltage on the others. The heat pad must insulate.
 First power-up: a current-limited supply at low voltage, never the battery.
+
+If you ever replace a small part by hand: every part next to the MOSFET gates is now 0603 or 0805. Nine 0402 resistors remain near the gate drivers, and JLCPCB places those.

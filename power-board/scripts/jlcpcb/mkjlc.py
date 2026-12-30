@@ -1,7 +1,7 @@
 import json,csv,math,zipfile,glob,os,shutil
 from openpyxl import Workbook
 from openpyxl.styles import Font,PatternFill,Alignment
-O='/mnt/project-files/Shrimp-12FET-R12/JLCPCB order files, not cleared/';W='/tmp/kc/root/work/jlc/'
+O='/mnt/project-files/Shrimp-12FET-R13/JLCPCB order files, not cleared/';W='/tmp/kc/root/work/jlc13/'
 P={d['ref']:d for d in json.load(open(W+'parts.json'))}
 S='JLCPCB stock';G='Global sourcing or send in';H='Solder by hand'
 dk='https://www.digikey.com/en/products/detail/';jp='https://jlcpcb.com/partdetail/';lc='https://www.lcsc.com/product-detail/'
@@ -21,13 +21,13 @@ T=[
 (['R%d'%i for i in range(129,135)],'Gate-on 33 Ohm 1% 0.5 W, pulse type','0805','ERJP06F33R0V','C441971',E_,1.1687,'Pulse rated, 0.25 W or more. 33 Ohm C17634 is only 0.125 W. If it fails, a MOSFET can fail with it.',lc+'C441971.html'),
 (['R%d'%i for i in range(136,142)],'Gate-off 10 Ohm 1% 0.5 W','0805','CRCW080510R0FKEAHP','C844598',E_,1.7457,'Same reason. 10 Ohm C17415 is only 0.125 W.',lc+'C844598.html'),
 (['R180','R181','R182'],'2 kOhm 1%','0402','0402WGF2001TCE','C4109',B_,None,'Replaces the 0.1% part. Phase voltage readings can differ by about 1% between phases. Current readings are not affected.',lc+'C4109.html'),
+(['C%d'%i for i in range(141,147)],'Ceramic 10 nF 50 V X7R','0805','CL21B103KBANNNC','C1710',B_,None,'Gate to source, right at each MOSFET gate. Was 0402 on the MOSFET side.',jp+'C1710'),
+(['R118','R183','R184','R185','R186','R187'],'10 kOhm 1%','0603','0603WAF1002T5E','C25804',B_,None,'Holds each gate off. Was 0402 on the MOSFET side.',jp+'C25804'),
 (['R%d'%i for i in range(188,194)],'10 kOhm 1%','0402','0402WGF1002TCE','C25744',B_,0.0582,'Already Basic.',lc+'C25744.html'),
 (['R201','R202','R203'],'1.5 Ohm 5% 3 W','2512','35221R5JT','C4268786',E_,18.7771,'Spike damping, 3 W, not wirewound. No Basic part found.',jp+'C4268786'),
 (['TH101'],'NTC 10 kOhm B3380','0603','NCP18XH103F03RB','C13564',E_,0.4259,'The firmware expects this temperature curve. No Basic match found.',lc+'C13564.html'),
 ]
 HAND=[(M,['Q%d'%i for i in range(1,13)],'MOSFET 135 V, top-cooled','IPTC020N13NM6ATMA1','Newark 08AM2270, sold in fives. Not the VBsemi copy (LCSC C52742238).'),
-(M,['C%d'%i for i in range(141,147)],'Ceramic 10 nF 100 V X7R, 0402','C0402C103K1RACAUTO','DigiKey 399-C0402C103K1RACAUTOCT-ND. Needed, not optional: gate to source.'),
-(M,['R118','R183','R184','R185','R186','R187'],'10 kOhm 1%, 0402','0402WGF1002TCE','LCSC C25744, or DigiKey TNP10.0KDACT-ND. Needed: holds the gates off.'),
 (H,['F101'],'Fuse 1.5 A 125 V, 1206','TR/3216LV1.5-R','DigiKey 283-5282-1-ND, about $1.51. JLCPCB has none; its sourcing service adds a $20 inspection fee for fuses. The other 1206 fuses found are 63 V DC or less, too low for 84 V.'),
 (H,['JM'],'20 pin socket, 2 mm','SQW-110-01-L-D-VS','Samtec.'),
 (H,['JP'],'6 pin socket, 2 mm','SQW-103-01-L-D-VS','Samtec.'),
@@ -52,9 +52,9 @@ for r,x,y,s,R in rows:
     e=math.hypot(x+dx-P[r]['p1'][0],y+dy-P[r]['p1'][1]);worst=max(worst,e)
     assert e<.1,(r,e,x+dx,y+dy,P[r]['p1'])
 print('pin 1 rebuilt from placement file, worst error mm',round(worst,3))
-with open(O+'BBSHD-Power-R12 JLCPCB placement.csv','w',newline='') as f:
+with open(O+'BBSHD-Power-R13 JLCPCB placement.csv','w',newline='') as f:
     c=csv.writer(f);c.writerow(['Designator','Mid X','Mid Y','Layer','Rotation']);c.writerows([[a,f'{b}mm',f'{q}mm',s,R] for a,b,q,s,R in rows])
-with open(O+'BBSHD-Power-R12 JLCPCB parts list.csv','w',newline='') as f:
+with open(O+'BBSHD-Power-R13 JLCPCB parts list.csv','w',newline='') as f:
     c=csv.writer(f);c.writerow(['Comment','Designator','Footprint','JLCPCB Part #'])
     for t in T:c.writerow([t[3],','.join(t[0]),t[2],t[4]])
 wb=Workbook();w=wb.active;w.title='JLCPCB places these';A=lambda **k:Font(name='Arial',size=10,**k);wr=Alignment(wrap_text=True,vertical='top')
@@ -63,15 +63,15 @@ def head(w,t,sub,H,W):
     for i,h in enumerate(H,1):c=w.cell(4,i,h);c.font=A(bold=True,color='FFFFFF');c.fill=PatternFill('solid',fgColor='1F3A5F');c.alignment=wr
     for i,x in enumerate(W):w.column_dimensions['ABCDEFGHI'[i]].width=x
     w.freeze_panes='A5';w.page_setup.orientation='landscape';w.page_setup.fitToWidth=1;w.page_setup.fitToHeight=0;w.sheet_properties.pageSetUpPr.fitToPage=True
-head(w,'BBSHD power board R12, component side, placed by JLCPCB','Not cleared to order. Costs are Canadian dollars for 5 boards, from the 30 Dec 2026 quote. New Basic parts have no quote yet.',['Library','Per board','Part','Reference','Order part','JLCPCB number','C$ for 5 boards','Why'],[12,10,32,38,24,16,14,80])
+head(w,'BBSHD power board R13, component side, placed by JLCPCB','Not cleared to order. Costs are Canadian dollars for 5 boards, from the 30 Dec 2026 quote. New Basic parts have no quote yet.',['Library','Per board','Part','Reference','Order part','JLCPCB number','C$ for 5 boards','Why'],[12,10,32,38,24,16,14,80])
 n=5
 for t in sorted(T,key=lambda t:t[5]!=B_):
     for i,v in enumerate([t[5],len(t[0]),t[1],', '.join(t[0]),t[3],t[4],t[6],t[7]],1):c=w.cell(n,i,v);c.font=A();c.alignment=wr
     w.cell(n,1).fill=PatternFill('solid',fgColor='E2EFDA' if t[5]==B_ else 'FCE4D6');w.cell(n,7).number_format='0.00';w.cell(n,5).hyperlink=t[8];w.cell(n,5).font=A(color='0563C1',underline='single');n+=1
 w.cell(n,3,'Quoted parts total').font=A(bold=True);c=w.cell(n,7,f'=SUM(G5:G{n-1})');c.font=A(bold=True);c.number_format='0.00'
-w=wb.create_sheet('You solder these');head(w,'BBSHD power board R12, parts to buy and solder yourself','Change the yellow cell for the number of boards.',['Side','Per board','Needed','Part','Reference','Order part','Where, and notes'],[34,10,10,34,38,26,80])
+w=wb.create_sheet('You solder these');head(w,'BBSHD power board R13, parts to buy and solder yourself','Change the yellow cell for the number of boards.',['Side','Per board','Needed','Part','Reference','Order part','Where, and notes'],[34,10,10,34,38,26,80])
 w['F2']='Boards';w['F2'].font=A(bold=True);w['G2']=5;w['G2'].font=A(bold=True,color='0000FF');w['G2'].fill=PatternFill('solid',fgColor='FFF2CC');w['G2'].alignment=Alignment(horizontal='left')
 for n,h in enumerate(HAND,5):
     for i,v in enumerate([h[0],len(h[1]),f'=B{n}*$G$2',h[2],', '.join(h[1]),h[3],h[4]],1):c=w.cell(n,i,v);c.font=A();c.alignment=wr
-wb.save(O+'BBSHD-Power-R12 who supplies what.xlsx')
+wb.save(O+'BBSHD-Power-R13 who supplies what.xlsx')
 q=sum(t[6] or 0 for t in T);print('types',len(T),'basic',sum(t[5]==B_ for t in T),'placed',len(rows),'quoted C$',round(q,2))

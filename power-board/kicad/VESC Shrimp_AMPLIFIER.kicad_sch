@@ -3627,12 +3627,12 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify right)))
-		(property "Value" "RES 10K OHM 0.1% 0.13W 0402"
+		(property "Value" "RES 10K OHM 1% 1/10W 0603"
 			(at 311.404 238.506 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 0.3 0.3))))
-		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:R_0402_1005Metric_REDUCED"
+		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:R_0603_1608Metric_REDUCED"
 			(at 310.388 238.76 90)
 			(hide yes)
 			(show_name no)
@@ -3650,19 +3650,19 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "*Package/Footprint" "0402"
+		(property "*Package/Footprint" "0603"
 			(at 308.61 238.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Manufacturer" "Vishay Dale"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 308.61 238.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Mfg Part #" "TNPW040210K0BEED"
+		(property "Mfg Part #" "0603WAF1002T5E"
 			(at 308.61 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -3686,7 +3686,7 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Link" "https://www.digikey.com/en/products/detail/vishay-dale/TNPW040210K0BEED/1606424"
+		(property "Link" ""
 			(at 308.61 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -3921,12 +3921,12 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify right)))
-		(property "Value" "CAP CER 0402 10NF 100VDC X7R"
+		(property "Value" "CAP CER 10NF 50V X7R 0805"
 			(at 700.786 240.03 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 0.3 0.3))))
-		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:C_0402_1005Metric_REDUCED"
+		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:C_0805_2012Metric_REDUCED"
 			(at 698.1952 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -3944,19 +3944,19 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "*Package/Footprint" "0402"
+		(property "*Package/Footprint" "0805"
 			(at 697.23 240.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Manufacturer" "KEMET"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 697.23 240.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Mfg Part #" "C0402C103K1RACAUTO"
+		(property "Mfg Part #" "CL21B103KBANNNC"
 			(at 697.23 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -3980,7 +3980,7 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Link" "https://www.digikey.com/en/products/detail/kemet/C0402C103K1RACAUTO/19200876"
+		(property "Link" ""
 			(at 697.23 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -4647,12 +4647,12 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify right)))
-		(property "Value" "RES 10K OHM 0.1% 0.13W 0402"
+		(property "Value" "RES 10K OHM 1% 1/10W 0603"
 			(at 689.864 238.506 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 0.3 0.3))))
-		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:R_0402_1005Metric_REDUCED"
+		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:R_0603_1608Metric_REDUCED"
 			(at 688.848 238.76 90)
 			(hide yes)
 			(show_name no)
@@ -4670,19 +4670,19 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "*Package/Footprint" "0402"
+		(property "*Package/Footprint" "0603"
 			(at 687.07 238.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Manufacturer" "Vishay Dale"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 687.07 238.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Mfg Part #" "TNPW040210K0BEED"
+		(property "Mfg Part #" "0603WAF1002T5E"
 			(at 687.07 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -4706,7 +4706,7 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Link" "https://www.digikey.com/en/products/detail/vishay-dale/TNPW040210K0BEED/1606424"
+		(property "Link" ""
 			(at 687.07 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -5606,12 +5606,12 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify right)))
-		(property "Value" "CAP CER 0402 10NF 100VDC X7R"
+		(property "Value" "CAP CER 10NF 50V X7R 0805"
 			(at 322.326 240.03 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 0.3 0.3))))
-		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:C_0402_1005Metric_REDUCED"
+		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:C_0805_2012Metric_REDUCED"
 			(at 319.7352 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -5629,19 +5629,19 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "*Package/Footprint" "0402"
+		(property "*Package/Footprint" "0805"
 			(at 318.77 240.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Manufacturer" "KEMET"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 318.77 240.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Mfg Part #" "C0402C103K1RACAUTO"
+		(property "Mfg Part #" "CL21B103KBANNNC"
 			(at 318.77 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -5665,7 +5665,7 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Link" "https://www.digikey.com/en/products/detail/kemet/C0402C103K1RACAUTO/19200876"
+		(property "Link" ""
 			(at 318.77 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -6536,12 +6536,12 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify right)))
-		(property "Value" "CAP CER 0402 10NF 100VDC X7R"
+		(property "Value" "CAP CER 10NF 50V X7R 0805"
 			(at 322.326 180.34 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 0.3 0.3))))
-		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:C_0402_1005Metric_REDUCED"
+		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:C_0805_2012Metric_REDUCED"
 			(at 319.7352 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -6559,19 +6559,19 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "*Package/Footprint" "0402"
+		(property "*Package/Footprint" "0805"
 			(at 318.77 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Manufacturer" "KEMET"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 318.77 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Mfg Part #" "C0402C103K1RACAUTO"
+		(property "Mfg Part #" "CL21B103KBANNNC"
 			(at 318.77 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -6595,7 +6595,7 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Link" "https://www.digikey.com/en/products/detail/kemet/C0402C103K1RACAUTO/19200876"
+		(property "Link" ""
 			(at 318.77 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -7823,12 +7823,12 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify right)))
-		(property "Value" "RES 10K OHM 0.1% 0.13W 0402"
+		(property "Value" "RES 10K OHM 1% 1/10W 0603"
 			(at 504.444 238.506 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 0.3 0.3))))
-		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:R_0402_1005Metric_REDUCED"
+		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:R_0603_1608Metric_REDUCED"
 			(at 503.428 238.76 90)
 			(hide yes)
 			(show_name no)
@@ -7846,19 +7846,19 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "*Package/Footprint" "0402"
+		(property "*Package/Footprint" "0603"
 			(at 501.65 238.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Manufacturer" "Vishay Dale"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 501.65 238.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Mfg Part #" "TNPW040210K0BEED"
+		(property "Mfg Part #" "0603WAF1002T5E"
 			(at 501.65 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -7882,7 +7882,7 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Link" "https://www.digikey.com/en/products/detail/vishay-dale/TNPW040210K0BEED/1606424"
+		(property "Link" ""
 			(at 501.65 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -7970,12 +7970,12 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify right)))
-		(property "Value" "RES 10K OHM 0.1% 0.13W 0402"
+		(property "Value" "RES 10K OHM 1% 1/10W 0603"
 			(at 689.864 180.086 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 0.3 0.3))))
-		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:R_0402_1005Metric_REDUCED"
+		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:R_0603_1608Metric_REDUCED"
 			(at 688.848 180.34 90)
 			(hide yes)
 			(show_name no)
@@ -7993,19 +7993,19 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "*Package/Footprint" "0402"
+		(property "*Package/Footprint" "0603"
 			(at 687.07 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Manufacturer" "Vishay Dale"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 687.07 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Mfg Part #" "TNPW040210K0BEED"
+		(property "Mfg Part #" "0603WAF1002T5E"
 			(at 687.07 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -8029,7 +8029,7 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Link" "https://www.digikey.com/en/products/detail/vishay-dale/TNPW040210K0BEED/1606424"
+		(property "Link" ""
 			(at 687.07 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -9167,12 +9167,12 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify right)))
-		(property "Value" "RES 10K OHM 0.1% 0.13W 0402"
+		(property "Value" "RES 10K OHM 1% 1/10W 0603"
 			(at 504.444 180.086 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 0.3 0.3))))
-		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:R_0402_1005Metric_REDUCED"
+		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:R_0603_1608Metric_REDUCED"
 			(at 503.428 180.34 90)
 			(hide yes)
 			(show_name no)
@@ -9190,19 +9190,19 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "*Package/Footprint" "0402"
+		(property "*Package/Footprint" "0603"
 			(at 501.65 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Manufacturer" "Vishay Dale"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 501.65 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Mfg Part #" "TNPW040210K0BEED"
+		(property "Mfg Part #" "0603WAF1002T5E"
 			(at 501.65 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -9226,7 +9226,7 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Link" "https://www.digikey.com/en/products/detail/vishay-dale/TNPW040210K0BEED/1606424"
+		(property "Link" ""
 			(at 501.65 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -9314,12 +9314,12 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify right)))
-		(property "Value" "CAP CER 0402 10NF 100VDC X7R"
+		(property "Value" "CAP CER 10NF 50V X7R 0805"
 			(at 700.786 180.34 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 0.3 0.3))))
-		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:C_0402_1005Metric_REDUCED"
+		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:C_0805_2012Metric_REDUCED"
 			(at 698.1952 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -9337,19 +9337,19 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "*Package/Footprint" "0402"
+		(property "*Package/Footprint" "0805"
 			(at 697.23 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Manufacturer" "KEMET"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 697.23 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Mfg Part #" "C0402C103K1RACAUTO"
+		(property "Mfg Part #" "CL21B103KBANNNC"
 			(at 697.23 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -9373,7 +9373,7 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Link" "https://www.digikey.com/en/products/detail/kemet/C0402C103K1RACAUTO/19200876"
+		(property "Link" ""
 			(at 697.23 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -10077,12 +10077,12 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify right)))
-		(property "Value" "CAP CER 0402 10NF 100VDC X7R"
+		(property "Value" "CAP CER 10NF 50V X7R 0805"
 			(at 515.366 180.34 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 0.3 0.3))))
-		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:C_0402_1005Metric_REDUCED"
+		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:C_0805_2012Metric_REDUCED"
 			(at 512.7752 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -10100,19 +10100,19 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "*Package/Footprint" "0402"
+		(property "*Package/Footprint" "0805"
 			(at 511.81 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Manufacturer" "KEMET"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 511.81 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Mfg Part #" "C0402C103K1RACAUTO"
+		(property "Mfg Part #" "CL21B103KBANNNC"
 			(at 511.81 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -10136,7 +10136,7 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Link" "https://www.digikey.com/en/products/detail/kemet/C0402C103K1RACAUTO/19200876"
+		(property "Link" ""
 			(at 511.81 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -11525,12 +11525,12 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify right)))
-		(property "Value" "CAP CER 0402 10NF 100VDC X7R"
+		(property "Value" "CAP CER 10NF 50V X7R 0805"
 			(at 515.366 240.03 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 0.3 0.3))))
-		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:C_0402_1005Metric_REDUCED"
+		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:C_0805_2012Metric_REDUCED"
 			(at 512.7752 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -11548,19 +11548,19 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "*Package/Footprint" "0402"
+		(property "*Package/Footprint" "0805"
 			(at 511.81 240.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Manufacturer" "KEMET"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 511.81 240.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Mfg Part #" "C0402C103K1RACAUTO"
+		(property "Mfg Part #" "CL21B103KBANNNC"
 			(at 511.81 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -11584,7 +11584,7 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Link" "https://www.digikey.com/en/products/detail/kemet/C0402C103K1RACAUTO/19200876"
+		(property "Link" ""
 			(at 511.81 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -11759,12 +11759,12 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify right)))
-		(property "Value" "RES 10K OHM 0.1% 0.13W 0402"
+		(property "Value" "RES 10K OHM 1% 1/10W 0603"
 			(at 311.404 180.086 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 0.3 0.3))))
-		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:R_0402_1005Metric_REDUCED"
+		(property "Footprint" "Idividual Parts Footprints, Symbols, 3D CAD:R_0603_1608Metric_REDUCED"
 			(at 310.388 180.34 90)
 			(hide yes)
 			(show_name no)
@@ -11782,19 +11782,19 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "*Package/Footprint" "0402"
+		(property "*Package/Footprint" "0603"
 			(at 308.61 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Manufacturer" "Vishay Dale"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 308.61 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Mfg Part #" "TNPW040210K0BEED"
+		(property "Mfg Part #" "0603WAF1002T5E"
 			(at 308.61 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -11818,7 +11818,7 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27))))
-		(property "Link" "https://www.digikey.com/en/products/detail/vishay-dale/TNPW040210K0BEED/1606424"
+		(property "Link" ""
 			(at 308.61 180.34 0)
 			(hide yes)
 			(show_name no)

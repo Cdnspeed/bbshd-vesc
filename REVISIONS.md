@@ -1,15 +1,15 @@
 # BBSHD VESC controller: revision log
 
-Last updated 30 December 2026, 03:42 UTC.
+Last updated 30 December 2026, 04:07 UTC.
 
 ## Use these
 
 | Board | Revision | Folder | State |
 |---|---|---|---|
-| Power board | **R12** | power-board/ | **Not cleared to order.** Order files are in two sets: "power-board/JLCPCB order files, not cleared", and "power-board/order-files (NOT CLEARED TO ORDER)". Use one set, not both. MOSFET footprint checked. Before paying, confirm the insulation thickness between layers with the board maker and check the capacitor fit. |
-| Logic board | **V14** | logic-board/ | **Not cleared to order.** The circuits changed since V13 passed in simulation. It still needs the owner's review, a firmware setup for this board and a bench test. Order files and the parts list are for JLCPCB only, in "logic-board/JLCPCB order files, not cleared". |
+| Power board | **R13** | power-board/ | **Not cleared to order.** Order files are in two sets: "power-board/JLCPCB order files, not cleared", and "power-board/order-files (NOT CLEARED TO ORDER)". Use one set, not both. MOSFET footprint checked. Before paying, confirm the insulation thickness between layers with the board maker and check the capacitor fit. |
+| Logic board | **V14** | logic-board/ | **Not cleared to order.** The circuits changed since V13 passed in simulation. V15 is being made from it, so don't order V14. It still needs the owner's review, a firmware setup for this board and a bench test. Order files and the parts list are for JLCPCB only, in "logic-board/JLCPCB order files, not cleared". |
 
-R12 and V14 go together. **Neither board has been built or tested.** Results so far come from KiCad checks and simulation.
+R13 and V14 go together. **Neither board has been built or tested.** Results so far come from KiCad checks and simulation.
 
 Do not order anything from "older-revisions/".
 
@@ -17,7 +17,8 @@ Do not order anything from "older-revisions/".
 
 | Power board | Logic board | Notes |
 |---|---|---|
-| R12 | V14 | Current pair |
+| R13 | V14 | Current pair |
+| R12 | V14 | Also fits. Same outline, connectors, screws and wire pads as R13, which replaces R12 |
 | R12 | V13 | Also fits. No known fault that makes it unsafe, but V14 replaces it |
 | R12 | V12 | Also fits. No known fault that makes it unsafe, but its programming pads don't match the standard Tag-Connect cable |
 | R12 | V11 | Also fits. No known fault that makes it unsafe, but its Bluetooth module is discontinued |
@@ -50,7 +51,8 @@ Times are UTC.
 
 | Rev | Date | What changed | Why | State |
 |---|---|---|---|---|
-| **R12** | 29 Dec 05:32, order notes 14:34, parts list 17:30 | 12 Infineon IPTC020N13NM6 MOSFETs (135 V) instead of 18 IRF7769L1 (100 V). Gate resistors now 33 ohm on and 10 ohm off. Large capacitors stay in place with leads bent 4 to 5 mm outward. Phase pads 3.8 mm further out. Compared with R11-TOLT, only the MOSFET silkscreen moved. Later the gate corner and pads were checked against Infineon's pin table and three published footprints, with no board change. The outer pad ends are 0.87 mm shorter than Infineon's on purpose, because of the board edge. Parts list updated 29 Dec 17:30 with direct swaps the owner approved, with no board or order file change: Rubycon 100ZLJ220M12.5X25 is now the main large capacitor and Chemi-Con the alternate. There is one upload file per supplier. | More voltage margin (simulated spikes of 101 to 108 V on 135 V parts) and less MOSFET heat (about 134 W against 163 W at 150 A). Battery copper loses about 2 W more than R11 at 100 A. MOSFET leads sit 1.3 mm from the board edge; the owner agreed to ease the 2 mm rule for this layout. | **Current** |
+| **R13** | 30 Dec 04:21 | The twelve 0402 gate parts on the MOSFET side moved to the component side, close to the MOSFET gates, and are larger: C141 to C146 are 0805, and R118 and R183 to R187 are 0603. The outline, connectors, screws, wire pads and all other parts are the same as R12. KiCad shows 0 errors and 0 unconnected. | The owner solders only the 12 MOSFETs on that side. JLCPCB places the small parts, and both new types are Basic. | **Current**, not cleared to order |
+| R12 | 29 Dec 05:32, order notes 14:34, parts list 17:30 | 12 Infineon IPTC020N13NM6 MOSFETs (135 V) instead of 18 IRF7769L1 (100 V). Gate resistors now 33 ohm on and 10 ohm off. Large capacitors stay in place with leads bent 4 to 5 mm outward. Phase pads 3.8 mm further out. Compared with R11-TOLT, only the MOSFET silkscreen moved. Later the gate corner and pads were checked against Infineon's pin table and three published footprints, with no board change. The outer pad ends are 0.87 mm shorter than Infineon's on purpose, because of the board edge. Parts list updated 29 Dec 17:30 with direct swaps the owner approved, with no board or order file change: Rubycon 100ZLJ220M12.5X25 is now the main large capacitor and Chemi-Con the alternate. There is one upload file per supplier. | More voltage margin (simulated spikes of 101 to 108 V on 135 V parts) and less MOSFET heat (about 134 W against 163 W at 150 A). Battery copper loses about 2 W more than R11 at 100 A. MOSFET leads sit 1.3 mm from the board edge; the owner agreed to ease the 2 mm rule for this layout. | Replaced by R13 |
 | R11 | 29 Dec 03:50, capacitor change 04:46 | Added a 1.5 ohm resistor and 4.7 nF capacitor per phase (R201 to R203, C211 to C213). Nothing else moved. Then the six large capacitors changed from Rubycon 220 uF to Chemi-Con EKYC101ELL331MK25S (330 uF, 100 V), same holes, with the Rubycon kept as the alternate. The fab zip did not change. | The simulated bench test showed spikes of about 98 to 108 V on 100 V MOSFETs. These parts help the lower MOSFETs only. The owner approved the capacitor change. | Replaced by R12 |
 | R10 | 29 Dec 02:43, value fix 03:26 | Rebuilt to Luna's placement. Gate drivers moved onto this board, grouped by the signal connector. One 20-pin and one 6-pin connector. Battery input moved to Luna's end. R180, R181 and R182 later corrected from 10k to 2k. Order files turned 61 degrees to fit 99.2 x 99.2 mm. | The owner: copy Luna's placement, use the Shrimp's circuit, keep it easy to manufacture. The wrong resistors could have damaged the processor. | Replaced by R11 |
 | R10 study | 29 Dec 01:01 | Idea with one gate driver beside each phase. | Dropped: small parts too tightly packed to manufacture easily. | Study only |
@@ -91,16 +93,17 @@ R1 here is the first revision made in this project. It is not the older "BBSHD-R
 - **Phase wires:** 8 AWG chosen. The CAD leaves about 0.4 mm between a 6.5 mm thick wire and the cover wall, so measure the wire's outside diameter.
 - **Capacitors:** measure from a cover screw hole centre to the recess edge. About 5.5 mm means the 25 mm capacitors fit, about 9 mm means they hit.
 - **Cover standoffs:** whether four holes can be tapped in the cover.
-- **Layer spacing:** 2 oz inner copper is thought to be possible. The board maker still has to confirm the insulation thickness between layers on R12. The design assumes 0.1 mm between layers 1-2, 3-4 and 5-6.
-- **JLCPCB, logic board V14:** its files are not cleared to order. There are two sets, one where JLCPCB solders the power board side only and one where it solders both sides. The owner has not chosen yet. Check pin 1 of the parts named in "READ FIRST.txt" in JLCPCB's preview. The board is unchanged V14 in a new frame with rails.
-- **JLCPCB, power board R12:** its files are not cleared to order. JLCPCB must first confirm the layer stack (the question to send is in "Order notes and question for JLCPCB.txt"), and the part directions must be checked in its placement preview. Since 30 Dec 03:35, JLCPCB places the component side only. The twelve MOSFETs and the small parts beside them are soldered by hand, as in "Soldering the MOSFET side.txt". The earlier two-sided set is in this repository's history. The board is unchanged R12 in a new frame with rails.
-- **Voltage spikes:** simulated only, so check R12 with a scope at slowly rising current.
+- **Layer spacing:** 2 oz inner copper is thought to be possible. The board maker still has to confirm the insulation thickness between layers on R13. The design assumes 0.1 mm between layers 1-2, 3-4 and 5-6.
+- **JLCPCB, logic board V14:** its files are not cleared to order. There are two sets, one where JLCPCB solders the power board side only and one where it solders both sides. The owner chose the first (30 Dec). **Don't order V14:** V15 is being made from it, with parts that are easier to solder at home. Check pin 1 of the parts named in "READ FIRST.txt" in JLCPCB's preview. The board is unchanged V14 in a new frame with rails.
+- **JLCPCB, power board R13:** its files are not cleared to order. JLCPCB must first confirm the layer stack (the question to send is in "Order notes and question for JLCPCB.txt"), and the part directions must be checked in its placement preview. JLCPCB places the component side only. The twelve MOSFETs are soldered by hand, as in "Soldering the MOSFET side.txt". Don't mix these files with R12's. The board is unchanged R13 in a new frame with rails.
+- **Voltage spikes:** simulated only, so check R13 with a scope at slowly rising current.
 - **Firmware:** the supplied Shrimp settings stop at 64 V and need changing for an 84 V pack.
 - **Standby draw:** the display's own draw and the large capacitors' leakage are not in the figures above, so measure them.
+- **Dead time:** keep it at 600 ns in the firmware. At 150 A, the gate drivers' phase pin also dips below -2 V for longer than its maker rates (about 180 ns against 100 ns, simulated), so check that with a scope.
 - **Firmware setup:** this board still needs its own VESC firmware target. With KEY on BTN, the board only stays on if the firmware holds it on.
 - **KEY on BTN:** moisture in a connector that leaks KEY to ground could wake the controller. HELD is not affected.
-- **Part numbers:** the R12 schematic still shows some part numbers from before the swaps. Buy from the parts lists.
-- **V14 supplies:** the 12 V supply is now about 12.4 V. That still has to be checked against the gate drivers on R12. The 12 V converter must be LM5164DDAR, not the LM5163DDAR used on V10. The next figures come from V11. A 1 A display on 5 V gets about 4.3 to 4.45 V at the board, so keep its cable under 0.25 ohm in total, both wires counted. As a rough estimate, the 12 V converter runs 32 to 68 C above its surroundings at 84 V with that display, so measure it on the bench.
+- **Part numbers:** the R13 schematic still shows some part numbers from before the swaps. Buy from the parts lists.
+- **V14 supplies:** they passed in simulation. The 12 V supply is now about 12.4 V, and at most 13.0 V. Calculated and simulated, that is within the limits of R13's gate drivers and MOSFETs. The 12 V converter must be LM5164DDAR, not the LM5163DDAR used on V10. The next figures come from V11. A 1 A display on 5 V gets about 4.3 to 4.45 V at the board, so keep its cable under 0.25 ohm in total, both wires counted. As a rough estimate, the 12 V converter runs 32 to 68 C above its surroundings at 84 V with that display, so measure it on the bench.
 - **V14 assembly:** don't put a washer under the logic board screw beside the two coils. Diode D202 is only 0.52 mm from a 4 mm screw head there, in the CAD.
 - **Bluetooth module:** it needs its firmware loaded once with an SWD programmer, such as a J-Link, through header P7. Take the jumper wires off P7 before stacking the boards. Fit P7 on the power board side only: on the motor side it would almost touch LED D3 and make the stack 28.2 mm.
 - **Sensors:** firmware should correct current readings that come out 0.8% low, and turn off the processor's own pull-ups on the hall inputs.

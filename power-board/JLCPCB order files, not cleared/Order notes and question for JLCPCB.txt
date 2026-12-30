@@ -1,4 +1,4 @@
-BBSHD power board R12 at JLCPCB. NOT CLEARED TO ORDER.
+BBSHD power board R13 at JLCPCB. NOT CLEARED TO ORDER.
 JLCPCB places the component side only (they call it Bottom). You solder the MOSFET side.
 
 SEND THIS TO JLCPCB SUPPORT FIRST (attach the Gerber zip)
@@ -18,9 +18,12 @@ Assembly: BOTTOM SIDE ONLY. Economic if the page allows it, otherwise Standard, 
 Edge rails and fiducials: added by customer.
 Mark on board: "specify location" (JLCJLCJLCJLC is on the rail).
 Ask them to confirm production files and parts placement before they build.
-Optional: order a top side stencil from the same Gerbers for the MOSFETs.
+Stencil for the MOSFET side: worth ordering, about US$3 on its own when it is 100 x 100 mm or smaller. Top side only, no frame, customized size 100 x 100 mm, 0.12 mm thick. Ask them to center the MOSFET pads, which cover about 76 x 71 mm.
 
-UPLOAD ALL THREE FILES AGAIN: Gerber zip, parts list, placement. The Gerbers changed only in the solder paste for D120 to D125.
+UPLOAD ALL THREE FILES AGAIN: Gerber zip, parts list, placement. R13 is a new board, so do not mix its files with R12's.
+
+WHAT CHANGED FROM R12
+The twelve tiny 0402 parts on the MOSFET side are gone. They are now six 0805 capacitors and six 0603 resistors on the component side, right at the MOSFET gates, and JLCPCB places them. The outline, connectors, screws, wire pads and every other part stay where they were.
 
 ARE THE RAILS AND MARKS STILL NEEDED?
 Standard assembly requires them. Economic says they are not necessary, but JLCPCB's terms ask for 2.5 mm from part to board edge, and D125 has only about 1.1 mm. Keep the frame. It also holds the board while you solder the MOSFETs.
@@ -29,16 +32,15 @@ CHECK IN THE PLACEMENT PREVIEW
 Compare every red dot on the component side of "Part directions, both sides.png".
 
 PART FEES AND COST, checked 30 Dec 2026
-                                     Before         Now
-Part types JLCPCB places             16             15
-Of those, Extended                   15             12
-Loading fee, Economic (US$)          46.05          36.84    Basic is free, Extended 3.07 each
-Loading fee, Standard (US$)          24.48          22.95    every type 1.53, Basic too
-Parts for 5 boards (C$)              235.85         about 221
-"Before" includes C$15.34 for the short diodes and fuse. "Now" leaves out the fuses, about US$7.55 for five from DigiKey, and the two new Basic parts are an estimate of C$1.
+                                     R12            R13
+Part types JLCPCB places             15             17
+Of those, Extended                   12             12
+Loading fee, Economic (US$)          36.84          36.84    Basic is free, Extended 3.07 each
+Loading fee, Standard (US$)          22.95          26.01    every type 1.53, Basic too
+Parts for 5 boards (C$)              about 221      about 222   the two new parts are Basic, their cost is an estimate
+Fuses for five boards, about US$7.55 from DigiKey, are not included.
 Setup and stencil add US$9.71 on Economic, or US$33.77 plus about US$16.42 for fixtures on Standard.
 C2325876, the 4.7 uF 100 V capacitor, is C$127 of the total. C337978 (Holy Stone, same size and rating) may be cheaper: check its price on the page. Capacitance left at 84 V is not published for either. NOT swapped.
 
 STILL OPEN BEFORE ORDERING
 Insulation thickness (above), capacitor fit in the motor recess, no prototype built yet.
-R12's copper and part positions are unchanged.

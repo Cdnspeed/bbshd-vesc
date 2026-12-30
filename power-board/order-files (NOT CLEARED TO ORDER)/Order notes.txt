@@ -1,4 +1,4 @@
-BBSHD power board R12, turned 61 degrees for fabrication
+BBSHD power board R13, turned 61 degrees for fabrication
 Size 99.2 x 99.2 mm, 6 layers
 Copper: 2 oz on all layers, inner and outer
 Thickness: 1.6 mm
