@@ -1,0 +1,25 @@
+BBSHD logic board V15: soldering at home with hot air and a hot plate
+Untested advice for a prototype. Practise on a scrap board first.
+
+You solder 56 parts per board: 50 on the motor side, 6 on the power board side. See "Hand soldering map.png". Red marks pin 1, or a diode's cathode (band).
+Smallest two-pad size is 0603. Most are 0805.
+
+Before you start
+- JLCPCB's parts are already on the power board side, so never lay the board flat on the plate. Hold it about 5 mm above the plate on metal spacers under the rails or in the four M2 holes. The plate only preheats.
+- Leaded paste (Sn63Pb37, melts at 183 C) is easier here: JLCPCB normally uses lead-free solder, which melts near 217 C, so its joints stay solid longer. Ask JLCPCB which solder it uses.
+- Order the motor side stencil: "Motor side paste stencil (Gerber).zip", bottom side, 0.12 mm thick, custom size 100 x 100 mm. It matches the panel, so leave the rails on until step 6.
+
+1. Paste. Rest the rails on spacers so the board is level. Line up the stencil and print the motor side in one pass.
+2. Place the parts. Start with U2, U1, U101 and IC101, then the small parts, then the coils L101 and L102. Check pin 1 on every chip and the band on D2, D3, D111, D113, D118 and D202.
+3. Preheat from below until the top of the board reads 120 to 150 C. Measure it with a thermocouple. Don't go higher: JLCPCB's parts hang underneath.
+4. Hot air from above, low airflow, one area at a time. U2 and U101 first. U101 and the coils need the longest because they sit on large copper. Watch the solder turn shiny and the part settle, then move on. Follow U2's datasheet for its temperature limits. Don't press on U2.
+5. Let it cool. Check U1 and IC101 with a magnifier. Clear bridges with flux and braid.
+6. Turn the board over. With an iron, solder C101, C102, F1, R125, U103 and U104. Snap off the rails.
+7. Last: headers JM1 and JP1, the optional header P7, wires. Set the display and KEY jumpers. Read "Jumper settings.png" first.
+
+SW101 (BOOT button) can stay empty: bridge its two pads with tweezers.
+Leave empty: R107, R156, R158, R162.
+
+Before connecting a battery
+- With a meter, check that 3.3 V, 5 V, 12 V and the battery input are not shorted to ground.
+- Power it first from a bench supply with a low current limit, without the power board or a display.

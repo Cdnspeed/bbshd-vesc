@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-30T03:57:22",
+    "date": "2026-12-30T04:30:27",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -39,9 +39,32 @@
     ],
     "kicad_version": "10.0.9",
     "schematic_parity": [],
-    "source": "BBSHD Logic V14.kicad_pcb",
+    "source": "BBSHD Logic V15.kicad_pcb",
     "unconnected_items": [],
     "violations": [
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1500 mm; actual 0.0446 mm) (B.Cu)",
+            "items": [
+                {
+                    "description": "Track [SENS_C] on B.Cu, length 1.4142 mm",
+                    "pos": {
+                        "x": 107.87187,
+                        "y": 98.92485
+                    },
+                    "uuid": "7726c70c-83b2-4b70-9563-8321ce561a18"
+                },
+                {
+                    "description": "Via [SENS_C] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 107.87187,
+                        "y": 98.92485
+                    },
+                    "uuid": "c8413544-0056-4968-97dd-a5c55d92caca"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
         {
             "description": "Footprint 'D_SOD-123FL_REDUCED' does not match copy in library 'Idividual Parts Footprints, Symbols, 3D CAD'",
             "items": [
@@ -288,8 +311,8 @@
                 {
                     "description": "Footprint IC101",
                     "pos": {
-                        "x": 103.053987,
-                        "y": 114.528072
+                        "x": 102.803632,
+                        "y": 113.821091
                     },
                     "uuid": "fcce922b-9adb-4335-9f12-73384a2b1e2d"
                 }
@@ -321,7 +344,7 @@
                         "x": 95.597945,
                         "y": 90.986125
                     },
-                    "uuid": "c1e69b3f-11fd-4436-9f14-b119985149f3"
+                    "uuid": "56cf0275-ba31-4be1-8cd7-dde6525a544a"
                 }
             ],
             "severity": "warning",
@@ -336,7 +359,7 @@
                         "x": 97.157737,
                         "y": 87.781652
                     },
-                    "uuid": "e3fb4cc8-5ef1-4472-8511-92323fc91f53"
+                    "uuid": "887bbd15-61b6-4a13-823a-9e89e9a0284b"
                 }
             ],
             "severity": "warning",
@@ -351,7 +374,7 @@
                         "x": 97.992254,
                         "y": 90.138256
                     },
-                    "uuid": "6abca679-2aa4-4afe-aae1-8ab10e60179b"
+                    "uuid": "c198e878-f92c-4057-8575-d3a14b031283"
                 }
             ],
             "severity": "warning",
@@ -366,7 +389,7 @@
                         "x": 99.552047,
                         "y": 86.933783
                     },
-                    "uuid": "23c8b66a-0177-47fb-9623-7b6b62d21b3e"
+                    "uuid": "b4aabd0b-a417-49e7-be2b-1f40b41181e9"
                 }
             ],
             "severity": "warning",
@@ -381,7 +404,7 @@
                         "x": 100.386564,
                         "y": 89.290387
                     },
-                    "uuid": "a10529e3-846a-484e-82b8-f258cc923f50"
+                    "uuid": "9ae8060c-e860-4c69-9c89-266f99476be0"
                 }
             ],
             "severity": "warning",
@@ -396,7 +419,7 @@
                         "x": 101.946356,
                         "y": 86.085913
                     },
-                    "uuid": "13ac4b46-a077-4141-b283-aaf8b48e08cd"
+                    "uuid": "44665ba4-d792-47c6-aed0-d3b1e096c554"
                 }
             ],
             "severity": "warning",
@@ -411,7 +434,7 @@
                         "x": 102.780873,
                         "y": 88.442517
                     },
-                    "uuid": "aac12a79-4cbd-4e42-90b4-4cdd21920b02"
+                    "uuid": "e6175521-39a5-46d8-a0e1-cc113d9a256a"
                 }
             ],
             "severity": "warning",
@@ -426,7 +449,7 @@
                         "x": 92.500855,
                         "y": 105.959287
                     },
-                    "uuid": "239d3955-096e-4976-bf2b-5abba533d4bb"
+                    "uuid": "b3b5d52c-4f2d-420b-aa36-d23410d612e3"
                 }
             ],
             "severity": "warning",
@@ -441,7 +464,7 @@
                         "x": 95.597945,
                         "y": 90.986125
                     },
-                    "uuid": "ac87396b-b58a-498c-96f5-b778af912fd7"
+                    "uuid": "b91a3a3a-7270-459e-a4c2-84147cebda51"
                 }
             ],
             "severity": "warning",
@@ -456,7 +479,7 @@
                         "x": 97.157737,
                         "y": 87.781652
                     },
-                    "uuid": "ad870983-079a-4ab6-8fca-a35c4bf96be4"
+                    "uuid": "b3fee44c-29f5-48ef-bd1c-93d9f1ea1f60"
                 }
             ],
             "severity": "warning",
@@ -471,7 +494,7 @@
                         "x": 97.992254,
                         "y": 90.138256
                     },
-                    "uuid": "e08adc86-490e-4315-a0b3-2b4377000fb6"
+                    "uuid": "458eda4e-a836-450c-993f-6453534b04b0"
                 }
             ],
             "severity": "warning",
@@ -486,7 +509,7 @@
                         "x": 99.552047,
                         "y": 86.933783
                     },
-                    "uuid": "e1a68e13-a2ac-46c5-a0c7-ba6ac8f048b1"
+                    "uuid": "a221073c-1f68-4fce-adcd-51c072bf6945"
                 }
             ],
             "severity": "warning",
@@ -501,7 +524,7 @@
                         "x": 100.386564,
                         "y": 89.290387
                     },
-                    "uuid": "8bfc4dfc-5b91-4c9a-988d-e940672fbccd"
+                    "uuid": "a4bb2354-7e06-41d5-a377-cfa48a68e861"
                 }
             ],
             "severity": "warning",
@@ -516,7 +539,7 @@
                         "x": 101.946356,
                         "y": 86.085913
                     },
-                    "uuid": "3072aa00-3534-4778-ad26-075a9d4d69ac"
+                    "uuid": "2b04c955-f5f2-49ea-bd82-c4fa191c4eee"
                 }
             ],
             "severity": "warning",
@@ -531,7 +554,7 @@
                         "x": 102.780873,
                         "y": 88.442517
                     },
-                    "uuid": "5510048e-ba4e-4f9f-b1a5-a9dbd589571f"
+                    "uuid": "7fa04495-7853-4d53-bd0c-aeadcf8b0ccb"
                 }
             ],
             "severity": "warning",
@@ -543,10 +566,10 @@
                 {
                     "description": "PCB text 'THR' on B.Silkscreen",
                     "pos": {
-                        "x": 109.411692,
-                        "y": 76.092649
+                        "x": 109.611692,
+                        "y": 76.022649
                     },
-                    "uuid": "509b3263-db1f-4470-9f0a-b60f6d7cef69"
+                    "uuid": "da94855e-4815-47cd-a721-07bca341bf96"
                 }
             ],
             "severity": "warning",
@@ -561,7 +584,7 @@
                         "x": 115.819485,
                         "y": 73.885674
                     },
-                    "uuid": "4fd4f14a-9071-47c0-a4f2-fd3e3b3a9e73"
+                    "uuid": "b51622e5-9b56-4401-84af-9c88cb9e031c"
                 }
             ],
             "severity": "warning",
@@ -576,7 +599,37 @@
                         "x": 102.308483,
                         "y": 65.093643
                     },
-                    "uuid": "5c742d44-f2a0-4733-823d-467ec08e87d1"
+                    "uuid": "fd9eb25c-6dc2-4722-8440-c289c1c01e53"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "PCB text '5V' on B.Silkscreen",
+                    "pos": {
+                        "x": 107.369263,
+                        "y": 74.791502
+                    },
+                    "uuid": "49755686-4fcb-45cf-a76b-8f7f213e73d4"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'UART' on B.Silkscreen",
+                    "pos": {
+                        "x": 114.869587,
+                        "y": 83.186222
+                    },
+                    "uuid": "e99f5356-d788-43ac-a272-98f0137ab08e"
                 }
             ],
             "severity": "warning",
@@ -591,7 +644,7 @@
                         "x": 103.805988,
                         "y": 66.118627
                     },
-                    "uuid": "4dd1005d-2026-4983-a975-7a6df9861aab"
+                    "uuid": "528824d4-8f49-4589-acfc-b22a5e2dd843"
                 }
             ],
             "severity": "warning",
@@ -606,7 +659,7 @@
                         "x": 131.057695,
                         "y": 68.086418
                     },
-                    "uuid": "e05ce86b-dbfa-46d7-b958-4c36d49d9ea3"
+                    "uuid": "c35e831b-e82d-43f1-a096-6ee09a6299b7"
                 }
             ],
             "severity": "warning",
@@ -621,22 +674,7 @@
                         "x": 93.678023,
                         "y": 108.194552
                     },
-                    "uuid": "2da6258e-4689-471b-b343-be4c1f4ca40e"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6400 mm)",
-            "items": [
-                {
-                    "description": "PCB text '5V' on B.Silkscreen",
-                    "pos": {
-                        "x": 107.549263,
-                        "y": 75.011502
-                    },
-                    "uuid": "9ca9a0cd-a9af-4fc6-8199-d1fd14e6fb4e"
+                    "uuid": "c59f64c9-9ec8-4102-b2e3-d0086dada073"
                 }
             ],
             "severity": "warning",
@@ -651,7 +689,7 @@
                         "x": 112.836525,
                         "y": 69.73358
                     },
-                    "uuid": "9592b2bd-ce48-4cc9-8d1c-093efbe8c31f"
+                    "uuid": "6c8604c1-8a6e-4e1f-be18-aa63b5efc0bc"
                 }
             ],
             "severity": "warning",
@@ -666,7 +704,7 @@
                         "x": 134.760375,
                         "y": 74.498209
                     },
-                    "uuid": "b2c5dd71-59fd-4009-b6bf-e4d9a52221be"
+                    "uuid": "17094a95-1cdd-4736-9de9-9b04bef919fc"
                 }
             ],
             "severity": "warning",
@@ -681,7 +719,22 @@
                         "x": 135.113811,
                         "y": 75.646069
                     },
-                    "uuid": "6bca9953-eb3f-4a73-a867-5478ef13d71d"
+                    "uuid": "d0129d1b-b2cf-495b-9739-7c18af543dd4"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'GND' on B.Silkscreen",
+                    "pos": {
+                        "x": 99.203659,
+                        "y": 71.326104
+                    },
+                    "uuid": "4cc6f586-0bf6-4f45-9062-6aa482359257"
                 }
             ],
             "severity": "warning",
@@ -696,7 +749,7 @@
                         "x": 113.157217,
                         "y": 78.217501
                     },
-                    "uuid": "17c42795-4fcd-49f9-bcf7-313efc8b6e07"
+                    "uuid": "d00fe672-ca11-4b49-a300-aa4d82d463b5"
                 }
             ],
             "severity": "warning",
@@ -711,7 +764,7 @@
                         "x": 110.339729,
                         "y": 69.16117
                     },
-                    "uuid": "896ea55b-5165-415a-a5d7-6adc058d46cb"
+                    "uuid": "ab4d1d49-b060-4641-91be-891a321d8776"
                 }
             ],
             "severity": "warning",
@@ -721,20 +774,20 @@
             "description": "Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1302 mm)",
             "items": [
                 {
-                    "description": "Segment on B.Silkscreen",
-                    "pos": {
-                        "x": 86.935991,
-                        "y": 116.209607
-                    },
-                    "uuid": "6803ece3-0e82-48dd-a606-7bcf93ca380e"
-                },
-                {
                     "description": "PCB text 'PAS' on B.Silkscreen",
                     "pos": {
                         "x": 87.472065,
                         "y": 116.810331
                     },
-                    "uuid": "a259ff21-f912-441f-94f9-6adef343986c"
+                    "uuid": "02c655c1-c6d3-4f64-942b-04407e60fe0f"
+                },
+                {
+                    "description": "Segment on B.Silkscreen",
+                    "pos": {
+                        "x": 86.935991,
+                        "y": 116.209607
+                    },
+                    "uuid": "389d98d6-f29f-4913-9bb4-ff6f4369cbb4"
                 }
             ],
             "severity": "warning",
@@ -749,7 +802,7 @@
                         "x": 87.472065,
                         "y": 116.810331
                     },
-                    "uuid": "a259ff21-f912-441f-94f9-6adef343986c"
+                    "uuid": "02c655c1-c6d3-4f64-942b-04407e60fe0f"
                 },
                 {
                     "description": "Segment on B.Silkscreen",
@@ -757,7 +810,7 @@
                         "x": 87.139697,
                         "y": 116.180071
                     },
-                    "uuid": "c355da76-1604-40d1-8c38-128a74127d0b"
+                    "uuid": "066cbcf3-752e-4c99-b2c0-0e56acedecc8"
                 }
             ],
             "severity": "warning",
@@ -772,7 +825,7 @@
                         "x": 87.472065,
                         "y": 116.810331
                     },
-                    "uuid": "a259ff21-f912-441f-94f9-6adef343986c"
+                    "uuid": "02c655c1-c6d3-4f64-942b-04407e60fe0f"
                 },
                 {
                     "description": "Segment on B.Silkscreen",
@@ -780,7 +833,30 @@
                         "x": 87.333727,
                         "y": 116.111362
                     },
-                    "uuid": "d74484de-7f2d-4438-a67d-9fe86bc2390b"
+                    "uuid": "75a682c9-3377-47f7-88e2-d18f97857dc6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0537 mm)",
+            "items": [
+                {
+                    "description": "Segment on B.Silkscreen",
+                    "pos": {
+                        "x": 105.709535,
+                        "y": 73.061522
+                    },
+                    "uuid": "0d24a6ec-dc4c-4d9f-8b3b-6e19863016d6"
+                },
+                {
+                    "description": "PCB text 'THR' on B.Silkscreen",
+                    "pos": {
+                        "x": 109.611692,
+                        "y": 76.022649
+                    },
+                    "uuid": "da94855e-4815-47cd-a721-07bca341bf96"
                 }
             ],
             "severity": "warning",
@@ -795,7 +871,7 @@
                         "x": 110.339729,
                         "y": 69.16117
                     },
-                    "uuid": "896ea55b-5165-415a-a5d7-6adc058d46cb"
+                    "uuid": "ab4d1d49-b060-4641-91be-891a321d8776"
                 },
                 {
                     "description": "Segment on B.Silkscreen",
@@ -803,53 +879,7 @@
                         "x": 114.545378,
                         "y": 71.957946
                     },
-                    "uuid": "cf49485d-91fa-41e1-9c1a-01625dd5e13c"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1336 mm)",
-            "items": [
-                {
-                    "description": "PCB text 'HELD' on B.Silkscreen",
-                    "pos": {
-                        "x": 131.057695,
-                        "y": 68.086418
-                    },
-                    "uuid": "e05ce86b-dbfa-46d7-b958-4c36d49d9ea3"
-                },
-                {
-                    "description": "Segment of SJ3 on B.Silkscreen",
-                    "pos": {
-                        "x": 130.314561,
-                        "y": 68.773916
-                    },
-                    "uuid": "f0dd3299-b894-4275-87f2-59aef22561ed"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1478 mm)",
-            "items": [
-                {
-                    "description": "Arc of SJ3 on B.Silkscreen",
-                    "pos": {
-                        "x": 130.548227,
-                        "y": 69.433764
-                    },
-                    "uuid": "b744ed20-b647-4081-a4b8-a0c9579aae74"
-                },
-                {
-                    "description": "PCB text 'HELD' on B.Silkscreen",
-                    "pos": {
-                        "x": 131.057695,
-                        "y": 68.086418
-                    },
-                    "uuid": "e05ce86b-dbfa-46d7-b958-4c36d49d9ea3"
+                    "uuid": "f52b53c6-d73a-49a4-bbd3-3a20250ec16c"
                 }
             ],
             "severity": "warning",
@@ -864,7 +894,7 @@
                         "x": 131.057695,
                         "y": 68.086418
                     },
-                    "uuid": "e05ce86b-dbfa-46d7-b958-4c36d49d9ea3"
+                    "uuid": "c35e831b-e82d-43f1-a096-6ee09a6299b7"
                 },
                 {
                     "description": "Segment of SJ4 on B.Silkscreen",
@@ -887,7 +917,7 @@
                         "x": 131.057695,
                         "y": 68.086418
                     },
-                    "uuid": "e05ce86b-dbfa-46d7-b958-4c36d49d9ea3"
+                    "uuid": "c35e831b-e82d-43f1-a096-6ee09a6299b7"
                 },
                 {
                     "description": "Arc of SJ4 on B.Silkscreen",
@@ -896,6 +926,52 @@
                         "y": 68.807781
                     },
                     "uuid": "e5c6b51a-4834-4882-9851-bc6b8c8d6a8e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0978 mm)",
+            "items": [
+                {
+                    "description": "Arc of SJ3 on B.Silkscreen",
+                    "pos": {
+                        "x": 130.548227,
+                        "y": 69.433764
+                    },
+                    "uuid": "b744ed20-b647-4081-a4b8-a0c9579aae74"
+                },
+                {
+                    "description": "PCB text 'HELD' on B.Silkscreen",
+                    "pos": {
+                        "x": 131.057695,
+                        "y": 68.086418
+                    },
+                    "uuid": "c35e831b-e82d-43f1-a096-6ee09a6299b7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1304 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'HELD' on B.Silkscreen",
+                    "pos": {
+                        "x": 131.057695,
+                        "y": 68.086418
+                    },
+                    "uuid": "c35e831b-e82d-43f1-a096-6ee09a6299b7"
+                },
+                {
+                    "description": "Segment of SJ3 on B.Silkscreen",
+                    "pos": {
+                        "x": 130.314561,
+                        "y": 68.773916
+                    },
+                    "uuid": "f0dd3299-b894-4275-87f2-59aef22561ed"
                 }
             ],
             "severity": "warning",

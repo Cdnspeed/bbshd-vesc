@@ -1,4 +1,4 @@
-BBSHD power board R13 at JLCPCB. NOT CLEARED TO ORDER.
+BBSHD power board R14 at JLCPCB. NOT CLEARED TO ORDER.
 JLCPCB places the component side only (they call it Bottom). You solder the MOSFET side.
 
 SEND THIS TO JLCPCB SUPPORT FIRST (attach the Gerber zip)
@@ -20,10 +20,13 @@ Mark on board: "specify location" (JLCJLCJLCJLC is on the rail).
 Ask them to confirm production files and parts placement before they build.
 Stencil for the MOSFET side: worth ordering, about US$3 on its own when it is 100 x 100 mm or smaller. Top side only, no frame, customized size 100 x 100 mm, 0.12 mm thick. Ask them to center the MOSFET pads, which cover about 76 x 71 mm.
 
-UPLOAD ALL THREE FILES AGAIN: Gerber zip, parts list, placement. R13 is a new board, so do not mix its files with R12's.
+UPLOAD ALL THREE FILES AGAIN: Gerber zip, parts list, placement. R14 is a new board, so do not mix its files with R12's or R13's.
 
 WHAT CHANGED FROM R12
-The twelve tiny 0402 parts on the MOSFET side are gone. They are now six 0805 capacitors and six 0603 resistors on the component side, right at the MOSFET gates, and JLCPCB places them. The outline, connectors, screws, wire pads and every other part stay where they were.
+The twelve tiny 0402 parts on the MOSFET side are gone. They are now six 0805 capacitors and six 0603 resistors on the component side, close to the MOSFET gates, and JLCPCB places them. The outline, connectors, screws, wire pads and every other part stay where they were.
+
+WHAT CHANGED FROM R13
+Six of those parts moved away from the bare phase copper: C144, C145, C146, R118, R183 and R184. The part list is the same. C145 and R118 still lie below the far end of the phase A wire, where it rises to the logic board, so leave that wire arched and do not strip it there.
 
 ARE THE RAILS AND MARKS STILL NEEDED?
 Standard assembly requires them. Economic says they are not necessary, but JLCPCB's terms ask for 2.5 mm from part to board edge, and D125 has only about 1.1 mm. Keep the frame. It also holds the board while you solder the MOSFETs.
@@ -32,7 +35,7 @@ CHECK IN THE PLACEMENT PREVIEW
 Compare every red dot on the component side of "Part directions, both sides.png".
 
 PART FEES AND COST, checked 30 Dec 2026
-                                     R12            R13
+                                     R12            R14
 Part types JLCPCB places             15             17
 Of those, Extended                   12             12
 Loading fee, Economic (US$)          36.84          36.84    Basic is free, Extended 3.07 each

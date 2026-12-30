@@ -1,8 +1,8 @@
 import json,csv,math
 import matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as plt
-W='/tmp/kc/root/work/jlc13/';O='/mnt/project-files/Shrimp-12FET-R13/JLCPCB order files, not cleared/'
+W='/tmp/kc/root/work/jlc14/';O='/mnt/project-files/Shrimp-12FET-R14/JLCPCB order files, not cleared/'
 pan=json.load(open(W+'panel.json'));X0,Y0,X1,Y1=pan['X'];pads=json.load(open(W+'pads.json'));P={d['ref']:d for d in json.load(open(W+'parts.json'))}
-rows=list(csv.reader(open(O+'BBSHD-Power-R13 JLCPCB placement.csv')))[1:]
+rows=list(csv.reader(open(O+'BBSHD-Power-R14 JLCPCB placement.csv')))[1:]
 Q=json.load(open(W+'q.json'))
 f,ax=plt.subplots(1,2,figsize=(22,13))
 for a,s,t in((ax[0],'F','MOSFET side: you solder all of this. White dot = pin 1 mark, red = gate'),(ax[1],'B','Component side: JLCPCB places the blue pads. Grey = you solder')):
@@ -25,5 +25,5 @@ for a,s,t in((ax[0],'F','MOSFET side: you solder all of this. White dot = pin 1 
             if d['side']=='Top' and r[0]!='Q':a.annotate(r,(d['x'],d['y']),fontsize=6,ha='center',va='center')
     a.set_aspect('equal');a.set_title(t,fontsize=14);a.axis('off')
     if s=='B':a.invert_xaxis()
-f.text(.5,.965,'BBSHD power board R13: part directions. On the component side, red dot = driver pin 1 or diode band. Compare it with JLCPCB\'s preview.',fontsize=14,ha='center')
+f.text(.5,.965,'BBSHD power board R14: part directions. On the component side, red dot = driver pin 1 or diode band. Compare it with JLCPCB\'s preview.',fontsize=14,ha='center')
 plt.tight_layout(rect=(0,0,1,.95));plt.savefig(O+'Part directions, both sides.png',dpi=110)

@@ -1,7 +1,7 @@
 # compare panel with R12, then write part table for the JLCPCB files
 import pcbnew as p,json,math
-a=p.LoadBoard('/work/jlc13/r13.kicad_pcb');b=p.LoadBoard('/work/jlc13/panel.kicad_pcb')
-o=json.load(open('/work/jlc13/panel.json'));X0,Y0,X1,Y1=o['X']
+a=p.LoadBoard('/work/jlc14/r14.kicad_pcb');b=p.LoadBoard('/work/jlc14/panel.kicad_pcb')
+o=json.load(open('/work/jlc14/panel.json'));X0,Y0,X1,Y1=o['X']
 c=p.VECTOR2I_MM(130,100);g=p.EDA_ANGLE(71,p.DEGREES_T)
 for L in(a.GetFootprints(),a.GetTracks(),a.Zones()):
     for i in list(L):i.Rotate(c,g)
@@ -25,5 +25,5 @@ for f in b.GetFootprints():
     cx=pos.x+lx*math.cos(th)+ly*math.sin(th);cy=pos.y-lx*math.sin(th)+ly*math.cos(th)
     q1=[q for q in f.Pads() if q.GetNumber() in('1','G')][0];s=[q for q in f.Pads() if q.GetNumber()=='S']
     out.append(dict(ref=r,x=cx/1e6-X0,y=Y1-cy/1e6,side='Bottom' if f.IsFlipped() else 'Top',rot=rot,off=math.hypot(lx,ly)/1e6,p1=(q1.GetPosition().x/1e6-X0,Y1-q1.GetPosition().y/1e6),fn=q1.GetPinFunction(),net=q1.GetNetname(),fp=f.GetFPIDAsString().split(':')[1],val=f.GetValue()))
-json.dump(out,open('/work/jlc13/parts.json','w'));print([(d['ref'],round(d['off'],2)) for d in out if d['off']>.03])
+json.dump(out,open('/work/jlc14/parts.json','w'));print([(d['ref'],round(d['off'],2)) for d in out if d['off']>.03])
 print([(d['ref'],d['fn'],d['net']) for d in out if d['ref'][0]=='D'])

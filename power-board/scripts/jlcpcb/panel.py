@@ -3,7 +3,7 @@ import sys;sys.path.append("/work/pylib")
 import pcbnew as p,json,math,sys
 from shapely.geometry import Polygon,Point,LineString,MultiPoint,box
 from shapely.ops import unary_union
-S='/work/jlc13/r13.kicad_pcb';D='/work/jlc13/panel.kicad_pcb'
+S='/work/jlc14/r14.kicad_pcb';D='/work/jlc14/panel.kicad_pcb'
 b=p.LoadBoard(S);c=p.VECTOR2I_MM(130,100)
 def outline(b):
     s=p.SHAPE_POLY_SET();b.GetBoardPolygonOutlines(s,False);o=s.Outline(0)
@@ -45,7 +45,7 @@ sel=[]
 for z in sorted(cand,reverse=True):
     if all(min(abs(z[1]-s[1]),L.length-abs(z[1]-s[1]))>float(sys.argv[2]) for s in sel):sel.append(z)
 print(L.length,sel)
-json.dump(dict(sel=sel),open('/work/jlc13/sel.json','w'))
+json.dump(dict(sel=sel),open('/work/jlc14/sel.json','w'))
 if len(sys.argv)<4:sys.exit()
 use=[s for s in sel if s[0]>=float(sys.argv[3])]
 tabs=[];holes=[]
@@ -91,7 +91,7 @@ for i,h in enumerate(holes):fp(f'MB{i}',h.x,h.y,.5)
 def txt(s,x,y,l):
     t=p.PCB_TEXT(b);t.SetText(s);t.SetLayer(l);t.SetTextSize(p.VECTOR2I_MM(1.2,1.2));t.SetTextThickness(p.FromMM(.18));t.SetPosition(p.VECTOR2I_MM(x,y));t.SetTextAngle(p.EDA_ANGLE(90,p.DEGREES_T));t.SetMirrored(l==p.B_SilkS);b.Add(t)
 ym=(Y0+Y1)/2
-txt('BBSHD POWER R13 PANEL',X0+2.2,ym,p.F_SilkS);txt('BBSHD POWER R13 PANEL',X0+2.2,ym,p.B_SilkS);txt('JLCJLCJLCJLC',X1-2.2,ym,p.F_SilkS)
+txt('BBSHD POWER R14 PANEL',X0+2.2,ym,p.F_SilkS);txt('BBSHD POWER R14 PANEL',X0+2.2,ym,p.B_SilkS);txt('JLCJLCJLCJLC',X1-2.2,ym,p.F_SilkS)
 b.GetDesignSettings().SetAuxOrigin(p.VECTOR2I_MM(X0,Y1))
 p.SaveBoard(D,b,True)
-json.dump(dict(full=[list(full.exterior.coords)]+[list(r.coords) for r in full.interiors],use=use,X=(X0,Y0,X1,Y1),marks=marks,tool=tool,holes=[(h.x,h.y) for h in holes]),open('/work/jlc13/panel.json','w'))
+json.dump(dict(full=[list(full.exterior.coords)]+[list(r.coords) for r in full.interiors],use=use,X=(X0,Y0,X1,Y1),marks=marks,tool=tool,holes=[(h.x,h.y) for h in holes]),open('/work/jlc14/panel.json','w'))

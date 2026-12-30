@@ -1,4 +1,4 @@
-Soldering the MOSFET side of R13 with hot air and a hot plate
+Soldering the MOSFET side of R14 with hot air and a hot plate
 General method, not tested on this board. Do one board first and check it before the others.
 
 YOU SOLDER: only the 12 MOSFETs on this side. Work with an antistatic strap.

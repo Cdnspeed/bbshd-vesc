@@ -1,5 +1,5 @@
 {
- "revision": "R13",
+ "revision": "R14",
  "frame": "KiCad mm, x right, y down. CAD: Y = x - 259.86, Z = 302.21 - y. Seen from the cover side. The logic board sits on the far side of the power board, toward the motor.",
  "rules": [
   "logic_outline is the LARGEST outline allowed, not a target.",

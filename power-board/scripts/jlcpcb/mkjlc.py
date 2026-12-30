@@ -1,7 +1,7 @@
 import json,csv,math,zipfile,glob,os,shutil
 from openpyxl import Workbook
 from openpyxl.styles import Font,PatternFill,Alignment
-O='/mnt/project-files/Shrimp-12FET-R13/JLCPCB order files, not cleared/';W='/tmp/kc/root/work/jlc13/'
+O='/mnt/project-files/Shrimp-12FET-R14/JLCPCB order files, not cleared/';W='/tmp/kc/root/work/jlc14/'
 P={d['ref']:d for d in json.load(open(W+'parts.json'))}
 S='JLCPCB stock';G='Global sourcing or send in';H='Solder by hand'
 dk='https://www.digikey.com/en/products/detail/';jp='https://jlcpcb.com/partdetail/';lc='https://www.lcsc.com/product-detail/'
@@ -52,9 +52,9 @@ for r,x,y,s,R in rows:
     e=math.hypot(x+dx-P[r]['p1'][0],y+dy-P[r]['p1'][1]);worst=max(worst,e)
     assert e<.1,(r,e,x+dx,y+dy,P[r]['p1'])
 print('pin 1 rebuilt from placement file, worst error mm',round(worst,3))
-with open(O+'BBSHD-Power-R13 JLCPCB placement.csv','w',newline='') as f:
+with open(O+'BBSHD-Power-R14 JLCPCB placement.csv','w',newline='') as f:
     c=csv.writer(f);c.writerow(['Designator','Mid X','Mid Y','Layer','Rotation']);c.writerows([[a,f'{b}mm',f'{q}mm',s,R] for a,b,q,s,R in rows])
-with open(O+'BBSHD-Power-R13 JLCPCB parts list.csv','w',newline='') as f:
+with open(O+'BBSHD-Power-R14 JLCPCB parts list.csv','w',newline='') as f:
     c=csv.writer(f);c.writerow(['Comment','Designator','Footprint','JLCPCB Part #'])
     for t in T:c.writerow([t[3],','.join(t[0]),t[2],t[4]])
 wb=Workbook();w=wb.active;w.title='JLCPCB places these';A=lambda **k:Font(name='Arial',size=10,**k);wr=Alignment(wrap_text=True,vertical='top')
@@ -63,15 +63,15 @@ def head(w,t,sub,H,W):
     for i,h in enumerate(H,1):c=w.cell(4,i,h);c.font=A(bold=True,color='FFFFFF');c.fill=PatternFill('solid',fgColor='1F3A5F');c.alignment=wr
     for i,x in enumerate(W):w.column_dimensions['ABCDEFGHI'[i]].width=x
     w.freeze_panes='A5';w.page_setup.orientation='landscape';w.page_setup.fitToWidth=1;w.page_setup.fitToHeight=0;w.sheet_properties.pageSetUpPr.fitToPage=True
-head(w,'BBSHD power board R13, component side, placed by JLCPCB','Not cleared to order. Costs are Canadian dollars for 5 boards, from the 30 Dec 2026 quote. New Basic parts have no quote yet.',['Library','Per board','Part','Reference','Order part','JLCPCB number','C$ for 5 boards','Why'],[12,10,32,38,24,16,14,80])
+head(w,'BBSHD power board R14, component side, placed by JLCPCB','Not cleared to order. Costs are Canadian dollars for 5 boards, from the 30 Dec 2026 quote. New Basic parts have no quote yet.',['Library','Per board','Part','Reference','Order part','JLCPCB number','C$ for 5 boards','Why'],[12,10,32,38,24,16,14,80])
 n=5
 for t in sorted(T,key=lambda t:t[5]!=B_):
     for i,v in enumerate([t[5],len(t[0]),t[1],', '.join(t[0]),t[3],t[4],t[6],t[7]],1):c=w.cell(n,i,v);c.font=A();c.alignment=wr
     w.cell(n,1).fill=PatternFill('solid',fgColor='E2EFDA' if t[5]==B_ else 'FCE4D6');w.cell(n,7).number_format='0.00';w.cell(n,5).hyperlink=t[8];w.cell(n,5).font=A(color='0563C1',underline='single');n+=1
 w.cell(n,3,'Quoted parts total').font=A(bold=True);c=w.cell(n,7,f'=SUM(G5:G{n-1})');c.font=A(bold=True);c.number_format='0.00'
-w=wb.create_sheet('You solder these');head(w,'BBSHD power board R13, parts to buy and solder yourself','Change the yellow cell for the number of boards.',['Side','Per board','Needed','Part','Reference','Order part','Where, and notes'],[34,10,10,34,38,26,80])
+w=wb.create_sheet('You solder these');head(w,'BBSHD power board R14, parts to buy and solder yourself','Change the yellow cell for the number of boards.',['Side','Per board','Needed','Part','Reference','Order part','Where, and notes'],[34,10,10,34,38,26,80])
 w['F2']='Boards';w['F2'].font=A(bold=True);w['G2']=5;w['G2'].font=A(bold=True,color='0000FF');w['G2'].fill=PatternFill('solid',fgColor='FFF2CC');w['G2'].alignment=Alignment(horizontal='left')
 for n,h in enumerate(HAND,5):
     for i,v in enumerate([h[0],len(h[1]),f'=B{n}*$G$2',h[2],', '.join(h[1]),h[3],h[4]],1):c=w.cell(n,i,v);c.font=A();c.alignment=wr
-wb.save(O+'BBSHD-Power-R13 who supplies what.xlsx')
+wb.save(O+'BBSHD-Power-R14 who supplies what.xlsx')
 q=sum(t[6] or 0 for t in T);print('types',len(T),'basic',sum(t[5]==B_ for t in T),'placed',len(rows),'quoted C$',round(q,2))
